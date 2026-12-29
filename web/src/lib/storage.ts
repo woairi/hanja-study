@@ -306,6 +306,17 @@ function levelFromXp(xp: number): number {
   return Math.max(1, Math.floor(xp / XP_PER_LEVEL) + 1);
 }
 
+/** XP를 더하고 레벨을 다시 계산 */
+export function addXp(state: AppState, xp: number): AppState {
+  const xpTotal = (state.gamification?.xpTotal || 0) + xp;
+  return { ...state, gamification: { ...state.gamification, xpTotal, level: levelFromXp(xpTotal) } };
+}
+
+/** 급수 도전에서 받는 XP */
+export function examXp(score: number, passed: boolean): number {
+  return score * XP_PER_QUESTION + (passed ? XP_PASS_BONUS : 0);
+}
+
 /** 시험 결과 기록 + XP 부여 + 뱃지 */
 export function recordExamResult(
   state: AppState,
@@ -333,9 +344,7 @@ export function recordExamResult(
   const examHistory = [...(state.examHistory || []), record].slice(-50);
 
   // XP
-  const earnedXp = result.score * XP_PER_QUESTION + (result.passed ? XP_PASS_BONUS : 0);
-  const xpTotal = (state.gamification?.xpTotal || 0) + earnedXp;
-  const level = levelFromXp(xpTotal);
+  const { xpTotal, level } = addXp(state, examXp(result.score, result.passed)).gamification;
   const examClearCount = (state.gamification?.examClearCount || 0) + (result.passed ? 1 : 0);
 
   // 뱃지 (합격 급수)

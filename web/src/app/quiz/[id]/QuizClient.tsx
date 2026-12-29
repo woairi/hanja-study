@@ -8,7 +8,7 @@ import { StateCard } from '@/components/ui/StateCard';
 import { InstantFeedback } from '@/components/quiz/InstantFeedback';
 import { ALL_KANJI, kanjiByGradeLabel } from '@/lib/kanji';
 import type { GradeLabel, KanjiItem } from '@/lib/types';
-import { bumpDailyQuizStats, loadState, saveState } from '@/lib/storage';
+import { addXp, bumpDailyQuizStats, loadState, saveState } from '@/lib/storage';
 import { applyAnswer } from '@/lib/srs';
 import { makeQuiz, type QuizQuestion } from '@/lib/quiz';
 import { makeRetryQuestion } from '@/lib/retry';
@@ -266,6 +266,7 @@ export default function QuizClient() {
       finishedAt: Date.now(),
     });
 
+    saveState(addXp(loadState(), xp));
     logEvent('quiz_done', { grade, score, total });
     setDidFinishRedirect(true);
     router.replace(`/quiz/result?grade=${encodeURIComponent(grade)}&quizId=${encodeURIComponent(quizId)}`);

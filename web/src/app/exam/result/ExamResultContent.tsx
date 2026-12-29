@@ -5,19 +5,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Card } from '@/components/ui/Card';
 import { MiniBarChart } from '@/components/ui/MiniBarChart';
-import { isPass, examTypeLabel, type ExamType } from '@/lib/exam/generator';
+import { isPass, examTypeLabel, type ExamMode, type ExamType } from '@/lib/exam/generator';
 import { ALL_KANJI } from '@/lib/kanji';
-import { loadState, xpProgress } from '@/lib/storage';
+import { examXp, loadState, xpProgress } from '@/lib/storage';
 import type { GradeLabel, KanjiItem } from '@/lib/types';
 
 const EXAM_RESULT_KEY = 'hanja-study:examResult';
 
-const XP_PER_QUESTION = 2;
-const XP_PASS_BONUS = 30;
-
 type ExamResultPayload = {
   grade: GradeLabel;
-  mode: string;
+  mode: ExamMode;
   score: number;
   total: number;
   passed?: boolean;
@@ -42,7 +39,7 @@ export default function ExamResultContent() {
 
   const passed = useMemo(() => {
     if (!payload) return false;
-    return isPass(payload.score, payload.total, grade);
+    return isPass(payload.score, payload.total, grade, payload.mode);
   }, [payload, grade]);
 
   const pct = useMemo(() => {
@@ -155,6 +152,10 @@ export default function ExamResultContent() {
     }
   }, [payload, passed, pct, grade, typeChartData]);
 
+  const practice = payload?.mode === 'type_practice';
+  const practiceType = practice ? Object.keys(payload?.byType || {})[0] : undefined;
+  const again = new URLSearchParams({ grade, mode: practice ? 'type_practice' : 'quick', ...(practiceType && { type: practiceType }) });
+
   if (!payload) {
     return (
       <main className="mx-auto max-w-md p-4 text-center">
@@ -175,12 +176,14 @@ export default function ExamResultContent() {
 
       <Card className="p-5 text-center">
         <div className="text-5xl">{passed ? '🎊' : '💪'}</div>
-        <h1 className="mt-2 text-2xl font-extrabold">{passed ? '합격!' : '아쉽지만 다음에!'}</h1>
+        <h1 className="mt-2 text-2xl font-extrabold">{practice ? '훈련 완료!' : passed ? '합격!' : '아쉽지만 다음에!'}</h1>
         <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
-          {passed ? `${grade} 급수 도전 통과! 대단해!` : `${grade} 기준 ${pct}% — 조금만 더 하면 합격이야!`}
+          {practice
+            ? `${grade} ${practiceType ? examTypeLabel(practiceType as ExamType) : '유형'} 훈련을 마쳤어. 이제 급수 도전도 해볼까?`
+            : passed ? `${grade} 급수 도전 통과! 대단해!` : `${grade} 기준 ${pct}% — 조금만 더 하면 합격이야!`}
         </p>
 
-        <div className="mt-4 grid grid-cols-3 gap-2 text-left">
+        <div className={`mt-4 grid gap-2 text-left ${practice ? 'grid-cols-2' : 'grid-cols-3'}`}>
           <div className="rounded-2xl bg-panel px-3 py-3">
             <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>점수</div>
             <div className="mt-1 text-lg font-extrabold">{payload.score}<span className="text-xs" style={{ color: 'var(--muted)' }}> / {payload.total}</span></div>
@@ -189,10 +192,12 @@ export default function ExamResultContent() {
             <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>정답률</div>
             <div className="mt-1 text-lg font-extrabold">{pct}%</div>
           </div>
-          <div className="rounded-2xl bg-panel px-3 py-3">
-            <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>합격선</div>
-            <div className="mt-1 text-lg font-extrabold">70%</div>
-          </div>
+          {!practice && (
+            <div className="rounded-2xl bg-panel px-3 py-3">
+              <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>합격선</div>
+              <div className="mt-1 text-lg font-extrabold">70%</div>
+            </div>
+          )}
         </div>
       </Card>
 
@@ -242,7 +247,7 @@ export default function ExamResultContent() {
 
       <div className="fixed inset-x-0 bottom-0 z-20 border-t" style={{ background: 'var(--bar)', borderColor: 'var(--line)' }}>
         <div className="mx-auto flex w-full max-w-md gap-2 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
-          <Link href={`/exam/session?grade=${encodeURIComponent(grade)}&mode=quick`} className="btn btn-primary focus-ring inline-flex flex-1 items-center justify-center">다시 도전 🔄</Link>
+          <Link href={`/exam/session?${again}`} className="btn btn-primary focus-ring inline-flex flex-1 items-center justify-center">{practice ? '다시 훈련 🔄' : '다시 도전 🔄'}</Link>
           <button onClick={drawAndShare} className="btn btn-ghost focus-ring inline-flex flex-1 items-center justify-center">
             {shared ? '공유 완료 ✅' : '공유 📤'}
           </button>
@@ -254,7 +259,7 @@ export default function ExamResultContent() {
 
 /** XP 획득 카드 */
 function XpCard({ score, passed }: { score: number; passed: boolean }) {
-  const earnedXp = score * XP_PER_QUESTION + (passed ? XP_PASS_BONUS : 0);
+  const earnedXp = examXp(score, passed);
   const st = loadState();
   const xp = xpProgress(st.gamification?.xpTotal || 0);
   const badges = st.gamification?.badges || [];

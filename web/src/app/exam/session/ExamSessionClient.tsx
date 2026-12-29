@@ -6,8 +6,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Card } from '@/components/ui/Card';
 import MatchingQuestion from '@/components/exam/MatchingQuestion';
 import { generateExam, isPass, type ExamQuestion, type ExamMode, type ExamType, examTypeLabel } from '@/lib/exam/generator';
-import { loadState, saveState, recordExamResult } from '@/lib/storage';
-import { applyAnswer } from '@/lib/srs';
+import { bumpDailyQuizStats, loadState, saveState, recordExamResult } from '@/lib/storage';
+import { applyAnswer, initialProgress } from '@/lib/srs';
 import { ALL_KANJI } from '@/lib/kanji';
 import type { GradeLabel } from '@/lib/types';
 
@@ -39,22 +39,15 @@ export default function ExamSessionClient() {
   const done = qIdx >= questions.length && questions.length > 0;
   const progress = questions.length > 0 ? Math.round(((qIdx) / questions.length) * 100) : 0;
 
-  // SRS 반영
-  const commitResult = useCallback((isCorrect: boolean, kanjiId: string) => {
-    if (kanjiId.startsWith('idiom-')) return; // 사자성어는 SRS 대상 아님
+  // 답 1개를 오늘 통계와 복습 일정에 반영
+  const commitResult = useCallback((isCorrect: boolean, { kanjiId, type }: ExamQuestion) => {
     const now = Date.now();
-    const st = loadState();
-    const prev = st.progress[kanjiId];
-    if (!prev) return;
-    const k = ALL_KANJI.find((x) => x.id === kanjiId);
-    st.progress[kanjiId] = applyAnswer(prev, isCorrect, now, { gradeLabel: k?.gradeLabel });
+    const st = bumpDailyQuizStats(loadState(), { at: now, correct: isCorrect });
 
-    const today = new Date().toISOString().slice(0, 10);
-    if (!st.stats.daily) st.stats.daily = {};
-    if (!st.stats.daily[today]) st.stats.daily[today] = { answered: 0, correct: 0, wrong: 0 };
-    st.stats.daily[today].answered += 1;
-    if (isCorrect) st.stats.daily[today].correct += 1;
-    else st.stats.daily[today].wrong += 1;
+    const k = ALL_KANJI.find((x) => x.id === kanjiId); // 사자성어는 한자 1자가 아니라 진도가 없다
+    // 짝짓기는 맞을 때까지 고를 수 있어, 처음 보는 한자를 아는 것으로 남기지 않는다
+    const prev = k && (st.progress[k.id] ?? (type === 'matching' ? undefined : initialProgress(now)));
+    if (k && prev) st.progress[k.id] = applyAnswer(prev, isCorrect, now, { gradeLabel: k.gradeLabel });
 
     saveState(st);
   }, []);
@@ -72,7 +65,7 @@ export default function ExamSessionClient() {
       if (a.correct) byType[a.type].correct += 1;
     }
 
-    const passed = isPass(score, total, grade);
+    const passed = isPass(score, total, grade, mode);
     const finishedAt = Date.now();
 
     // XP + 이력 + 뱃지 저장
@@ -100,7 +93,7 @@ export default function ExamSessionClient() {
     const isCorrect = value === q.answer;
     setFeedback({ correct: isCorrect, answer: q.answer });
     setAnswers((a) => [...a, { qid: q.id, correct: isCorrect, kanjiId: q.kanjiId, type: q.type, chosen: value }]);
-    commitResult(isCorrect, q.kanjiId);
+    commitResult(isCorrect, q);
 
     // 오답은 정답을 읽고 "다음"을 눌러야 넘어간다
     if (isCorrect) setTimeout(goNext, 500);
@@ -110,7 +103,7 @@ export default function ExamSessionClient() {
   const handleMatchComplete = useCallback((allCorrect: boolean) => {
     if (!q) return;
     setAnswers((a) => [...a, { qid: q.id, correct: allCorrect, kanjiId: q.kanjiId, type: q.type, chosen: allCorrect ? 'matched' : 'failed' }]);
-    commitResult(allCorrect, q.kanjiId);
+    commitResult(allCorrect, q);
     setQIdx((i) => i + 1);
   }, [q, commitResult]);
 
@@ -154,7 +147,7 @@ export default function ExamSessionClient() {
               <div className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>{q.subtitle}</div>
             )}
           </Card>
-          <MatchingQuestion pairs={q.matchPairs!} onComplete={handleMatchComplete} />
+          <MatchingQuestion key={q.id} pairs={q.matchPairs!} onComplete={handleMatchComplete} />
         </>
       ) : (
         /* 일반 4지선다 */
