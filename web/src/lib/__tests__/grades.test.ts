@@ -20,7 +20,6 @@ describe('급수', () => {
 
 describe('시험 어휘', () => {
   const known = new Map(ALL_KANJI.map((k) => [k.hanja, k]));
-  const rank = (h: string) => GRADE_LABELS.indexOf(known.get(h)!.gradeLabel);
 
   it('반대어·유의어는 배우는 한자만 쓴다', () => {
     expect([...antonyms, ...synonyms].flatMap((e) => [e.a, e.b]).filter((h) => !known.has(h))).toEqual([]);
@@ -37,9 +36,13 @@ describe('시험 어휘', () => {
     expect(idioms.map((e) => e.chars)).not.toContain('水魚交歡');
   });
 
-  it('5급Ⅱ부터 나오는 사자성어는 5급Ⅱ까지의 한자로만 되어 있다', () => {
-    const own = idioms.filter((e) => e.minGrade === '5급Ⅱ');
-    expect(own.length).toBeGreaterThanOrEqual(5);
-    for (const e of own) expect(Math.max(...[...e.chars].map(rank))).toBe(GRADE_LABELS.indexOf('5급Ⅱ'));
+  it('같은 짝이 반대어와 유의어에 함께 있거나 되풀이되지 않는다', () => {
+    const keys = [...antonyms, ...synonyms].map((e) => [e.a, e.b].sort().join(''));
+    expect(keys.filter((k, i) => keys.indexOf(k) !== i)).toEqual([]);
+  });
+
+  it('公-私는 반대어다', () => {
+    const has = (list: typeof antonyms) => list.some((e) => e.a === '公' && e.b === '私');
+    expect([has(antonyms), has(synonyms)]).toEqual([true, false]);
   });
 });

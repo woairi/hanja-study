@@ -114,7 +114,7 @@
       "西"
     ],
     "exampleWord": "남쪽(南─)",
-    "exampleMeaning": "따뜻한 방향",
+    "exampleMeaning": "북쪽의 반대쪽, 나침반의 S극이 가리키는 쪽",
     "radicalMeaning": "열"
   },
   {
@@ -165,8 +165,8 @@
       "天",
       "夫"
     ],
-    "exampleWord": "대형",
-    "exampleMeaning": "큰 형태",
+    "exampleWord": "대형(大型)",
+    "exampleMeaning": "같은 종류 가운데 크기가 큰 것",
     "radicalMeaning": "큰"
   },
   {
@@ -216,7 +216,7 @@
       "草"
     ],
     "exampleWord": "만세(萬歲)",
-    "exampleMeaning": "만 년을 사시라는 뜻",
+    "exampleMeaning": "기쁠 때 두 손을 들고 외치는 말",
     "radicalMeaning": "풀"
   },
   {
@@ -335,8 +335,8 @@
       "東",
       "西"
     ],
-    "exampleWord": "북쪽",
-    "exampleMeaning": "위쪽 방향",
+    "exampleWord": "북쪽(北─)",
+    "exampleMeaning": "나침반의 N극이 가리키는 쪽",
     "radicalMeaning": "비수"
   },
   {
@@ -435,8 +435,8 @@
     "confusables": [
       "兄"
     ],
-    "exampleWord": "선생",
-    "exampleMeaning": "먼저 사는 사람 → 가르치는 사람",
+    "exampleWord": "선생(先生)",
+    "exampleMeaning": "학생을 가르치는 사람",
     "radicalMeaning": "어진사람"
   },
   {
@@ -452,8 +452,8 @@
       "少",
       "水"
     ],
-    "exampleWord": "소형",
-    "exampleMeaning": "작은 형태",
+    "exampleWord": "소형(小型)",
+    "exampleMeaning": "같은 종류 가운데 크기가 작은 것",
     "radicalMeaning": "작을"
   },
   {
@@ -470,8 +470,8 @@
       "永",
       "小"
     ],
-    "exampleWord": "수영",
-    "exampleMeaning": "물에서 운동",
+    "exampleWord": "수영(水泳)",
+    "exampleMeaning": "물속에서 헤엄치는 일",
     "radicalMeaning": "물"
   },
   {
@@ -505,8 +505,8 @@
       "千",
       "寸"
     ],
-    "exampleWord": "십분",
-    "exampleMeaning": "10분(열 분)",
+    "exampleWord": "십대(十代)",
+    "exampleMeaning": "열 살부터 열아홉 살까지의 나이",
     "radicalMeaning": "열"
   },
   {
@@ -521,8 +521,8 @@
     "confusables": [
       "二"
     ],
-    "exampleWord": "오월",
-    "exampleMeaning": "5월",
+    "exampleWord": "오월(五月)",
+    "exampleMeaning": "한 해의 다섯째 달",
     "radicalMeaning": "둘"
   },
   {
@@ -573,8 +573,8 @@
       "明",
       "朝"
     ],
-    "exampleWord": "월요일(月曜日)",
-    "exampleMeaning": "일요일 다음 날",
+    "exampleWord": "매월(每月)",
+    "exampleMeaning": "다달이, 달마다",
     "radicalMeaning": "달"
   },
   {
@@ -608,7 +608,7 @@
       "仁"
     ],
     "exampleWord": "인간(人間)",
-    "exampleMeaning": "사람과 사람 사이",
+    "exampleMeaning": "생각하고 말을 하며 살아가는 사람",
     "radicalMeaning": "사람"
   },
   {
@@ -626,7 +626,7 @@
       "日"
     ],
     "exampleWord": "일등(一等)",
-    "exampleMeaning": "첫째 차례",
+    "exampleMeaning": "순위나 등급에서 첫째",
     "radicalMeaning": "하나"
   },
   {
@@ -641,8 +641,8 @@
     "confusables": [
       "一"
     ],
-    "exampleWord": "일요일",
-    "exampleMeaning": "해의 날",
+    "exampleWord": "일요일(日曜日)",
+    "exampleMeaning": "토요일 다음에 오는, 많은 사람이 쉬는 날",
     "radicalMeaning": "해, 날"
   },
   {
@@ -658,8 +658,8 @@
       "張",
       "場"
     ],
-    "exampleWord": "장점(長點)",
-    "exampleMeaning": "좋은 점, 뛰어난 부분",
+    "exampleWord": "장화(長靴)",
+    "exampleMeaning": "목이 길게 올라오는 신발",
     "radicalMeaning": "긴"
   },
   {
@@ -708,7 +708,7 @@
       "淸"
     ],
     "exampleWord": "청소년(靑少年)",
-    "exampleMeaning": "푸른 나이의 젊은이",
+    "exampleMeaning": "어린이와 어른 사이의 젊은 사람",
     "radicalMeaning": "푸를"
   },
   {
@@ -759,8 +759,8 @@
       "王",
       "工"
     ],
-    "exampleWord": "토요일(土曜日)",
-    "exampleMeaning": "금요일 다음 날",
+    "exampleWord": "황토(黃土)",
+    "exampleMeaning": "누런 빛깔의 흙",
     "radicalMeaning": "흙"
   },
   {
@@ -809,8 +809,8 @@
       "朝",
       "漢"
     ],
-    "exampleWord": "대한민국",
-    "exampleMeaning": "우리 나라",
+    "exampleWord": "대한민국(大韓民國)",
+    "exampleMeaning": "우리나라의 정식 이름",
     "radicalMeaning": "가죽"
   },
   {
@@ -1060,8 +1060,8 @@
       "同",
       "問"
     ],
-    "exampleWord": "생명",
-    "exampleMeaning": "살아있는 것",
+    "exampleWord": "생명(生命)",
+    "exampleMeaning": "살아 있게 하는 힘, 목숨",
     "radicalMeaning": "입"
   },
   {
@@ -1077,8 +1077,8 @@
       "父",
       "交"
     ],
-    "exampleWord": "문화",
-    "exampleMeaning": "생활 양식",
+    "exampleWord": "문자(文字)",
+    "exampleMeaning": "말을 눈으로 볼 수 있게 적은 글자",
     "radicalMeaning": "글"
   },
   {
@@ -1295,7 +1295,7 @@
       "熱"
     ],
     "exampleWord": "자연(自然)",
-    "exampleMeaning": "스스로 그러함",
+    "exampleMeaning": "산·강·바다처럼 저절로 이루어진 것",
     "radicalMeaning": "불"
   },
   {
@@ -1362,8 +1362,8 @@
       "人",
       "八"
     ],
-    "exampleWord": "수입",
-    "exampleMeaning": "안으로 들여옴",
+    "exampleWord": "입학(入學)",
+    "exampleMeaning": "학생이 되어 학교에 들어감",
     "radicalMeaning": "들"
   },
   {
@@ -1416,8 +1416,8 @@
       "便",
       "主"
     ],
-    "exampleWord": "주거",
-    "exampleMeaning": "사는 곳",
+    "exampleWord": "주소(住所)",
+    "exampleMeaning": "사는 곳을 동네와 번호로 나타낸 것",
     "radicalMeaning": "사람"
   },
   {
@@ -1517,7 +1517,7 @@
       "川"
     ],
     "exampleWord": "천국(天國)",
-    "exampleMeaning": "하늘 나라",
+    "exampleMeaning": "걱정 없이 행복하다는 하늘나라",
     "radicalMeaning": "큰"
   },
   {
@@ -1533,8 +1533,8 @@
       "千",
       "天"
     ],
-    "exampleWord": "하천",
-    "exampleMeaning": "강/내",
+    "exampleWord": "하천(河川)",
+    "exampleMeaning": "강과 시내를 함께 이르는 말",
     "radicalMeaning": "내"
   },
   {
@@ -1633,7 +1633,7 @@
       "休"
     ],
     "exampleWord": "편의점(便宜店)",
-    "exampleMeaning": "쉽게 물건 사는 가게",
+    "exampleMeaning": "밤늦게까지 생활용품을 파는 가게",
     "radicalMeaning": "사람"
   },
   {
@@ -1718,7 +1718,7 @@
       "問"
     ],
     "exampleWord": "시간(時間)",
-    "exampleMeaning": "때의 사이",
+    "exampleMeaning": "어떤 때부터 어떤 때까지의 동안",
     "radicalMeaning": "문"
   },
   {
@@ -1751,8 +1751,8 @@
       "連",
       "運"
     ],
-    "exampleWord": "자동차(自動車)",
-    "exampleMeaning": "스스로 움직이는 탈것",
+    "exampleWord": "자전거(自轉車)",
+    "exampleMeaning": "발로 바퀴를 굴려 타고 가는 탈것",
     "radicalMeaning": "수레"
   },
   {
@@ -1800,8 +1800,8 @@
     "confusables": [
       "記"
     ],
-    "exampleWord": "공기",
-    "exampleMeaning": "숨 쉬는 기운",
+    "exampleWord": "공기(空氣)",
+    "exampleMeaning": "숨 쉴 때 들이마시는, 눈에 안 보이는 기체",
     "radicalMeaning": "기운"
   },
   {
@@ -1951,7 +1951,7 @@
       "音"
     ],
     "exampleWord": "독립(獨立)",
-    "exampleMeaning": "홀로 섬",
+    "exampleMeaning": "남에게 기대지 않고 스스로 해 나감",
     "radicalMeaning": "설"
   },
   {
@@ -2017,8 +2017,8 @@
       "力",
       "放"
     ],
-    "exampleWord": "방법(方法)",
-    "exampleMeaning": "일을 하는 길",
+    "exampleWord": "사방(四方)",
+    "exampleMeaning": "동·서·남·북 네 방향",
     "radicalMeaning": "모"
   },
   {
@@ -2121,8 +2121,8 @@
       "毛",
       "守"
     ],
-    "exampleWord": "선수(選手)",
-    "exampleMeaning": "뽑힌 사람, 운동선수",
+    "exampleWord": "박수(拍手)",
+    "exampleMeaning": "두 손뼉을 마주 침",
     "radicalMeaning": "손"
   },
   {
@@ -2237,8 +2237,8 @@
       "孝",
       "自"
     ],
-    "exampleWord": "자녀",
-    "exampleMeaning": "아이",
+    "exampleWord": "자녀(子女)",
+    "exampleMeaning": "아들과 딸",
     "radicalMeaning": "아들"
   },
   {
@@ -2253,8 +2253,8 @@
     "confusables": [
       "子"
     ],
-    "exampleWord": "자연(自然)",
-    "exampleMeaning": "스스로 그러함",
+    "exampleWord": "자습(自習)",
+    "exampleMeaning": "혼자 스스로 공부하여 익힘",
     "radicalMeaning": "스스로"
   },
   {
@@ -2287,7 +2287,7 @@
       "雪"
     ],
     "exampleWord": "전화(電話)",
-    "exampleMeaning": "전기로 하는 말",
+    "exampleMeaning": "멀리 있는 사람과 말을 주고받는 기계",
     "radicalMeaning": "비"
   },
   {
@@ -2352,8 +2352,8 @@
     "confusables": [
       "族"
     ],
-    "exampleWord": "만족(滿足)",
-    "exampleMeaning": "넉넉하게 채워짐",
+    "exampleWord": "족구(足球)",
+    "exampleMeaning": "발로 공을 차서 네트를 넘기는 경기",
     "radicalMeaning": "발"
   },
   {
@@ -2384,8 +2384,8 @@
     "confusables": [
       "植"
     ],
-    "exampleWord": "직접(直接)",
-    "exampleMeaning": "곧바로 만남",
+    "exampleWord": "직선(直線)",
+    "exampleMeaning": "굽거나 꺾이지 않은 곧은 선",
     "radicalMeaning": "눈"
   },
   {
@@ -2401,8 +2401,8 @@
       "半",
       "干"
     ],
-    "exampleWord": "평화(平和)",
-    "exampleMeaning": "고르고 화목함",
+    "exampleWord": "평지(平地)",
+    "exampleMeaning": "높낮이가 없이 평평한 땅",
     "radicalMeaning": "방패"
   },
   {
@@ -2519,7 +2519,7 @@
       "復"
     ],
     "exampleWord": "후배(後輩)",
-    "exampleMeaning": "뒤에 온 사람",
+    "exampleMeaning": "같은 학교에 나중에 들어온 사람",
     "radicalMeaning": "걸을"
   },
   {
@@ -2551,8 +2551,8 @@
       "弱",
       "勇"
     ],
-    "exampleWord": "강점",
-    "exampleMeaning": "강한 점",
+    "exampleWord": "강점(強點)",
+    "exampleMeaning": "남보다 뛰어나거나 유리한 점",
     "radicalMeaning": "활"
   },
   {
@@ -2569,7 +2569,7 @@
       "門"
     ],
     "exampleWord": "개방(開放)",
-    "exampleMeaning": "열어서 놓아줌",
+    "exampleMeaning": "문을 열어 누구나 드나들게 함",
     "radicalMeaning": "문"
   },
   {
@@ -2721,7 +2721,7 @@
       "綠"
     ],
     "exampleWord": "학급(學級)",
-    "exampleMeaning": "배움의 등급",
+    "exampleMeaning": "한 교실에서 함께 배우는 학생들의 반",
     "radicalMeaning": "실"
   },
   {
@@ -2871,7 +2871,7 @@
       "根"
     ],
     "exampleWord": "이씨(李氏)",
-    "exampleMeaning": "오얏나무 성씨",
+    "exampleMeaning": "이순신처럼 성이 ‘이’인 사람",
     "radicalMeaning": "나무"
   },
   {
@@ -2887,8 +2887,8 @@
       "自",
       "百"
     ],
-    "exampleWord": "목표(目標)",
-    "exampleMeaning": "이루려고 하는 것",
+    "exampleWord": "주목(注目)",
+    "exampleMeaning": "눈길을 한곳에 모아 봄",
     "radicalMeaning": "눈"
   },
   {
@@ -2904,7 +2904,7 @@
       "米"
     ],
     "exampleWord": "미술(美術)",
-    "exampleMeaning": "아름다움을 표현하는 예술",
+    "exampleMeaning": "그림이나 조각으로 아름다움을 나타내는 예술",
     "radicalMeaning": "양"
   },
   {
@@ -2938,7 +2938,7 @@
       "根"
     ],
     "exampleWord": "박씨(朴氏)",
-    "exampleMeaning": "박 성씨",
+    "exampleMeaning": "박혁거세처럼 성이 ‘박’인 사람",
     "radicalMeaning": "나무"
   },
   {
@@ -3037,7 +3037,7 @@
       "死"
     ],
     "exampleWord": "대사(大使)",
-    "exampleMeaning": "나라를 대표하는 사람",
+    "exampleMeaning": "나라를 대표해 다른 나라에 가 있는 사람",
     "radicalMeaning": "사람"
   },
   {
@@ -3119,7 +3119,7 @@
       "系"
     ],
     "exampleWord": "손자(孫子)",
-    "exampleMeaning": "아들의 아들",
+    "exampleMeaning": "아들이나 딸이 낳은 아들",
     "radicalMeaning": "아들"
   },
   {
@@ -3237,7 +3237,7 @@
       "野"
     ],
     "exampleWord": "야간(夜間)",
-    "exampleMeaning": "밤 사이",
+    "exampleMeaning": "해가 진 뒤부터 다시 뜨기 전까지의 동안",
     "radicalMeaning": "저녁"
   },
   {
@@ -3253,7 +3253,7 @@
       "夜"
     ],
     "exampleWord": "야외(野外)",
-    "exampleMeaning": "들 바깥",
+    "exampleMeaning": "도시에서 떨어진 들판이나 건물 밖",
     "radicalMeaning": "마을"
   },
   {
@@ -3509,7 +3509,7 @@
       "童"
     ],
     "exampleWord": "문장(文章)",
-    "exampleMeaning": "글의 묶음",
+    "exampleMeaning": "한 가지 생각을 끝맺어 나타낸 글의 단위",
     "radicalMeaning": "설"
   },
   {
@@ -3558,8 +3558,8 @@
     "confusables": [
       "服"
     ],
-    "exampleWord": "조선(朝鮮)",
-    "exampleMeaning": "옛 나라 이름",
+    "exampleWord": "조회(朝會)",
+    "exampleMeaning": "학교에서 아침에 모여 하는 모임",
     "radicalMeaning": "달"
   },
   {
@@ -3624,8 +3624,8 @@
     "confusables": [
       "失"
     ],
-    "exampleWord": "태양(太陽)",
-    "exampleMeaning": "큰 해",
+    "exampleWord": "태극기(太極旗)",
+    "exampleMeaning": "태극 무늬가 있는 우리나라 국기",
     "radicalMeaning": "큰"
   },
   {
@@ -3759,7 +3759,7 @@
       "強"
     ],
     "exampleWord": "황금(黃金)",
-    "exampleMeaning": "누런 쇠, 금",
+    "exampleMeaning": "누런빛이 나는 금",
     "radicalMeaning": "누를"
   },
   {
@@ -3808,7 +3808,7 @@
       "各"
     ],
     "exampleWord": "삼각형(三角形)",
-    "exampleMeaning": "세 모서리를 가진 도형",
+    "exampleMeaning": "각이 세 개 있는 도형",
     "radicalMeaning": "뿔"
   },
   {
@@ -3890,7 +3890,7 @@
       "功"
     ],
     "exampleWord": "공동(共同)",
-    "exampleMeaning": "함께 같이",
+    "exampleMeaning": "여럿이 일을 같이 함",
     "radicalMeaning": "여덟"
   },
   {
@@ -3907,8 +3907,8 @@
       "共",
       "勇"
     ],
-    "exampleWord": "성공",
-    "exampleMeaning": "이룬 결과",
+    "exampleWord": "성공(成功)",
+    "exampleMeaning": "목적한 일을 뜻대로 이룸",
     "radicalMeaning": "힘"
   },
   {
@@ -3974,7 +3974,7 @@
       "現"
     ],
     "exampleWord": "야구(野球)",
-    "exampleMeaning": "들에서 하는 공놀이",
+    "exampleMeaning": "던진 공을 방망이로 치고 달리는 경기",
     "radicalMeaning": "구슬"
   },
   {
@@ -4056,8 +4056,8 @@
       "作",
       "信"
     ],
-    "exampleWord": "시대(時代)",
-    "exampleMeaning": "일정한 때",
+    "exampleWord": "대신(代身)",
+    "exampleMeaning": "다른 사람이나 물건의 자리를 맡음",
     "radicalMeaning": "사람"
   },
   {
@@ -4072,8 +4072,8 @@
     "confusables": [
       "樹"
     ],
-    "exampleWord": "대응",
-    "exampleMeaning": "맞서 처리",
+    "exampleWord": "대답(對答)",
+    "exampleMeaning": "부르거나 묻는 말에 답함",
     "radicalMeaning": "마디"
   },
   {
@@ -4172,8 +4172,8 @@
     "confusables": [
       "分"
     ],
-    "exampleWord": "이익",
-    "exampleMeaning": "남는 것",
+    "exampleWord": "편리(便利)",
+    "exampleMeaning": "편하고 이용하기 쉬움",
     "radicalMeaning": "칼"
   },
   {
@@ -4206,8 +4206,8 @@
     "confusables": [
       "昨"
     ],
-    "exampleWord": "설명",
-    "exampleMeaning": "밝게 알려줌",
+    "exampleWord": "설명(說明)",
+    "exampleMeaning": "잘 알 수 있게 풀어서 말해 줌",
     "radicalMeaning": "해, 날"
   },
   {
@@ -4256,8 +4256,8 @@
     "confusables": [
       "半"
     ],
-    "exampleWord": "반대",
-    "exampleMeaning": "거꾸로",
+    "exampleWord": "반대(反對)",
+    "exampleMeaning": "의견이나 행동에 맞서 따르지 않음",
     "radicalMeaning": "또"
   },
   {
@@ -4308,7 +4308,7 @@
       "方"
     ],
     "exampleWord": "방송(放送)",
-    "exampleMeaning": "내보내 알림",
+    "exampleMeaning": "라디오나 텔레비전으로 소식을 내보냄",
     "radicalMeaning": "칠"
   },
   {
@@ -4389,8 +4389,8 @@
       "泉",
       "綠"
     ],
-    "exampleWord": "노선(路線)",
-    "exampleMeaning": "다니는 줄",
+    "exampleWord": "점선(點線)",
+    "exampleMeaning": "점이나 짧은 줄을 늘어놓아 만든 선",
     "radicalMeaning": "실"
   },
   {
@@ -4470,8 +4470,8 @@
     "confusables": [
       "行"
     ],
-    "exampleWord": "기술",
-    "exampleMeaning": "재주/방법",
+    "exampleWord": "마술(魔術)",
+    "exampleMeaning": "빠른 손놀림으로 신기한 일을 보이는 재주",
     "radicalMeaning": "다닐"
   },
   {
@@ -4504,8 +4504,8 @@
       "信",
       "神"
     ],
-    "exampleWord": "자신(自身)",
-    "exampleMeaning": "바로 그 사람",
+    "exampleWord": "신장(身長)",
+    "exampleMeaning": "몸의 길이, 키",
     "radicalMeaning": "몸"
   },
   {
@@ -4575,8 +4575,8 @@
       "強",
       "勇"
     ],
-    "exampleWord": "약점",
-    "exampleMeaning": "약한 점",
+    "exampleWord": "약점(弱點)",
+    "exampleMeaning": "모자라서 남에게 뒤지는 점",
     "radicalMeaning": "활"
   },
   {
@@ -4607,8 +4607,8 @@
     "confusables": [
       "樂"
     ],
-    "exampleWord": "산업",
-    "exampleMeaning": "일/사업",
+    "exampleWord": "산업(産業)",
+    "exampleMeaning": "사람에게 필요한 것을 만들어 내는 일",
     "radicalMeaning": "나무"
   },
   {
@@ -4641,7 +4641,7 @@
       "角"
     ],
     "exampleWord": "사용(使用)",
-    "exampleMeaning": "써서 쓰임",
+    "exampleMeaning": "필요한 일에 물건을 씀",
     "radicalMeaning": "쓸"
   },
   {
@@ -4761,7 +4761,7 @@
       "寸"
     ],
     "exampleWord": "천재(天才)",
-    "exampleMeaning": "하늘이 내린 재주",
+    "exampleMeaning": "타고난 재주가 아주 뛰어난 사람",
     "radicalMeaning": "손"
   },
   {
@@ -4793,8 +4793,8 @@
     "confusables": [
       "建"
     ],
-    "exampleWord": "가정(家庭)",
-    "exampleMeaning": "집안, 가족이 사는 곳",
+    "exampleWord": "정원(庭園)",
+    "exampleMeaning": "집 안에 꽃과 나무를 가꾸어 놓은 뜰",
     "radicalMeaning": "넓은 집"
   },
   {
@@ -4862,7 +4862,7 @@
       "進"
     ],
     "exampleWord": "수집(蒐集)",
-    "exampleMeaning": "모아 모음",
+    "exampleMeaning": "우표나 동전 같은 물건을 찾아 모음",
     "radicalMeaning": "새"
   },
   {
@@ -4878,7 +4878,7 @@
       "空"
     ],
     "exampleWord": "창문(窓門)",
-    "exampleMeaning": "벽에 낸 구멍",
+    "exampleMeaning": "빛과 바람이 들어오도록 벽에 낸 문",
     "radicalMeaning": "구멍"
   },
   {
@@ -4895,7 +4895,7 @@
       "注"
     ],
     "exampleWord": "청소(淸掃)",
-    "exampleMeaning": "깨끗이 씻음",
+    "exampleMeaning": "쓸고 닦아서 깨끗하게 함",
     "radicalMeaning": "물"
   },
   {
@@ -4962,8 +4962,8 @@
       "年",
       "平"
     ],
-    "exampleWord": "행복",
-    "exampleMeaning": "좋은 일",
+    "exampleWord": "행복(幸福)",
+    "exampleMeaning": "기쁘고 만족스러워 흐뭇한 상태",
     "radicalMeaning": "방패"
   },
   {
@@ -4997,7 +4997,7 @@
       "刑"
     ],
     "exampleWord": "도형(圖形)",
-    "exampleMeaning": "모양을 그린 것",
+    "exampleMeaning": "삼각형이나 원처럼 점과 선으로 된 모양",
     "radicalMeaning": "터럭"
   },
   {
@@ -5013,7 +5013,7 @@
       "各"
     ],
     "exampleWord": "평화(平和)",
-    "exampleMeaning": "고르고 화목함",
+    "exampleMeaning": "전쟁이나 다툼이 없이 평온함",
     "radicalMeaning": "입"
   },
   {
@@ -5436,8 +5436,8 @@
     "radical": "犬",
     "totalStrokes": 16,
     "confusables": [],
-    "exampleWord": "독도(獨島)",
-    "exampleMeaning": "동해에 있는 우리나라 섬",
+    "exampleWord": "독창(獨唱)",
+    "exampleMeaning": "혼자서 노래를 부름",
     "radicalMeaning": "개"
   },
   {
@@ -5453,8 +5453,8 @@
       "良",
       "望"
     ],
-    "exampleWord": "낭독(朗讀)",
-    "exampleMeaning": "소리 내어 읽음",
+    "exampleWord": "명랑(明朗)",
+    "exampleMeaning": "밝고 활발함",
     "radicalMeaning": "달"
   },
   {
@@ -5661,7 +5661,7 @@
     "totalStrokes": 14,
     "confusables": [],
     "exampleWord": "축복(祝福)",
-    "exampleMeaning": "잘되기를 빌어 줌",
+    "exampleMeaning": "행복하기를 빌어 줌",
     "radicalMeaning": "보일"
   },
   {
@@ -5706,8 +5706,8 @@
     "confusables": [
       "仕"
     ],
-    "exampleWord": "장사(壯士)",
-    "exampleMeaning": "힘이 아주 센 사람",
+    "exampleWord": "신사(紳士)",
+    "exampleMeaning": "점잖고 예의 바른 남자",
     "radicalMeaning": "선비"
   },
   {
@@ -5922,8 +5922,8 @@
       "客",
       "宅"
     ],
-    "exampleWord": "숙제(宿題)",
-    "exampleMeaning": "집에서 해 오는 공부",
+    "exampleWord": "숙소(宿所)",
+    "exampleMeaning": "집을 떠나 잠시 자는 곳",
     "radicalMeaning": "집"
   },
   {
@@ -6036,8 +6036,8 @@
       "的",
       "結"
     ],
-    "exampleWord": "절약(節約)",
-    "exampleMeaning": "함부로 쓰지 않고 아낌",
+    "exampleWord": "예약(豫約)",
+    "exampleMeaning": "미리 약속해 둠",
     "radicalMeaning": "실"
   },
   {
@@ -6113,7 +6113,7 @@
       "雨"
     ],
     "exampleWord": "성운(星雲)",
-    "exampleMeaning": "구름처럼 보이는 별의 무리",
+    "exampleMeaning": "우주의 먼지와 가스가 구름처럼 모인 것",
     "radicalMeaning": "비"
   },
   {
@@ -6311,8 +6311,8 @@
     "confusables": [
       "到"
     ],
-    "exampleWord": "친절(親切)",
-    "exampleMeaning": "정답고 상냥하게 대함",
+    "exampleWord": "품절(品切)",
+    "exampleMeaning": "물건이 다 팔려 없음",
     "radicalMeaning": "칼"
   },
   {
@@ -6846,8 +6846,8 @@
     "confusables": [
       "固"
     ],
-    "exampleWord": "사고(思考)",
-    "exampleMeaning": "생각함",
+    "exampleWord": "참고(參考)",
+    "exampleMeaning": "도움이 될 만한 것을 살펴봄",
     "radicalMeaning": "늙을"
   },
   {
@@ -6949,8 +6949,8 @@
       "現",
       "視"
     ],
-    "exampleWord": "규칙",
-    "exampleMeaning": "지켜야 할 정함",
+    "exampleWord": "규칙(規則)",
+    "exampleMeaning": "여럿이 다 같이 지키기로 정한 약속",
     "radicalMeaning": "볼"
   },
   {
@@ -6965,8 +6965,8 @@
     "confusables": [
       "終"
     ],
-    "exampleWord": "급여(給與)",
-    "exampleMeaning": "돈을 줌",
+    "exampleWord": "급식(給食)",
+    "exampleMeaning": "학교 같은 곳에서 밥을 줌",
     "radicalMeaning": "실"
   },
   {
@@ -6985,7 +6985,7 @@
       "浴"
     ],
     "exampleWord": "기차(汽車)",
-    "exampleMeaning": "김을 내며 달리는 차",
+    "exampleMeaning": "옛날에는 김을 뿜으며 철길을 달리던 차",
     "radicalMeaning": "물"
   },
   {
@@ -7001,7 +7001,7 @@
       "旗"
     ],
     "exampleWord": "기간(期間)",
-    "exampleMeaning": "정해진 때",
+    "exampleMeaning": "어느 때부터 다른 때까지의 동안",
     "radicalMeaning": "달"
   },
   {
@@ -7017,8 +7017,8 @@
       "打",
       "汽"
     ],
-    "exampleWord": "기술",
-    "exampleMeaning": "재주/방법",
+    "exampleWord": "기술(技術)",
+    "exampleMeaning": "무엇을 만들거나 다루는 솜씨",
     "radicalMeaning": "손"
   },
   {
@@ -7033,8 +7033,8 @@
     "confusables": [
       "可"
     ],
-    "exampleWord": "길조(吉兆)",
-    "exampleMeaning": "좋은 징조",
+    "exampleWord": "길몽(吉夢)",
+    "exampleMeaning": "좋은 일이 생길 것 같은 꿈",
     "radicalMeaning": "입"
   },
   {
@@ -7050,8 +7050,8 @@
       "增",
       "墓"
     ],
-    "exampleWord": "제단(祭壇)",
-    "exampleMeaning": "제사 지내는 곳",
+    "exampleWord": "화단(花壇)",
+    "exampleMeaning": "꽃을 심으려고 흙을 높여 꾸민 꽃밭",
     "radicalMeaning": "흙"
   },
   {
@@ -7099,7 +7099,7 @@
       "都"
     ],
     "exampleWord": "제주도(濟州島)",
-    "exampleMeaning": "바다에 둘러싸인 땅",
+    "exampleMeaning": "우리나라에서 가장 큰 섬",
     "radicalMeaning": "산"
   },
   {
@@ -7149,7 +7149,7 @@
       "里"
     ],
     "exampleWord": "분량(分量)",
-    "exampleMeaning": "나눈 양",
+    "exampleMeaning": "많거나 적은 정도",
     "radicalMeaning": "마을"
   },
   {
@@ -7165,8 +7165,8 @@
       "令",
       "頭"
     ],
-    "exampleWord": "영역",
-    "exampleMeaning": "범위/구역",
+    "exampleWord": "대통령(大統領)",
+    "exampleMeaning": "나라를 대표하고 이끄는 사람",
     "radicalMeaning": "머리"
   },
   {
@@ -7217,8 +7217,8 @@
       "鳥",
       "驗"
     ],
-    "exampleWord": "경마(競馬)",
-    "exampleMeaning": "말 달리기 겨루기",
+    "exampleWord": "승마(乘馬)",
+    "exampleMeaning": "말을 타고 하는 운동",
     "radicalMeaning": "말"
   },
   {
@@ -7251,8 +7251,8 @@
       "京",
       "交"
     ],
-    "exampleWord": "사망(死亡)",
-    "exampleMeaning": "목숨을 잃음",
+    "exampleWord": "멸망(滅亡)",
+    "exampleMeaning": "나라가 망하여 없어짐",
     "radicalMeaning": "돼지해 머리"
   },
   {
@@ -7394,7 +7394,7 @@
       "河"
     ],
     "exampleWord": "빙하(氷河)",
-    "exampleMeaning": "얼어붙은 강",
+    "exampleMeaning": "쌓인 눈이 굳어 천천히 흘러내리는 얼음",
     "radicalMeaning": "물"
   },
   {
@@ -7464,8 +7464,8 @@
       "買",
       "費"
     ],
-    "exampleWord": "상장",
-    "exampleMeaning": "잘해서 받는 상",
+    "exampleWord": "상장(賞狀)",
+    "exampleMeaning": "칭찬하는 글을 적어 상으로 주는 종이",
     "radicalMeaning": "조개"
   },
   {
@@ -7480,8 +7480,8 @@
     "confusables": [
       "豫"
     ],
-    "exampleWord": "질서(秩序)",
-    "exampleMeaning": "가지런히 늘어선 차례",
+    "exampleWord": "순서(順序)",
+    "exampleMeaning": "앞과 뒤가 정해진 차례",
     "radicalMeaning": "넓은 집"
   },
   {
@@ -7497,8 +7497,8 @@
       "唱",
       "船"
     ],
-    "exampleWord": "개선",
-    "exampleMeaning": "좋게 만듦",
+    "exampleWord": "선행(善行)",
+    "exampleMeaning": "착한 행동",
     "radicalMeaning": "입"
   },
   {
@@ -7647,8 +7647,8 @@
     "confusables": [
       "落"
     ],
-    "exampleWord": "엽서(葉書)",
-    "exampleMeaning": "봉투 없이 보내는 편지",
+    "exampleWord": "침엽수(針葉樹)",
+    "exampleMeaning": "바늘처럼 뾰족한 잎이 달린 나무",
     "radicalMeaning": "풀"
   },
   {
@@ -7665,7 +7665,7 @@
       "家"
     ],
     "exampleWord": "옥상(屋上)",
-    "exampleMeaning": "집 위",
+    "exampleMeaning": "건물 꼭대기의 평평하고 트인 곳",
     "radicalMeaning": "주검"
   },
   {
@@ -7698,7 +7698,7 @@
       "曲"
     ],
     "exampleWord": "요일(曜日)",
-    "exampleMeaning": "한 주의 날",
+    "exampleMeaning": "월요일·화요일처럼 한 주의 각 날",
     "radicalMeaning": "해, 날"
   },
   {
@@ -7886,8 +7886,8 @@
     "confusables": [
       "災"
     ],
-    "exampleWord": "재생(再生)",
-    "exampleMeaning": "다시 살아남",
+    "exampleWord": "재활용(再活用)",
+    "exampleMeaning": "버릴 물건을 고쳐 다시 씀",
     "radicalMeaning": "멀"
   },
   {
@@ -7903,8 +7903,8 @@
       "事",
       "靜"
     ],
-    "exampleWord": "경쟁",
-    "exampleMeaning": "다툼/겨룸",
+    "exampleWord": "전쟁(戰爭)",
+    "exampleMeaning": "나라와 나라가 군대로 싸움",
     "radicalMeaning": "손톱"
   },
   {
@@ -7923,7 +7923,7 @@
       "賣"
     ],
     "exampleWord": "저축(貯蓄)",
-    "exampleMeaning": "모아 쌓음",
+    "exampleMeaning": "돈을 아껴서 모아 둠",
     "radicalMeaning": "조개"
   },
   {
@@ -7939,7 +7939,7 @@
       "走"
     ],
     "exampleWord": "적색(赤色)",
-    "exampleMeaning": "빨간 색",
+    "exampleMeaning": "잘 익은 고추 같은 빨간색",
     "radicalMeaning": "붉을"
   },
   {
@@ -8106,7 +8106,7 @@
       "社"
     ],
     "exampleWord": "축하(祝賀)",
-    "exampleMeaning": "기쁜 일을 빎",
+    "exampleMeaning": "남의 좋은 일을 함께 기뻐하며 인사함",
     "radicalMeaning": "보일"
   },
   {
@@ -8137,8 +8137,8 @@
     "confusables": [
       "初"
     ],
-    "exampleWord": "규칙",
-    "exampleMeaning": "정한 법",
+    "exampleWord": "반칙(反則)",
+    "exampleMeaning": "경기나 놀이의 규칙을 어김",
     "radicalMeaning": "칼"
   },
   {
@@ -8173,8 +8173,8 @@
       "技",
       "他"
     ],
-    "exampleWord": "타격(打擊)",
-    "exampleMeaning": "때려 침",
+    "exampleWord": "타자(打者)",
+    "exampleMeaning": "야구에서 공을 치는 선수",
     "radicalMeaning": "손"
   },
   {
@@ -8191,7 +8191,7 @@
       "草"
     ],
     "exampleWord": "탁자(卓子)",
-    "exampleMeaning": "높은 상",
+    "exampleMeaning": "물건을 올려놓는 책상 모양의 가구",
     "radicalMeaning": "열"
   },
   {
@@ -8208,7 +8208,7 @@
       "無"
     ],
     "exampleWord": "석탄(石炭)",
-    "exampleMeaning": "태우는 돌",
+    "exampleMeaning": "땅속에서 캐내어 연료로 쓰는 검은 돌",
     "radicalMeaning": "불"
   },
   {
@@ -8261,8 +8261,8 @@
       "氷",
       "湖"
     ],
-    "exampleWord": "하천(河川)",
-    "exampleMeaning": "흐르는 물",
+    "exampleWord": "은하수(銀河水)",
+    "exampleMeaning": "밤하늘에 강처럼 길게 보이는 별 무리",
     "radicalMeaning": "물"
   },
   {
@@ -8278,7 +8278,7 @@
       "寫"
     ],
     "exampleWord": "한파(寒波)",
-    "exampleMeaning": "찬 기운의 물결",
+    "exampleMeaning": "겨울에 갑자기 몹시 추워지는 현상",
     "radicalMeaning": "집"
   },
   {
@@ -8380,8 +8380,8 @@
       "判",
       "刑"
     ],
-    "exampleWord": "시각(時刻)",
-    "exampleMeaning": "시간의 어느 한 때",
+    "exampleWord": "조각(彫刻)",
+    "exampleMeaning": "나무나 돌을 새기거나 깎아 만든 작품",
     "radicalMeaning": "칼"
   },
   {
@@ -8397,7 +8397,7 @@
       "覽"
     ],
     "exampleWord": "감각(感覺)",
-    "exampleMeaning": "눈·코·입·손으로 느끼는 것",
+    "exampleMeaning": "눈·코·귀·혀·살갗으로 느끼는 것",
     "radicalMeaning": "볼"
   },
   {
@@ -8647,8 +8647,8 @@
       "激",
       "損"
     ],
-    "exampleWord": "목격(目擊)",
-    "exampleMeaning": "어떤 일을 눈으로 직접 봄",
+    "exampleWord": "격파(擊破)",
+    "exampleMeaning": "단단한 것을 손이나 발로 쳐서 깨뜨림",
     "radicalMeaning": "손"
   },
   {
@@ -9018,8 +9018,8 @@
       "筋",
       "簡"
     ],
-    "exampleWord": "관리(管理)",
-    "exampleMeaning": "맡아서 돌보고 다스림",
+    "exampleWord": "혈관(血管)",
+    "exampleMeaning": "몸속에서 피가 흐르는 관",
     "radicalMeaning": "대나무"
   },
   {
@@ -9352,7 +9352,7 @@
       "絲"
     ],
     "exampleWord": "수납(收納)",
-    "exampleMeaning": "물건을 정리해 넣어 둠",
+    "exampleMeaning": "돈이나 물건을 받아 거두어들임",
     "radicalMeaning": "실"
   },
   {
@@ -9505,7 +9505,7 @@
       "量"
     ],
     "exampleWord": "식량(食糧)",
-    "exampleMeaning": "사람이 먹고 사는 먹을거리",
+    "exampleMeaning": "사람이 살아가는 데 필요한 먹을거리",
     "radicalMeaning": "쌀"
   },
   {
@@ -9574,8 +9574,8 @@
       "條",
       "朱"
     ],
-    "exampleWord": "유씨(柳氏)",
-    "exampleMeaning": "버들 류를 쓰는 성씨",
+    "exampleWord": "유관순(柳寬順)",
+    "exampleMeaning": "3·1 운동에 앞장선 독립운동가",
     "radicalMeaning": "나무"
   },
   {
@@ -9801,7 +9801,7 @@
       "犬"
     ],
     "exampleWord": "범인(犯人)",
-    "exampleMeaning": "잘못을 저지른 사람",
+    "exampleMeaning": "죄를 지은 사람",
     "radicalMeaning": "개"
   },
   {
@@ -9923,8 +9923,8 @@
       "資",
       "賊"
     ],
-    "exampleWord": "승부(勝負)",
-    "exampleMeaning": "이김과 짐",
+    "exampleWord": "부담(負擔)",
+    "exampleMeaning": "맡은 일이나 책임을 짊어짐",
     "radicalMeaning": "조개"
   },
   {
@@ -9957,8 +9957,8 @@
       "慰",
       "憲"
     ],
-    "exampleWord": "격분(激憤)",
-    "exampleMeaning": "몹시 화를 냄",
+    "exampleWord": "분노(憤怒)",
+    "exampleMeaning": "몹시 분하여 크게 화를 냄",
     "radicalMeaning": "마음"
   },
   {
@@ -10371,7 +10371,7 @@
       "敢"
     ],
     "exampleWord": "엄격(嚴格)",
-    "exampleMeaning": "규칙을 아주 엄하게 지킴",
+    "exampleMeaning": "말이나 태도, 규칙이 매우 엄함",
     "radicalMeaning": "입"
   },
   {
@@ -10984,7 +10984,7 @@
       "威"
     ],
     "exampleWord": "자세(姿勢)",
-    "exampleMeaning": "몸을 움직이거나 앉은 모양",
+    "exampleMeaning": "앉거나 서거나 움직일 때의 몸 모양",
     "radicalMeaning": "여자"
   },
   {
@@ -11325,7 +11325,7 @@
       "招"
     ],
     "exampleWord": "절반(折半)",
-    "exampleMeaning": "하나를 똑같이 둘로 나눈 것",
+    "exampleMeaning": "하나를 똑같이 둘로 나눈 것 중 한쪽",
     "radicalMeaning": "손"
   },
   {
@@ -11548,8 +11548,8 @@
       "庫",
       "底"
     ],
-    "exampleWord": "강좌(講座)",
-    "exampleMeaning": "배우려고 듣는 수업",
+    "exampleWord": "좌석(座席)",
+    "exampleMeaning": "앉을 수 있게 마련된 자리",
     "radicalMeaning": "넓은 집"
   },
   {
@@ -11637,8 +11637,8 @@
       "招",
       "批"
     ],
-    "exampleWord": "지속(持續)",
-    "exampleMeaning": "어떤 상태가 오래 이어짐",
+    "exampleWord": "소지품(所持品)",
+    "exampleMeaning": "몸에 지니고 있는 물건",
     "radicalMeaning": "손"
   },
   {
@@ -12248,7 +12248,7 @@
       "討"
     ],
     "exampleWord": "평가(評價)",
-    "exampleMeaning": "좋고 나쁨을 따짐",
+    "exampleMeaning": "가치나 수준을 따져서 매김",
     "radicalMeaning": "말씀"
   },
   {
@@ -12385,8 +12385,8 @@
       "怨",
       "閑"
     ],
-    "exampleWord": "원한(怨恨)",
-    "exampleMeaning": "억울하고 미운 마음",
+    "exampleWord": "한탄(恨歎)",
+    "exampleMeaning": "억울하거나 후회되어 한숨을 쉼",
     "radicalMeaning": "마음"
   },
   {
@@ -12526,7 +12526,7 @@
       "戒"
     ],
     "exampleWord": "혹시(或是)",
-    "exampleMeaning": "그럴지도 모르지만, 만일에",
+    "exampleMeaning": "'그럴 리는 없지만 만일에'라는 뜻의 말",
     "radicalMeaning": "창"
   },
   {
@@ -12845,8 +12845,8 @@
       "府",
       "床"
     ],
-    "exampleWord": "건강",
-    "exampleMeaning": "몸이 편안함",
+    "exampleWord": "건강(健康)",
+    "exampleMeaning": "몸과 마음이 탈 없이 튼튼함",
     "radicalMeaning": "넓은 집"
   },
   {
@@ -13049,7 +13049,7 @@
       "容"
     ],
     "exampleWord": "경찰관(警察官)",
-    "exampleMeaning": "치안을 맡아 일하는 공무원",
+    "exampleMeaning": "사람들의 안전을 지키는 공무원",
     "radicalMeaning": "집"
   },
   {
@@ -13067,8 +13067,8 @@
       "究",
       "句"
     ],
-    "exampleWord": "요구",
-    "exampleMeaning": "원함",
+    "exampleWord": "요구(要求)",
+    "exampleMeaning": "필요한 것을 달라고 함",
     "radicalMeaning": "물"
   },
   {
@@ -13156,8 +13156,8 @@
       "檢",
       "檀"
     ],
-    "exampleWord": "극한(極限)",
-    "exampleMeaning": "더는 넘기 어려운 끝",
+    "exampleWord": "남극(南極)",
+    "exampleMeaning": "지구의 남쪽 끝 지역",
     "radicalMeaning": "나무"
   },
   {
@@ -13293,8 +13293,8 @@
     "confusables": [
       "檀"
     ],
-    "exampleWord": "판단(判斷)",
-    "exampleMeaning": "생각하여 옳고 그름을 가림",
+    "exampleWord": "중단(中斷)",
+    "exampleMeaning": "하던 일을 중간에 멈춤",
     "radicalMeaning": "도끼"
   },
   {
@@ -13367,8 +13367,8 @@
       "造",
       "送"
     ],
-    "exampleWord": "도달",
-    "exampleMeaning": "이르다",
+    "exampleWord": "도달(到達)",
+    "exampleMeaning": "목적한 곳에 다다름",
     "radicalMeaning": "쉬엄쉬엄 갈"
   },
   {
@@ -13521,8 +13521,8 @@
     "confusables": [
       "豆"
     ],
-    "exampleWord": "북두(北斗)",
-    "exampleMeaning": "북쪽 하늘의 국자 모양 별자리",
+    "exampleWord": "북두칠성(北斗七星)",
+    "exampleMeaning": "북쪽 하늘의 국자 모양 일곱 별",
     "radicalMeaning": "말(되)"
   },
   {
@@ -13537,8 +13537,8 @@
     "confusables": [
       "斗"
     ],
-    "exampleWord": "완두(豌豆)",
-    "exampleMeaning": "동그랗고 작은 콩의 한 종류",
+    "exampleWord": "두부(豆腐)",
+    "exampleMeaning": "콩을 갈아서 굳혀 만든 음식",
     "radicalMeaning": "콩"
   },
   {
@@ -13606,7 +13606,7 @@
       "西"
     ],
     "exampleWord": "양쪽(兩─)",
-    "exampleMeaning": "왼쪽과 오른쪽 두 편",
+    "exampleMeaning": "이쪽과 저쪽, 두 쪽",
     "radicalMeaning": "들"
   },
   {
@@ -13656,8 +13656,8 @@
     "confusables": [
       "制"
     ],
-    "exampleWord": "나열(羅列)",
-    "exampleMeaning": "차례대로 줄 세움",
+    "exampleWord": "열차(列車)",
+    "exampleMeaning": "여러 칸을 한 줄로 이어 달리는 차",
     "radicalMeaning": "칼"
   },
   {
@@ -13709,8 +13709,8 @@
       "男",
       "番"
     ],
-    "exampleWord": "체류(滯留)",
-    "exampleMeaning": "어느 곳에 머무름",
+    "exampleWord": "유학(留學)",
+    "exampleMeaning": "다른 나라에 머물면서 공부함",
     "radicalMeaning": "밭"
   },
   {
@@ -13747,7 +13747,7 @@
       "減"
     ],
     "exampleWord": "만족(滿足)",
-    "exampleMeaning": "마음에 흡족함",
+    "exampleMeaning": "모자람 없이 마음에 듦",
     "radicalMeaning": "물"
   },
   {
@@ -13779,8 +13779,8 @@
     "confusables": [
       "手"
     ],
-    "exampleWord": "모포(毛布)",
-    "exampleMeaning": "두껍고 따뜻한 담요",
+    "exampleWord": "양모(羊毛)",
+    "exampleMeaning": "옷감을 만드는 데 쓰는 양의 털",
     "radicalMeaning": "터럭"
   },
   {
@@ -13868,8 +13868,8 @@
       "員",
       "句"
     ],
-    "exampleWord": "의미(意味)",
-    "exampleMeaning": "뜻, 맛",
+    "exampleWord": "조미료(調味料)",
+    "exampleMeaning": "음식의 맛을 내려고 넣는 재료",
     "radicalMeaning": "입"
   },
   {
@@ -13978,8 +13978,8 @@
       "承",
       "指"
     ],
-    "exampleWord": "예배(禮拜)",
-    "exampleMeaning": "종교에서 예를 올림",
+    "exampleWord": "세배(歲拜)",
+    "exampleMeaning": "설날에 웃어른께 드리는 절",
     "radicalMeaning": "손"
   },
   {
@@ -14030,8 +14030,8 @@
     "confusables": [
       "置"
     ],
-    "exampleWord": "벌",
-    "exampleMeaning": "잘못해서 받음",
+    "exampleWord": "벌칙(罰則)",
+    "exampleMeaning": "규칙을 어겼을 때 받는 벌",
     "radicalMeaning": "그물"
   },
   {
@@ -14139,8 +14139,8 @@
       "增",
       "壁"
     ],
-    "exampleWord": "보고",
-    "exampleMeaning": "알려줌",
+    "exampleWord": "보답(報答)",
+    "exampleMeaning": "남에게 받은 도움이나 은혜를 갚음",
     "radicalMeaning": "흙"
   },
   {
@@ -14322,8 +14322,8 @@
     "confusables": [
       "飛"
     ],
-    "exampleWord": "비행(非行)",
-    "exampleMeaning": "바르지 못한 행동",
+    "exampleWord": "비상구(非常口)",
+    "exampleMeaning": "위급할 때 빠져나가는 문",
     "radicalMeaning": "아닐"
   },
   {
@@ -14446,8 +14446,8 @@
       "設",
       "殘"
     ],
-    "exampleWord": "살인(殺人)",
-    "exampleMeaning": "사람을 죽임",
+    "exampleWord": "살균(殺菌)",
+    "exampleMeaning": "세균을 죽여 없앰",
     "radicalMeaning": "창"
   },
   {
@@ -14483,8 +14483,8 @@
       "狀",
       "康"
     ],
-    "exampleWord": "병상(病床)",
-    "exampleMeaning": "아픈 사람이 누워 있는 자리",
+    "exampleWord": "책상(冊床)",
+    "exampleMeaning": "앉아서 책을 읽거나 글을 쓰는 상",
     "radicalMeaning": "넓은 집"
   },
   {
@@ -14725,8 +14725,8 @@
       "掃",
       "竹"
     ],
-    "exampleWord": "담소(談笑)",
-    "exampleMeaning": "웃으며 이야기를 나눔",
+    "exampleWord": "미소(微笑)",
+    "exampleMeaning": "소리 없이 빙긋이 웃음",
     "radicalMeaning": "대나무"
   },
   {
@@ -14893,8 +14893,8 @@
       "提",
       "拜"
     ],
-    "exampleWord": "교수(敎授)",
-    "exampleMeaning": "지식이나 기술을 가르침",
+    "exampleWord": "수업(授業)",
+    "exampleMeaning": "선생님이 학생에게 공부를 가르쳐 줌",
     "radicalMeaning": "손"
   },
   {
@@ -14950,8 +14950,8 @@
       "掃",
       "授"
     ],
-    "exampleWord": "승인",
-    "exampleMeaning": "허락함",
+    "exampleWord": "계승(繼承)",
+    "exampleMeaning": "조상의 전통을 물려받아 이어 감",
     "radicalMeaning": "손"
   },
   {
@@ -15133,8 +15133,8 @@
       "星",
       "是"
     ],
-    "exampleWord": "암기(暗記)",
-    "exampleMeaning": "외워서 기억함",
+    "exampleWord": "암흑(暗黑)",
+    "exampleMeaning": "빛이 없어 어둡고 캄캄함",
     "radicalMeaning": "해, 날"
   },
   {
@@ -15187,8 +15187,8 @@
       "洋",
       "美"
     ],
-    "exampleWord": "양떼(羊─)",
-    "exampleMeaning": "양이 여러 마리 모인 무리",
+    "exampleWord": "양치기(羊─)",
+    "exampleMeaning": "양을 돌보며 기르는 사람",
     "radicalMeaning": "양"
   },
   {
@@ -15219,8 +15219,8 @@
     "confusables": [
       "好"
     ],
-    "exampleWord": "여하(如何)",
-    "exampleMeaning": "어떠함, 어떠한지",
+    "exampleWord": "여전(如前)",
+    "exampleMeaning": "전과 똑같음",
     "radicalMeaning": "여자"
   },
   {
@@ -15525,7 +15525,7 @@
       "忠"
     ],
     "exampleWord": "은혜(恩惠)",
-    "exampleMeaning": "도움을 받아 고마운 마음이 생김",
+    "exampleMeaning": "남이 베풀어 준 고마운 도움",
     "radicalMeaning": "마음"
   },
   {
@@ -15700,7 +15700,7 @@
       "障"
     ],
     "exampleWord": "장군(將軍)",
-    "exampleMeaning": "군대를 이끄는 높은 자리",
+    "exampleMeaning": "군대를 이끄는 높은 사람",
     "radicalMeaning": "마디"
   },
   {
@@ -15737,8 +15737,8 @@
       "係",
       "保"
     ],
-    "exampleWord": "저소득",
-    "exampleMeaning": "낮은 소득",
+    "exampleWord": "최저(最低)",
+    "exampleMeaning": "가장 낮음",
     "radicalMeaning": "사람"
   },
   {
@@ -15825,8 +15825,8 @@
       "收",
       "程"
     ],
-    "exampleWord": "정치",
-    "exampleMeaning": "나라 일을 다스림",
+    "exampleWord": "정치(政治)",
+    "exampleMeaning": "나라를 다스리는 일",
     "radicalMeaning": "칠"
   },
   {
@@ -15898,8 +15898,8 @@
       "接",
       "祭"
     ],
-    "exampleWord": "제안(提案)",
-    "exampleMeaning": "생각을 내어 의견으로 냄",
+    "exampleWord": "제출(提出)",
+    "exampleMeaning": "숙제나 서류를 냄",
     "radicalMeaning": "손"
   },
   {
@@ -16045,8 +16045,8 @@
       "星",
       "是"
     ],
-    "exampleWord": "조기(早期)",
-    "exampleMeaning": "이른 시기",
+    "exampleWord": "조퇴(早退)",
+    "exampleMeaning": "끝나는 시간보다 일찍 나옴",
     "radicalMeaning": "해, 날"
   },
   {
@@ -16347,8 +16347,8 @@
       "宮",
       "容"
     ],
-    "exampleWord": "경찰",
-    "exampleMeaning": "살피고 지킴",
+    "exampleWord": "관찰(觀察)",
+    "exampleMeaning": "사물을 자세히 살펴봄",
     "radicalMeaning": "집"
   },
   {
@@ -16380,8 +16380,8 @@
     "confusables": [
       "虛"
     ],
-    "exampleWord": "처리(處理)",
-    "exampleMeaning": "문제를 알맞게 해결함",
+    "exampleWord": "근처(近處)",
+    "exampleMeaning": "가까운 곳",
     "radicalMeaning": "범"
   },
   {
@@ -16434,8 +16434,8 @@
       "錄",
       "總"
     ],
-    "exampleWord": "권총(拳銃)",
-    "exampleMeaning": "손에 들고 쏘는 총",
+    "exampleWord": "물총(─銃)",
+    "exampleMeaning": "물을 쏘는 장난감 총",
     "radicalMeaning": "쇠"
   },
   {
@@ -16502,7 +16502,7 @@
       "忠"
     ],
     "exampleWord": "곤충(昆蟲)",
-    "exampleMeaning": "작은 벌레의 한 종류",
+    "exampleMeaning": "나비나 개미처럼 다리가 여섯인 벌레",
     "radicalMeaning": "벌레"
   },
   {
@@ -16589,7 +16589,7 @@
       "置"
     ],
     "exampleWord": "치아(齒牙)",
-    "exampleMeaning": "이를 이루는 딱딱한 부분",
+    "exampleMeaning": "음식을 씹는 입안의 이",
     "radicalMeaning": "이"
   },
   {
@@ -16703,7 +16703,7 @@
       "液"
     ],
     "exampleWord": "파도(波濤)",
-    "exampleMeaning": "바다에서 물결이 밀려옴",
+    "exampleMeaning": "바다에 이는 물결",
     "radicalMeaning": "물"
   },
   {
@@ -16738,7 +16738,7 @@
       "破"
     ],
     "exampleWord": "대포(大砲)",
-    "exampleMeaning": "큰 총포 무기",
+    "exampleMeaning": "커다란 포탄을 멀리 쏘는 무기",
     "radicalMeaning": "돌"
   },
   {
@@ -16856,8 +16856,8 @@
     "confusables": [
       "港"
     ],
-    "exampleWord": "항공",
-    "exampleMeaning": "비행과 관련",
+    "exampleWord": "항해(航海)",
+    "exampleMeaning": "배를 타고 바다를 다님",
     "radicalMeaning": "배"
   },
   {
@@ -17059,8 +17059,8 @@
       "好",
       "房"
     ],
-    "exampleWord": "창호(窓戶)",
-    "exampleMeaning": "창과 문",
+    "exampleWord": "가가호호(家家戶戶)",
+    "exampleMeaning": "한 집 한 집, 집집마다",
     "radicalMeaning": "지게"
   },
   {

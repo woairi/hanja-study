@@ -2,7 +2,7 @@
 
 import { ALL_KANJI, GRADE_LABELS, kanjiByGradeLabel } from '../kanji';
 import type { KanjiItem, GradeLabel } from '../types';
-import { antonyms, synonyms, idioms } from '@/data/examLexicon';
+import { antonyms, synonyms, idioms, type AntonymSynonymEntry } from '@/data/examLexicon';
 
 // ─── Types ───
 
@@ -292,42 +292,33 @@ function genRadicalStrokes(k: KanjiItem, pool: KanjiItem[]): ExamQuestion {
 
 // ─── Generator map ───
 
-function gradeRank(g: string): number {
-  const idx = GRADE_LABELS.indexOf(g as GradeLabel);
-  return idx >= 0 ? idx : 99;
-}
+const GRADE_RANK = new Map(ALL_KANJI.map((k) => [k.hanja, GRADE_LABELS.indexOf(k.gradeLabel)]));
 
-/** 해당 급수 이하에서 사용 가능한 반대어/유의어 필터 */
-function lexiconForGrade(grade: GradeLabel) {
-  const rank = gradeRank(grade);
-  const ants = antonyms.filter((e) =>
-    e.grades.some((g) => gradeRank(g) <= rank),
-  );
-  const syns = synonyms.filter((e) =>
-    e.grades.some((g) => gradeRank(g) <= rank),
-  );
-  const idms = idioms.filter((e) => gradeRank(e.minGrade) <= rank);
-  return { antonyms: ants, synonyms: syns, idioms: idms };
+/** 해당 급수까지 배운 한자로만 된 말인지 */
+function isLearned(chars: string, grade: GradeLabel): boolean {
+  const rank = GRADE_LABELS.indexOf(grade);
+  return [...chars].every((c) => (GRADE_RANK.get(c) ?? Infinity) <= rank);
 }
 
 /** 반대어/유의어: 한자를 보고 반대어 또는 유의어 고르기 */
 function genAntonymSynonym(k: KanjiItem, pool: KanjiItem[], grade: GradeLabel): ExamQuestion | null {
-  const { antonyms, synonyms } = lexiconForGrade(grade);
-  const combined = [
-    ...antonyms.map((e) => ({ ...e, kind: '반대어' as const })),
-    ...synonyms.map((e) => ({ ...e, kind: '유의어' as const })),
-  ];
+  const partnersIn = (list: AntonymSynonymEntry[]) =>
+    list.flatMap((e) => (e.a === k.hanja ? [e.b] : e.b === k.hanja ? [e.a] : []));
 
-  // k.hanja가 포함된 쌍 찾기
-  const matches = combined.filter((e) => e.a === k.hanja || e.b === k.hanja);
-  if (matches.length === 0) return null;
+  const candidates = [
+    { kind: '반대어', partners: partnersIn(antonyms) },
+    { kind: '유의어', partners: partnersIn(synonyms) },
+  ].flatMap(({ kind, partners }) =>
+    partners.filter((h) => isLearned(k.hanja + h, grade)).map((answer) => ({ kind, answer, partners })),
+  );
+  if (candidates.length === 0) return null;
 
-  const entry = matches[Math.floor(Math.random() * matches.length)];
-  const answer = entry.a === k.hanja ? entry.b : entry.a;
+  const { kind, answer, partners } = candidates[Math.floor(Math.random() * candidates.length)];
 
+  // 後의 반대어로 先과 前이 함께 나오면 정답이 둘이 된다.
   const distractors = pickDistractorValues(
     answer,
-    pool.map((x) => x.hanja),
+    pool.map((x) => x.hanja).filter((h) => h !== k.hanja && !partners.includes(h)),
     3,
   );
   const options = shuffle([answer, ...distractors]).map((v) => ({ text: v, value: v }));
@@ -336,7 +327,7 @@ function genAntonymSynonym(k: KanjiItem, pool: KanjiItem[], grade: GradeLabel): 
     id: '',
     type: 'antonym_synonym',
     prompt: k.hanja,
-    subtitle: `이 한자의 ${entry.kind}는?`,
+    subtitle: `이 한자의 ${kind}는?`,
     options,
     answer,
     kanjiId: k.id,
@@ -345,7 +336,7 @@ function genAntonymSynonym(k: KanjiItem, pool: KanjiItem[], grade: GradeLabel): 
 
 /** 사자성어: 빈칸 또는 뜻 고르기 */
 function genIdiom(_k: KanjiItem, _pool: KanjiItem[], grade: GradeLabel): ExamQuestion | null {
-  const { idioms: gradeIdioms } = lexiconForGrade(grade);
+  const gradeIdioms = idioms.filter((e) => isLearned(e.chars, grade));
   if (gradeIdioms.length === 0) return null;
 
   const entry = gradeIdioms[Math.floor(Math.random() * gradeIdioms.length)];
@@ -355,15 +346,10 @@ function genIdiom(_k: KanjiItem, _pool: KanjiItem[], grade: GradeLabel): ExamQue
     // 한자를 보고 올바른 읽기 고르기
     const distractors = pickDistractorValues(
       entry.reading,
-      gradeIdioms.map((e) => e.reading),
+      idioms.map((e) => e.reading),
       3,
     );
-    // 부족하면 랜덤 읽기 생성
-    while (distractors.length < 3) {
-      const filler = gradeIdioms[Math.floor(Math.random() * gradeIdioms.length)].reading + '?';
-      if (filler !== entry.reading && !distractors.includes(filler)) distractors.push(filler);
-    }
-    const options = shuffle([entry.reading, ...distractors.slice(0, 3)]).map((v) => ({ text: v, value: v }));
+    const options = shuffle([entry.reading, ...distractors]).map((v) => ({ text: v, value: v }));
     return {
       id: '',
       type: 'idiom',
@@ -377,13 +363,10 @@ function genIdiom(_k: KanjiItem, _pool: KanjiItem[], grade: GradeLabel): ExamQue
     // 읽기를 보고 뜻 고르기
     const distractors = pickDistractorValues(
       entry.meaning,
-      gradeIdioms.map((e) => e.meaning),
+      idioms.map((e) => e.meaning),
       3,
     );
-    while (distractors.length < 3) {
-      distractors.push('알 수 없음');
-    }
-    const options = shuffle([entry.meaning, ...distractors.slice(0, 3)]).map((v) => ({ text: v, value: v }));
+    const options = shuffle([entry.meaning, ...distractors]).map((v) => ({ text: v, value: v }));
     return {
       id: '',
       type: 'idiom',
@@ -452,7 +435,9 @@ export function generateExam(
     } else if (type === 'antonym_synonym') {
       // 반대어/유의어 — lexicon 매칭 시도, 실패시 P0 유형으로 대체
       let generated = 0;
-      for (const k of shuffle(items)) {
+      // 이 급수 한자부터 쓰고, 짝이 모자라면 앞 급수에서 배운 한자로 채운다
+      const learned = ALL_KANJI.filter((k) => k.gradeLabel !== grade && isLearned(k.hanja, grade));
+      for (const k of [...shuffle(items), ...shuffle(learned)]) {
         if (generated >= count) break;
         const q = genAntonymSynonym(k, pool, grade);
         if (q) { questions.push(q); generated++; }
