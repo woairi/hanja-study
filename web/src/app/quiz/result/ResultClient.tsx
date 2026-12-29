@@ -8,6 +8,7 @@ import { StateCard } from '@/components/ui/StateCard';
 import { ALL_KANJI, kanjiByGradeLabel, todayKey } from '@/lib/kanji';
 import { pickOne } from '@/lib/copy';
 import { calcQuizXp, loadQuizResult, wrongReasonCoaching, QUIZ_RETRY_KEY, type QuizResultPayload } from '@/lib/quizResult';
+import { isDue } from '@/lib/learningSummary';
 import { loadState } from '@/lib/storage';
 import { logEvent } from '@/lib/telemetry';
 import type { GradeLabel, KanjiItem } from '@/lib/types';
@@ -63,10 +64,7 @@ export default function ResultClient() {
 
   const dueCountInGrade = useMemo(() => {
     const now = Date.now();
-    return kanjiByGradeLabel(grade).filter((k) => {
-      const p = st.progress[k.id];
-      return p && !p.mastered && p.nextReviewAt <= now;
-    }).length;
+    return kanjiByGradeLabel(grade).filter((k) => isDue(st.progress[k.id], now)).length;
   }, [grade, st]);
 
   const finishMsg = useMemo(() => {
@@ -111,16 +109,19 @@ export default function ResultClient() {
 
   const hasWrong = wrongItems.length > 0;
   const reviewCount = Math.min(10, dueCountInGrade);
-  const primaryHref = hasWrong
-    ? `/quiz/${encodeURIComponent(quizId)}?grade=${encodeURIComponent(grade)}&retry=1`
-    : `/study?grade=${encodeURIComponent(grade)}&n=${10}&review=1`;
-  const primaryLabel = hasWrong ? '오답 다시풀기' : `복습 ${reviewCount}개 더 하기`;
+  const nextMissionHref = `/study?grade=${encodeURIComponent(grade)}&n=${10}`;
+  const primary = hasWrong
+    ? { href: `/quiz/${encodeURIComponent(quizId)}?grade=${encodeURIComponent(grade)}&retry=1`, label: '오답 다시풀기' }
+    : reviewCount > 0
+      ? { href: `${nextMissionHref}&review=1`, label: `복습 ${reviewCount}개 더 하기` }
+      : { href: nextMissionHref, label: '다음 미션 가기' };
+  const primaryIsNextMission = primary.href === nextMissionHref;
 
   if (!payload) {
     return (
       <main className="mx-auto min-h-[100svh] max-w-md p-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))]">
         <div className="mb-3 flex items-center justify-between">
-          <Link className="text-sm text-blue-700 underline" href="/">
+          <Link className="text-sm text-link underline" href="/">
             ← 홈
           </Link>
           <div className="text-sm" style={{ color: 'var(--muted)' }}>
@@ -163,7 +164,7 @@ export default function ResultClient() {
   return (
     <main className="mx-auto min-h-[100svh] max-w-md p-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))]">
       <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-blue-700 underline" href="/">
+        <Link className="text-sm text-link underline" href="/">
           ← 홈
         </Link>
         <div className="text-sm" style={{ color: 'var(--muted)' }}>
@@ -179,24 +180,24 @@ export default function ResultClient() {
         </p>
 
         <div className="mt-4 grid grid-cols-3 gap-2 text-left">
-          <div className="rounded-2xl bg-white/70 px-3 py-3">
+          <div className="rounded-2xl bg-panel px-3 py-3">
             <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>
               점수
             </div>
-            <div className="mt-1 text-lg font-extrabold">
+            <div className="mt-1 text-lg font-extrabold" data-testid="quiz-result-score">
               {score}
               <span className="text-xs" style={{ color: 'var(--muted)' }}>
                 {' '}/ {total}
               </span>
             </div>
           </div>
-          <div className="rounded-2xl bg-white/70 px-3 py-3">
+          <div className="rounded-2xl bg-panel px-3 py-3">
             <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>
               정답률
             </div>
             <div className="mt-1 text-lg font-extrabold">{pct(accuracy)}</div>
           </div>
-          <div className="rounded-2xl bg-white/70 px-3 py-3">
+          <div className="rounded-2xl bg-panel px-3 py-3">
             <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>
               획득 XP
             </div>
@@ -204,7 +205,7 @@ export default function ResultClient() {
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl bg-white/70 px-4 py-3 text-left text-sm">
+        <div className="mt-4 rounded-2xl bg-panel px-4 py-3 text-left text-sm">
           <div className="font-extrabold">오늘의 성과</div>
           <div className="mt-1" style={{ color: 'var(--muted)' }}>
             🔥 연속 {streakCount}일
@@ -213,21 +214,23 @@ export default function ResultClient() {
             {nextBadgeHint}
           </div>
           {previousComparison && (
-            <div className="mt-1 font-extrabold" style={{ color: 'var(--primary)' }}>
+            <div className="mt-1 font-extrabold" style={{ color: 'var(--accent-text)' }}>
               {previousComparison}
             </div>
           )}
         </div>
 
         <div className="mt-5 flex flex-col gap-2">
-          <Link
-            className="btn btn-ghost focus-ring inline-flex w-full items-center justify-center"
-            href={`/study?grade=${encodeURIComponent(grade)}&n=${10}`}
-            data-testid="quiz-result-next-mission"
-            onClick={() => logEvent('quiz_next_mission_click', { grade })}
-          >
-            다음 미션 가기
-          </Link>
+          {!primaryIsNextMission && (
+            <Link
+              className="btn btn-ghost focus-ring inline-flex w-full items-center justify-center"
+              href={nextMissionHref}
+              data-testid="quiz-result-next-mission"
+              onClick={() => logEvent('quiz_next_mission_click', { grade })}
+            >
+              다음 미션 가기
+            </Link>
+          )}
           <Link className="btn btn-ghost focus-ring inline-flex w-full items-center justify-center" href="/">
             홈으로
           </Link>
@@ -245,9 +248,8 @@ export default function ResultClient() {
                 <button
                   key={k.id}
                   className={`focus-ring w-full rounded-2xl border-2 px-4 py-4 text-left transition-colors ${
-                    active ? 'border-blue-600 bg-blue-50' : 'bg-white/70'
+                    active ? 'border-pick-line bg-pick' : 'border-line bg-panel'
                   }`}
-                  style={{ borderColor: active ? 'rgba(37,99,235,0.45)' : 'rgba(2,132,199,0.16)' }}
                   onClick={() => {
                     setSelectedWrongId(k.id);
                     logEvent('quiz_wrong_tap', { grade, kanjiId: k.id });
@@ -281,7 +283,7 @@ export default function ResultClient() {
                 </div>
 
                 {selectedItem.exampleWord ? (
-                  <div className="mt-2 rounded-2xl bg-white/70 px-3 py-3 text-sm">
+                  <div className="mt-2 rounded-2xl bg-panel px-3 py-3 text-sm">
                     <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>
                       예문
                     </div>
@@ -304,7 +306,7 @@ export default function ResultClient() {
                   if (!detail) return null;
                   const reasonLabel = { reading: '🔊 음 혼동', meaning: '📖 뜻 혼동', shape: '👁️ 형태 혼동', unknown: '💡' }[detail.reason];
                   return (
-                    <div className="mt-2 rounded-xl px-3 py-2 text-xs" style={{ background: 'rgba(251, 191, 36, 0.12)' }}>
+                    <div className="mt-2 rounded-xl px-3 py-2 text-xs" style={{ background: 'var(--warn)' }}>
                       <span className="font-extrabold">{reasonLabel}</span>
                       <div className="mt-1" style={{ color: 'var(--muted)' }}>
                         {wrongReasonCoaching(detail.reason)}
@@ -336,11 +338,11 @@ export default function ResultClient() {
         정답/오답은 자동으로 복습 일정에 반영돼.
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t" style={{ background: 'rgba(240,249,255,0.94)', borderColor: 'rgba(2,132,199,0.12)' }}>
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t" style={{ background: 'var(--bar)', borderColor: 'var(--line)' }}>
         <div className="mx-auto w-full max-w-md p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
           <Link
             className="btn btn-primary focus-ring inline-flex w-full items-center justify-center"
-            href={primaryHref}
+            href={primary.href}
             data-testid="quiz-result-primary-cta"
             onClick={() => {
               if (hasWrong) {
@@ -348,10 +350,14 @@ export default function ResultClient() {
                 window.sessionStorage.setItem(QUIZ_RETRY_KEY, JSON.stringify(wrongItems.map((w) => w.id)));
                 return;
               }
+              if (primaryIsNextMission) {
+                logEvent('quiz_next_mission_click', { grade });
+                return;
+              }
               logEvent('post_done_more_review_click', { grade, due: dueCountInGrade });
             }}
           >
-            {primaryLabel}
+            {primary.label}
           </Link>
         </div>
       </div>

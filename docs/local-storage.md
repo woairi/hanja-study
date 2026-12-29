@@ -26,6 +26,13 @@
   - 파싱/마이그레이션 실패 시 storage를 덮어쓰지 않음
   - 앱 부팅을 위해 기본값(`defaultState()`)으로 폴백
 
+## Last session (이어하기)
+
+- **Key**: `hanja-study:lastSession:v1` (TTL 4시간)
+- 학습: 카드 목록 + 현재 카드 위치
+- 퀴즈: `quiz`에 문제/답/재출제 예정 목록을 통째로 저장 → 새 탭에서도 같은 문제와 점수로 복원
+- 복습/약점 모드와 오답 다시풀기는 저장하지 않는다 (진행 중이던 학습을 덮어쓰지 않도록)
+
 ## Quiz result cache
 
 - Session key: `hanja-study:quizResult`

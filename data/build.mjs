@@ -24,24 +24,6 @@ function isoFromSourceDateEpoch() {
   return new Date(n * 1000).toISOString();
 }
 
-function normalizeMeaning(s) {
-  return String(s)
-    .replace(/\([^)]*\)/g, '')
-    .replace(/\[[^\]]*\]/g, '')
-    .replace(/→.*/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function pickExampleWordFromMeaning(meaning) {
-  const m = normalizeMeaning(meaning);
-  const head = m.split(/\s*[\/·,;]|\s+또는\s+|\s+및\s+|\s+등\s+/)[0].trim();
-  const compact = head.replace(/\s+/g, '');
-  if (compact.length >= 1 && compact.length <= 10) return compact;
-  if (head.length >= 1 && head.length <= 10) return head;
-  return null;
-}
-
 function scoreConfusable(k, ck) {
   const sameReading = ck.reading === k.reading;
   const sameRadical = !!ck.radical && !!k.radical && ck.radical === k.radical;
@@ -65,6 +47,7 @@ function scoreConfusable(k, ck) {
   return s;
 }
 
+// data/kanji_8_to_5.json 이 원본이다. override가 없는 한자는 원본의 값을 그대로 둔다.
 const basePath = process.argv[2] || 'data/kanji_8_to_5.json';
 const outDataPath = process.argv[3] || 'data/kanji_8_to_5.json';
 const outWebPath = process.argv[4] || 'web/src/data/kanji.json';
@@ -129,11 +112,7 @@ const enriched = base.map((k) => {
   const fromOv = confOverrides[k.hanja];
   if (Array.isArray(fromOv)) {
     for (const c of fromOv) {
-      const ck = byHanja.get(c);
-      if (!ck) continue;
-      // Keep trap candidates inside the same grade pool.
-      if (ck.gradeLabel !== k.gradeLabel) continue;
-      cand.add(c);
+      if (byHanja.has(c)) cand.add(c);
     }
   }
 
@@ -160,9 +139,7 @@ const enriched = base.map((k) => {
   const overrideCands = new Set();
   if (Array.isArray(fromOv)) {
     for (const c of fromOv) {
-      const ck = byHanja.get(c);
-      if (!ck || ck.gradeLabel !== k.gradeLabel) continue;
-      if (!blocked.has(c)) overrideCands.add(c);
+      if (byHanja.has(c) && !blocked.has(c)) overrideCands.add(c);
     }
   }
 
@@ -176,24 +153,14 @@ const enriched = base.map((k) => {
     .sort((a, b) => b.s - a.s)
     .map((x) => x.c);
 
-  // Override를 앞에 배치하고 나머지를 뒤에 추가, 최대 4개
-  const confusables = [...overrideCands, ...scored].slice(0, 4);
+  // 직접 고른 목록이나 원본의 목록이 있으면 자동 후보를 섞지 않는다.
+  const curated = overrideCands.size ? [...overrideCands] : k.confusables;
+  const confusables = Array.isArray(curated) && curated.length ? curated : scored.slice(0, 4);
 
-  // examples: curated override, else fallback from meaning
-  let exampleWord = undefined;
-  let exampleMeaning = undefined;
+  // 자동으로 지어낸 예시는 넣지 않는다. 빠진 예시는 check:data 가 잡는다.
   const ov = examples[k.hanja];
-  if (ov && ov.exampleWord && ov.exampleMeaning) {
-    exampleWord = String(ov.exampleWord).trim();
-    exampleMeaning = String(ov.exampleMeaning).trim();
-  } else {
-    const w = pickExampleWordFromMeaning(k.meaning);
-    const m = normalizeMeaning(k.meaning);
-    if (w && m && m.length <= 40) {
-      exampleWord = w;
-      exampleMeaning = m;
-    }
-  }
+  const exampleWord = ov?.exampleWord.trim() || k.exampleWord;
+  const exampleMeaning = ov?.exampleMeaning.trim() || k.exampleMeaning;
 
   return {
     ...k,

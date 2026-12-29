@@ -128,7 +128,7 @@ export default function ProgressExportPage() {
       {toast && <Toast text={toast} onDone={() => setToast(null)} />}
 
       <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-blue-600 underline" href="/progress">
+        <Link className="text-sm text-link underline" href="/progress">
           ← 진도
         </Link>
         <h1 className="text-xl font-bold">내보내기</h1>
@@ -146,7 +146,7 @@ export default function ProgressExportPage() {
 
       <div className="mt-3 grid grid-cols-4 gap-2 text-center text-xs" style={{ color: 'var(--muted)' }}>
         {[1, 2, 3, 4].map((n) => (
-          <div key={n} className={`rounded-2xl px-2 py-1 ${step === n ? 'bg-white/70 font-extrabold' : 'bg-white/40'}`}>
+          <div key={n} className={`rounded-2xl px-2 py-1 ${step === n ? 'bg-panel font-extrabold' : 'bg-panel'}`}>
             {n}
           </div>
         ))}
@@ -235,7 +235,7 @@ export default function ProgressExportPage() {
                   {title} · {exp.itemCount}개 · {exp.charCount.toLocaleString()}자
                 </div>
               </div>
-              <div className={`rounded-2xl px-3 py-1 text-xs ${hint.level === 'ok' ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-800'}`}>
+              <div className={`rounded-2xl px-3 py-1 text-xs ${hint.level === 'ok' ? 'bg-good text-good-text' : 'bg-warn text-warn-text'}`}>
                 {hint.level === 'ok' ? 'OK' : '주의'}
               </div>
             </div>
@@ -243,12 +243,12 @@ export default function ProgressExportPage() {
               {hint.text}
             </div>
 
-            <pre className="mt-3 max-h-72 overflow-auto rounded-2xl bg-white/60 p-3 text-[11px] leading-relaxed">
+            <pre className="mt-3 max-h-72 overflow-auto rounded-2xl bg-panel p-3 text-[11px] leading-relaxed">
               {exp.text}
             </pre>
 
             {status === 'error' && errorReason && (
-              <div className="mt-3 rounded-2xl bg-red-50 p-3 text-xs text-red-700">
+              <div className="mt-3 rounded-2xl bg-bad p-3 text-xs text-bad-text">
                 <div className="font-extrabold">왜 실패했을까?</div>
                 <div className="mt-1 break-words">{errorReason}</div>
                 <div className="mt-2">복사가 안 되면 위 미리보기에서 길게 눌러서 복사해줘.</div>
@@ -285,7 +285,7 @@ export default function ProgressExportPage() {
             </div>
 
             {status === 'success' && (
-              <div className="mt-3 rounded-2xl bg-green-50 p-3 text-xs text-green-700">
+              <div className="mt-3 rounded-2xl bg-good p-3 text-xs text-good-text">
                 <div className="font-extrabold">완료!</div>
                 <div className="mt-1">이제 공유하거나 닫아도 돼.</div>
                 <div className="mt-3 grid grid-cols-2 gap-2">

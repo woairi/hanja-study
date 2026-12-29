@@ -1,5 +1,6 @@
 import type { AppState, GradeLabel, KanjiItem } from './types';
 import { kanjiByGradeLabel } from './kanji';
+import { isDue } from './learningSummary';
 import { initialProgress } from './srs';
 
 export type StudyPick = { items: KanjiItem[]; state: AppState };
@@ -20,13 +21,10 @@ export function pickStudyItems(
     const p = state.progress[k.id];
     if (!p) {
       fresh.push(k);
-    } else if (!p.mastered && p.nextReviewAt <= now) {
+    } else if (isDue(p, now)) {
       due.push(k);
     }
   }
-
-  // Prefer due first, then fresh, then non-mastered not-yet-due (to fill)
-  const notMastered = all.filter((k) => !state.progress[k.id]?.mastered);
 
   const picked: KanjiItem[] = [];
   function takeFrom(arr: KanjiItem[]) {
@@ -42,10 +40,10 @@ export function pickStudyItems(
   if (!opts?.reviewOnly) {
     takeFrom(fresh);
 
-    if (picked.length < n) {
-      const pool = notMastered.filter((k) => !picked.some((p) => p.id === k.id));
-      takeFrom(pool);
-    }
+    // Fill the rest with not-yet-due items: non-mastered first, then mastered.
+    const rest = all.filter((k) => !picked.some((p) => p.id === k.id));
+    takeFrom(rest.filter((k) => !state.progress[k.id]?.mastered));
+    takeFrom(rest.filter((k) => state.progress[k.id]?.mastered));
   }
 
   // Ensure all picked have progress initialized

@@ -21,7 +21,7 @@ export default function ExamHistoryPage() {
   return (
     <main className="mx-auto max-w-md p-4">
       <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-blue-700 underline" href="/exam">← 급수 도전</Link>
+        <Link className="text-sm text-link underline" href="/exam">← 급수 도전</Link>
         <div className="text-sm" style={{ color: 'var(--muted)' }}>도전 이력</div>
       </div>
 
@@ -39,13 +39,13 @@ export default function ExamHistoryPage() {
             <div className="text-xs" style={{ color: 'var(--muted)' }}>총 {records.length}회 도전</div>
           </div>
         </div>
-        <div className="mt-2 h-2 w-full rounded bg-gray-200">
+        <div className="mt-2 h-2 w-full rounded bg-track">
           <div className="h-2 rounded transition-all" style={{ width: `${xp.pct}%`, background: 'linear-gradient(90deg, #fbbf24, #f59e0b)' }} />
         </div>
         {badges.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-1">
             {badges.map((b) => (
-              <span key={b} className="rounded-lg px-2 py-1 text-xs font-extrabold" style={{ background: 'rgba(251,191,36,0.2)', color: '#b45309' }}>
+              <span key={b} className="rounded-lg px-2 py-1 text-xs font-extrabold" style={{ background: 'var(--warn)', color: 'var(--warn-text)' }}>
                 🏅 {b}
               </span>
             ))}
@@ -77,7 +77,7 @@ export default function ExamHistoryPage() {
                   </div>
                   <div className="text-right">
                     <div className="text-sm font-extrabold">{r.score}/{r.total}</div>
-                    <div className="text-xs font-extrabold" style={{ color: pct >= 70 ? '#22c55e' : '#ef4444' }}>{pct}%</div>
+                    <div className="text-xs font-extrabold" style={{ color: pct >= 70 ? 'var(--good-text)' : 'var(--bad-text)' }}>{pct}%</div>
                   </div>
                 </div>
               </Card>

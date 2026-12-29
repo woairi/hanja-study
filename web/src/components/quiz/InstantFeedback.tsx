@@ -30,7 +30,7 @@ export function InstantFeedback({
   return (
     <div
       className={`rounded-2xl px-3 py-2 text-sm font-bold ${
-        isCorrect ? 'bg-green-50 text-green-800' : 'bg-red-50 text-red-800'
+        isCorrect ? 'bg-good text-good-text' : 'bg-bad text-bad-text'
       }`}
       aria-live="polite"
     >
@@ -42,10 +42,10 @@ export function InstantFeedback({
         <div className="flex shrink-0 items-center gap-2">
           {celebrate && isCorrect ? (
             <>
-              <div key={confettiKey} className="confetti text-lg" aria-hidden>
+              <div key={`confetti-${confettiKey}`} className="confetti text-lg" aria-hidden>
                 🎉
               </div>
-              <div key={sparkleKey} className="sparkle text-lg" aria-hidden>
+              <div key={`sparkle-${sparkleKey}`} className="sparkle text-lg" aria-hidden>
                 ✨
               </div>
             </>

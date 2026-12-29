@@ -72,19 +72,19 @@ export default function MatchingQuestion({ pairs, onComplete }: Props) {
                 justifyContent: 'center',
                 padding: '0.5rem',
                 background: isMatched
-                  ? 'rgba(34,197,94,0.15)'
+                  ? 'var(--good)'
                   : isWrong
-                    ? 'rgba(239,68,68,0.12)'
+                    ? 'var(--bad)'
                     : isSelected
-                      ? 'rgba(2,132,199,0.12)'
-                      : 'rgba(255,255,255,0.8)',
+                      ? 'var(--pick)'
+                      : 'var(--panel-strong)',
                 borderColor: isMatched
-                  ? 'rgba(34,197,94,0.5)'
+                  ? 'var(--good-line)'
                   : isWrong
-                    ? 'rgba(239,68,68,0.5)'
+                    ? 'var(--bad-line)'
                     : isSelected
-                      ? 'var(--primary)'
-                      : 'rgba(2,132,199,0.16)',
+                      ? 'var(--pick-line)'
+                      : 'var(--line)',
                 opacity: isMatched ? 0.5 : 1,
               }}
               disabled={isMatched}
@@ -113,15 +113,15 @@ export default function MatchingQuestion({ pairs, onComplete }: Props) {
                 justifyContent: 'center',
                 padding: '0.5rem',
                 background: isMatched
-                  ? 'rgba(34,197,94,0.15)'
+                  ? 'var(--good)'
                   : isWrong
-                    ? 'rgba(239,68,68,0.12)'
-                    : 'rgba(255,255,255,0.8)',
+                    ? 'var(--bad)'
+                    : 'var(--panel-strong)',
                 borderColor: isMatched
-                  ? 'rgba(34,197,94,0.5)'
+                  ? 'var(--good-line)'
                   : isWrong
-                    ? 'rgba(239,68,68,0.5)'
-                    : 'rgba(2,132,199,0.16)',
+                    ? 'var(--bad-line)'
+                    : 'var(--line)',
                 opacity: isMatched ? 0.5 : 1,
               }}
               disabled={isMatched}

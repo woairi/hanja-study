@@ -1,6 +1,7 @@
 'use client';
 
 import { ALL_KANJI } from '@/lib/kanji';
+import { isDue } from '@/lib/learningSummary';
 import { loadState } from '@/lib/storage';
 
 export type ExportKind = 'weak' | 'due';
@@ -34,7 +35,7 @@ export function buildExport(opts: { kind: ExportKind; format: ExportFormat; limi
       .map(([id, p]) => {
         const answered = (p.wrong || 0) + (p.correct || 0) > 0;
         const score = (p.wrong + 1) / (p.correct + 1);
-        const due = !!p && !p.mastered && p.nextReviewAt <= opts.now;
+        const due = isDue(p, opts.now);
         return { id, answered, score, wrong: p.wrong, correct: p.correct, due, nextReviewAt: p.nextReviewAt };
       })
       .filter((w) => w.answered)
@@ -93,7 +94,7 @@ export function buildExport(opts: { kind: ExportKind; format: ExportFormat; limi
 
   // due
   const dueRows = Object.entries(st.progress)
-    .map(([id, p]) => ({ id, due: !p.mastered && p.nextReviewAt <= opts.now, wrong: p.wrong, correct: p.correct, nextReviewAt: p.nextReviewAt }))
+    .map(([id, p]) => ({ id, due: isDue(p, opts.now), wrong: p.wrong, correct: p.correct, nextReviewAt: p.nextReviewAt }))
     .filter((w) => w.due)
     .sort((a, b) => (a.nextReviewAt || 0) - (b.nextReviewAt || 0))
     .slice(0, Math.max(1, opts.limit));

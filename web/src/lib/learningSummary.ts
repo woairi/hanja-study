@@ -7,9 +7,9 @@ export function weakScore(wrong: number, correct: number): number {
   return (wrong + 1) / (correct + 1);
 }
 
-/** 복습 대기 여부 */
-export function isDue(p: { mastered?: boolean; nextReviewAt: number }, now: number): boolean {
-  return !!p && !p.mastered && p.nextReviewAt <= now;
+/** 복습 대기 여부 (마스터한 한자도 복습일이 지나면 다시 나온다) */
+export function isDue(p: { mastered?: boolean; nextReviewAt: number } | undefined, now: number): boolean {
+  return !!p && p.nextReviewAt <= now;
 }
 
 export type WeakItem = {
@@ -63,8 +63,7 @@ export function gradeStats(
   const seen = items.filter((k) => !!progress[k.id]).length;
   const mastered = items.filter((k) => progress[k.id]?.mastered).length;
   const due = items.filter((k) => {
-    const p = progress[k.id];
-    return p && isDue(p, now);
+    return isDue(progress[k.id], now);
   }).length;
   const pct = items.length > 0 ? Math.round((mastered / items.length) * 100) : 0;
   return { total: items.length, seen, mastered, due, pct };

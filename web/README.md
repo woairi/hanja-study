@@ -4,7 +4,7 @@ Next.js 16 + React 19 + Turbopack 기반 초등학생 한자 학습 웹앱.
 
 ## 기술 스택
 
-- **Framework**: Next.js 16.1.6 (App Router, Turbopack)
+- **Framework**: Next.js 16.5.3 (App Router, Turbopack)
 - **UI**: React 19, Tailwind CSS
 - **PWA**: @serwist/turbopack (오프라인 캐시, 프리캐시)
 - **상태**: localStorage only (로그인 없음)
@@ -33,7 +33,7 @@ src/
 │   ├── copy.ts               # 개인화 메시지
 │   └── telemetry.ts          # 로컬 텔레메트리
 └── data/
-    └── kanji.json        # 900자 한자 데이터 (8급~4급Ⅱ)
+    └── kanji.json        # 1000자 한자 데이터 (8급~4급)
 ```
 
 ## 개발
@@ -50,8 +50,8 @@ npm run dev           # 개발 서버 (http://localhost:3000)
 | `npm run dev` | 개발 서버 (Turbopack) |
 | `npm run build` | 프로덕션 빌드 |
 | `npm run lint` | ESLint |
-| `npm test` | Jest 유닛 테스트 (19건) |
-| `npm run test:e2e` | Playwright E2E (18건) |
+| `npm test` | Jest 유닛 테스트 |
+| `npm run test:e2e` | Playwright E2E |
 | `npm run predeploy` | 전체 배포 전 검증 |
 | `npm run check:data` | 데이터 무결성 검증 |
 | `npm run check:top5` | Top5 셀렉터 점검 |

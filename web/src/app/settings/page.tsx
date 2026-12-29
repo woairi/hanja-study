@@ -8,12 +8,12 @@ import Modal from '@/components/Modal';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { QUIZ_RESULT_TTL_MS, loadQuizResult } from '@/lib/quizResult';
+import { GRADE_LABELS } from '@/lib/kanji';
 import { clearAllLocalState, loadState, saveState } from '@/lib/storage';
 import { useTheme, type ThemeMode } from '@/lib/useTheme';
 import { isMuted, setMuted } from '@/lib/feedback';
 import type { GradeLabel } from '@/lib/types';
 
-const GRADE_CHOICES: GradeLabel[] = ['8급', '7급', '7급Ⅱ', '6급', '6급Ⅱ', '5급', '4급', '4급Ⅱ'];
 const DAILY_CHOICES: Array<5 | 10 | 15> = [5, 10, 15];
 
 export default function SettingsPage() {
@@ -150,9 +150,9 @@ export default function SettingsPage() {
       <Card className="mb-3 p-4">
         <div className="text-sm font-extrabold">저장 상태 요약</div>
         <div className="mt-2 grid grid-cols-1 gap-2 text-xs" style={{ color: 'var(--muted)' }}>
-          <div className="rounded-xl bg-white/70 px-3 py-2">학습 기록 수: <span className="font-extrabold" style={{ color: 'var(--fg)' }}>{initial.progressCount}개</span></div>
-          <div className="rounded-xl bg-white/70 px-3 py-2">최근 학습일: <span className="font-extrabold" style={{ color: 'var(--fg)' }}>{initial.lastStudyDate || '없음'}</span></div>
-          <div className="rounded-xl bg-white/70 px-3 py-2">최근 퀴즈 결과 캐시: <span className="font-extrabold" style={{ color: 'var(--fg)' }}>{recentResultLabel}</span></div>
+          <div className="rounded-xl bg-panel px-3 py-2">학습 기록 수: <span className="font-extrabold" style={{ color: 'var(--text)' }}>{initial.progressCount}개</span></div>
+          <div className="rounded-xl bg-panel px-3 py-2">최근 학습일: <span className="font-extrabold" style={{ color: 'var(--text)' }}>{initial.lastStudyDate || '없음'}</span></div>
+          <div className="rounded-xl bg-panel px-3 py-2">최근 퀴즈 결과 캐시: <span className="font-extrabold" style={{ color: 'var(--text)' }}>{recentResultLabel}</span></div>
         </div>
         {initial.isLegacyNoDaily && (
           <div className="mt-2 text-xs">
@@ -164,8 +164,8 @@ export default function SettingsPage() {
       </Card>
 
       {error && (
-        <Card className="mb-3 p-3" style={{ borderColor: 'rgba(220,38,38,0.25)' }}>
-          <div className="text-sm font-extrabold" style={{ color: 'rgb(185,28,28)' }}>
+        <Card className="mb-3 p-3" style={{ borderColor: 'var(--bad-line)' }}>
+          <div className="text-sm font-extrabold" style={{ color: 'var(--bad-text)' }}>
             {error}
           </div>
         </Card>
@@ -183,7 +183,7 @@ export default function SettingsPage() {
           </div>
           <input
             className="focus-ring mt-2 w-full rounded-2xl border-2 px-3 py-3 text-base font-extrabold"
-            style={{ borderColor: 'rgba(2,132,199,0.18)', background: 'rgba(255,255,255,0.85)' }}
+            style={{ borderColor: 'var(--line)', background: 'var(--panel-strong)' }}
             value={nickname}
             onChange={(e) => setNickname(e.target.value)}
             placeholder="예: 공룡"
@@ -216,8 +216,8 @@ export default function SettingsPage() {
           <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>
             시작 급수(최근 급수)
           </div>
-          <div className="mt-2 grid grid-cols-4 gap-2">
-            {GRADE_CHOICES.map((g) => (
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            {GRADE_LABELS.map((g) => (
               <Button key={g} variant={lastGrade === g ? 'primary' : 'ghost'} className="w-full" onClick={() => setLastGrade(g)}>
                 {g}
               </Button>
@@ -341,7 +341,7 @@ export default function SettingsPage() {
               한자 데이터 파일/PWA 설치 상태는 그대로 남아. 이 작업은 되돌릴 수 없어.
             </p>
 
-            <label className="flex items-start gap-2 rounded-2xl border-2 p-3" style={{ borderColor: 'rgba(2,132,199,0.16)' }}>
+            <label className="flex items-start gap-2 rounded-2xl border-2 p-3" style={{ borderColor: 'var(--line)' }}>
               <input
                 type="checkbox"
                 className="mt-1 h-4 w-4"
@@ -359,7 +359,7 @@ export default function SettingsPage() {
               </div>
               <input
                 className="focus-ring mt-2 w-full rounded-2xl border-2 px-3 py-3 text-sm font-extrabold"
-                style={{ borderColor: 'rgba(2,132,199,0.18)', background: 'rgba(255,255,255,0.85)' }}
+                style={{ borderColor: 'var(--line)', background: 'var(--panel-strong)' }}
                 value={resetText}
                 onChange={(e) => setResetText(e.target.value)}
                 placeholder="RESET"

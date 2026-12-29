@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { Card } from '@/components/ui/Card';
 import { StateCard } from '@/components/ui/StateCard';
@@ -12,7 +12,13 @@ import { bumpDailyQuizStats, loadState, saveState } from '@/lib/storage';
 import { applyAnswer } from '@/lib/srs';
 import { makeQuiz, type QuizQuestion } from '@/lib/quiz';
 import { makeRetryQuestion } from '@/lib/retry';
-import { loadLastSession, saveLastSession, clearLastSession } from '@/lib/session';
+import {
+  loadLastSession,
+  saveLastSession,
+  clearLastSession,
+  type PendingRetry,
+  type QuizAnswer,
+} from '@/lib/session';
 import { logEvent } from '@/lib/telemetry';
 import { calcQuizXp, classifyWrongReason, saveQuizResult } from '@/lib/quizResult';
 import { feedbackCorrect, feedbackWrong } from '@/lib/feedback';
@@ -45,15 +51,18 @@ export default function QuizClient() {
   const [sessionMissing, setSessionMissing] = useState(false);
   const [qIdx, setQIdx] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
-  const [locked, setLocked] = useState(false);
-  const [feedback, setFeedback] = useState<{ correct: boolean; answer: string; hintUsed: boolean; streak: number } | null>(null);
+  // 답을 확인한 직후 잠깐 true. 정답은 자동으로 넘어가고, 오답은 해설을 읽고 "다음"을 눌러야 넘어간다.
+  const [advancing, setAdvancing] = useState(false);
+  const feedbackRef = useRef<HTMLDivElement>(null);
   const [hintUsed, setHintUsed] = useState(false);
   const [hintEliminated, setHintEliminated] = useState<string[]>([]);
-  const [sessionStreak, setSessionStreak] = useState(0);
   const [sparkleKey, setSparkleKey] = useState(0);
   const [confettiKey, setConfettiKey] = useState(0);
-  const [answers, setAnswers] = useState<{ qid: string; correct: boolean; hintUsed: boolean; kanjiId: string; chosenId?: string }[]>([]);
-  const [pendingRetry, setPendingRetry] = useState<Array<{ kanjiId: string; dueAt: number; kind: QuizQuestion['kind'] }>>([]);
+  // answers[i]는 questions[i]의 답이다. 답은 한 번만 할 수 있다.
+  const [answers, setAnswers] = useState<QuizAnswer[]>([]);
+  const [pendingRetry, setPendingRetry] = useState<PendingRetry[]>([]);
+  // 이어하기로 저장할 세션 정보 (오답 다시풀기는 저장하지 않으므로 null)
+  const [resumable, setResumable] = useState<StudySession | null>(null);
 
   useEffect(() => {
     setSessionChecked(false);
@@ -84,15 +93,13 @@ export default function QuizClient() {
         setQuestions(makeQuiz(items, pool));
         setQIdx(0);
         setChosen(null);
-        setLocked(false);
-        setFeedback(null);
+        setAdvancing(false);
         setHintUsed(false);
         setHintEliminated([]);
-        setSessionStreak(0);
         setAnswers([]);
         setPendingRetry([]);
+        setResumable(null);
         setSessionChecked(true);
-        // no resume state for retry
         return;
       } catch {
         setSessionMissing(true);
@@ -102,14 +109,22 @@ export default function QuizClient() {
     }
 
     try {
-      const raw = window.sessionStorage.getItem(sessionKey(quizId)) || window.sessionStorage.getItem(LEGACY_SESSION_KEY);
-      if (!raw) {
-        setSessionMissing(true);
-        setSessionChecked(true);
-        return;
-      }
+      const last = loadLastSession();
+      const resumed = sp.get('resume') === '1' && last?.mode === 'quiz' ? last : null;
 
-      const session = JSON.parse(raw) as StudySession;
+      let session: StudySession;
+      if (resumed) {
+        // localStorage 기준으로 복원하므로 새 탭에서도 이어할 수 있다
+        session = { gradeLabel: resumed.gradeLabel, n: resumed.n, itemIds: resumed.itemIds, startedAt: resumed.startedAt };
+      } else {
+        const raw = window.sessionStorage.getItem(sessionKey(quizId)) || window.sessionStorage.getItem(LEGACY_SESSION_KEY);
+        if (!raw) {
+          setSessionMissing(true);
+          setSessionChecked(true);
+          return;
+        }
+        session = { ...(JSON.parse(raw) as StudySession), startedAt: Date.now() };
+      }
 
       const items: KanjiItem[] = session.itemIds
         .map((id) => ALL_KANJI.find((k) => k.id === id))
@@ -121,39 +136,38 @@ export default function QuizClient() {
         return;
       }
 
-      const pool = kanjiByGradeLabel(session.gradeLabel);
-      setQuestions(makeQuiz(items, pool));
-
-      const last = loadLastSession();
-      const wantResume = sp.get('resume') === '1';
-      const startQ = wantResume && last && last.mode === 'quiz' && last.gradeLabel === session.gradeLabel && last.n === session.n ? last.qIdx : 0;
-
-      setQIdx(startQ);
+      const saved = resumed?.quiz;
+      setQuestions(saved?.questions ?? makeQuiz(items, kanjiByGradeLabel(session.gradeLabel)));
+      setAnswers(saved?.answers ?? []);
+      setPendingRetry(saved?.pendingRetry ?? []);
+      setQIdx(saved?.answers.length ?? 0);
       setChosen(null);
-      setLocked(false);
-      setFeedback(null);
+      setAdvancing(false);
       setHintUsed(false);
       setHintEliminated([]);
-      setSessionStreak(0);
-      setAnswers([]);
-      setPendingRetry([]);
-
-      saveLastSession({
-        version: 1,
-        mode: 'quiz',
-        gradeLabel: session.gradeLabel,
-        n: session.n,
-        itemIds: session.itemIds,
-        qIdx: startQ,
-        startedAt: last && last.mode === 'quiz' ? last.startedAt : Date.now(),
-        updatedAt: Date.now(),
-      });
+      setResumable(session);
       setSessionChecked(true);
     } catch {
       setSessionMissing(true);
       setSessionChecked(true);
     }
   }, [grade, sp, quizId]);
+
+  // 문제/답이 바뀔 때마다 저장해서, 언제 나가도 그 자리에서 이어할 수 있게 한다.
+  useEffect(() => {
+    if (!resumable || !questions.length) return;
+    saveLastSession({
+      version: 1,
+      mode: 'quiz',
+      gradeLabel: resumable.gradeLabel,
+      n: resumable.n,
+      itemIds: resumable.itemIds,
+      qIdx: answers.length,
+      quiz: { questions, answers, pendingRetry },
+      startedAt: resumable.startedAt,
+      updatedAt: Date.now(),
+    });
+  }, [resumable, questions, answers, pendingRetry]);
 
   // If any scheduled retry is due at current index, insert it *before* rendering this index.
   useEffect(() => {
@@ -181,7 +195,14 @@ export default function QuizClient() {
   }, [qIdx, pendingRetry, grade]);
 
   const q = questions[qIdx];
-  const done = questions.length > 0 && qIdx >= questions.length;
+  const past = answers[qIdx]; // 이미 답한 문제면 그 답 (다시 풀 수 없고 보기만 한다)
+  const picked = past?.chosenId ?? chosen;
+  // 마지막 문제 뒤에 재출제할 오답이 남아 있으면 아직 끝이 아니다
+  const done = questions.length > 0 && qIdx >= questions.length && !pendingRetry.some((r) => r.dueAt === qIdx);
+  // 오답 해설이 하단 버튼에 가려지는 작은 화면에서는 보이는 만큼만 스크롤한다 (여백은 scroll-mb)
+  useEffect(() => {
+    if (past && !past.correct) feedbackRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [past]);
   const hintCandidates = useMemo(() => {
     if (!q) return [] as string[];
     return q.options
@@ -189,7 +210,7 @@ export default function QuizClient() {
       .filter((v) => v !== q.answer)
       .filter((v) => v !== chosen);
   }, [q, chosen]);
-  const canUseHint = !locked && !feedback && !hintUsed && hintCandidates.length > 0;
+  const canUseHint = !past && !hintUsed && hintCandidates.length > 0;
   useEffect(() => {
     // Per-question UI state should reset on navigation.
     setHintUsed(false);
@@ -267,15 +288,15 @@ export default function QuizClient() {
       <main className="mx-auto min-h-[100svh] max-w-md p-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))]">
         <Card className="p-4">
           <div className="animate-pulse">
-            <div className="h-6 w-24 rounded-full bg-gray-200" />
-            <div className="mt-3 h-7 w-3/4 rounded bg-gray-200" />
+            <div className="h-6 w-24 rounded-full bg-track" />
+            <div className="mt-3 h-7 w-3/4 rounded bg-track" />
             <div className="mt-4 space-y-2">
-              <div className="h-14 rounded-2xl bg-gray-200" />
-              <div className="h-14 rounded-2xl bg-gray-200" />
-              <div className="h-14 rounded-2xl bg-gray-200" />
-              <div className="h-14 rounded-2xl bg-gray-200" />
+              <div className="h-14 rounded-2xl bg-track" />
+              <div className="h-14 rounded-2xl bg-track" />
+              <div className="h-14 rounded-2xl bg-track" />
+              <div className="h-14 rounded-2xl bg-track" />
             </div>
-            <div className="mt-3 h-16 rounded-2xl bg-gray-100" />
+            <div className="mt-3 h-16 rounded-2xl bg-track" />
           </div>
         </Card>
       </main>
@@ -299,7 +320,7 @@ export default function QuizClient() {
     );
   }
 
-  if (done) {
+  if (done || !q) {
     return (
       <main className="mx-auto flex min-h-[70vh] max-w-md flex-col items-center justify-center p-4 text-center">
         <Card className="w-full p-6">
@@ -320,16 +341,16 @@ export default function QuizClient() {
   return (
     <main className="mx-auto min-h-[100svh] max-w-md p-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))]">
       <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-blue-700 underline" href="/">
+        <Link className="text-sm text-link underline" href="/">
           ← 홈
         </Link>
-        <div className="text-sm" style={{ color: 'var(--muted)' }}>
+        <div className="text-sm" style={{ color: 'var(--muted)' }} data-testid="quiz-counter">
           {qIdx + 1}/{questions.length}
         </div>
       </div>
 
       <div className="mb-3">
-        <div className="h-2 w-full rounded-full bg-white/60">
+        <div className="h-2 w-full rounded-full bg-track">
           <div
             className="h-2 rounded-full"
             style={{
@@ -340,36 +361,40 @@ export default function QuizClient() {
         </div>
       </div>
 
-      <Card className={`p-4 ${feedback?.correct ? 'pop' : ''}`}>
+      <Card className={`p-4 ${past?.correct ? 'pop' : ''}`}>
         <div className="text-sm">
           <span
             className="inline-flex items-center gap-1 rounded-full px-3 py-1 font-extrabold"
-            style={{ background: 'rgba(14,165,233,0.12)', color: 'var(--text)' }}
+            style={{ background: 'var(--tint)', color: 'var(--text)' }}
           >
             {q.kind === 'trap' ? '🪤 함정' : q.kind === 'meaning' ? '💡 뜻' : '🔊 음'}
           </span>
         </div>
-        <div className="mt-3 min-h-[3.25rem] text-xl font-extrabold leading-snug break-words">{q.prompt}</div>
+        <div className="mt-3 min-h-[3.25rem] text-xl font-extrabold leading-snug break-words" data-testid="quiz-prompt">{q.prompt}</div>
 
         <div className="mt-4 grid grid-cols-1 gap-2">
           {q.options.map((o, oi) => {
-            const selected = chosen === o.value;
-            const eliminated = !feedback && hintEliminated.includes(o.value);
-            const isCorrectOption = feedback && o.value === q.answer;
-            const isWrongPicked = feedback && selected && o.value !== q.answer;
+            const selected = picked === o.value;
+            const eliminated = !past && hintEliminated.includes(o.value);
+            const isCorrectOption = past && o.value === q.answer;
+            const isWrongPicked = past && selected && o.value !== q.answer;
             return (
               <button
                 key={o.value}
-                disabled={locked || (!feedback && eliminated)}
+                disabled={!!past || eliminated}
+                aria-pressed={selected}
                 data-testid={`quiz-option-${oi + 1}`}
                 className={`focus-ring rounded-2xl border-2 px-4 py-4 text-left text-lg font-extrabold transition-colors ${
                   eliminated ? 'opacity-30 line-through' : 'disabled:opacity-100'
                 } ${
-                  selected ? 'border-blue-600 bg-blue-50 pop' : ''
-                } ${isCorrectOption ? 'border-green-600 bg-green-50' : ''} ${
-                  isWrongPicked ? 'border-red-600 bg-red-50' : ''
+                  isCorrectOption
+                    ? 'border-good-line bg-good'
+                    : isWrongPicked
+                      ? 'border-bad-line bg-bad'
+                      : selected
+                        ? 'border-pick-line bg-pick pop'
+                        : 'border-line'
                 }`}
-                style={{ borderColor: eliminated ? 'rgba(2,132,199,0.08)' : 'rgba(2,132,199,0.18)' }}
                 onClick={() => {
                   if (eliminated) return;
                   setChosen(o.value);
@@ -377,27 +402,29 @@ export default function QuizClient() {
               >
                 <div className="flex min-w-0 items-center justify-between gap-3">
                   <span className="min-w-0 flex-1 whitespace-normal break-words">{o.text}</span>
-                  {selected && !feedback && <span aria-hidden className="text-xl">✅</span>}
-                  {isCorrectOption && feedback && <span aria-hidden className="text-xl">✅</span>}
-                  {isWrongPicked && feedback && <span aria-hidden className="text-xl">❌</span>}
+                  {selected && !past && (
+                    <span className="shrink-0 rounded-full border-2 border-pick-line px-2 py-0.5 text-xs text-pick-text">선택</span>
+                  )}
+                  {isCorrectOption && <span aria-hidden className="text-xl">✅</span>}
+                  {isWrongPicked && <span aria-hidden className="text-xl">❌</span>}
                 </div>
               </button>
             );
           })}
         </div>
 
-        <div className="mt-3 min-h-[6.5rem]">
-          {feedback ? (
+        <div ref={feedbackRef} className="mt-3 min-h-[6.5rem] scroll-mb-[calc(7.5rem+env(safe-area-inset-bottom))]" data-testid="quiz-feedback">
+          {past ? (
             <InstantFeedback
-              tone={feedback.correct ? 'correct' : 'wrong'}
-              title={feedback.correct ? '정답!' : `아깝다! 정답은 ${String(feedback.answer)}`}
+              tone={past.correct ? 'correct' : 'wrong'}
+              title={past.correct ? '정답!' : `아깝다! 정답은 ${q.answer}`}
               meta={(() => {
-                const parts = [feedback.hintUsed ? '힌트' : null, feedback.streak >= 2 ? `연속 ${feedback.streak}` : null].filter(
+                const parts = [past.hintUsed ? '힌트' : null, past.streak >= 2 ? `연속 ${past.streak}` : null].filter(
                   Boolean
                 ) as string[];
                 return parts.length ? parts.join(' · ') : undefined;
               })()}
-              celebrate={feedback.correct}
+              celebrate={past.correct && advancing}
               confettiKey={confettiKey}
               sparkleKey={sparkleKey}
             >
@@ -406,7 +433,7 @@ export default function QuizClient() {
                 if (!k) return null;
                 const conf = (k.confusables || []).slice(0, 4).join(' ');
 
-                if (feedback.correct) {
+                if (past.correct) {
                   return (
                     <div className="text-xs">
                       <div>
@@ -458,15 +485,16 @@ export default function QuizClient() {
 
       {/* bottom bar */}
       <div className="fixed inset-x-0 bottom-0 mx-auto max-w-md p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-        <Card className="flex gap-2 p-3">
+        <Card className="flex gap-2 p-3" data-testid="quiz-actions">
           <button
             className="btn btn-ghost focus-ring flex-1"
+            data-testid="quiz-prev"
             onClick={() => {
-              if (locked) return;
+              if (advancing) return;
               setChosen(null);
               setQIdx((i) => Math.max(0, i - 1));
             }}
-            disabled={qIdx === 0 || locked}
+            disabled={qIdx === 0 || advancing}
           >
             이전
           </button>
@@ -498,15 +526,17 @@ export default function QuizClient() {
           <button
             className="btn btn-primary focus-ring flex-1 disabled:opacity-50"
             data-testid="quiz-confirm"
-            disabled={!chosen || locked}
+            disabled={advancing || (!past && !chosen)}
             onClick={() => {
+              if (past) {
+                setQIdx((i) => i + 1);
+                return;
+              }
               if (!q || !chosen) return;
               const isCorrect = chosen === q.answer;
-              const nextStreak = isCorrect ? sessionStreak + 1 : 0;
+              const streak = isCorrect ? (answers[answers.length - 1]?.streak ?? 0) + 1 : 0;
 
-              setLocked(true);
-              setSessionStreak(nextStreak);
-              setFeedback({ correct: isCorrect, answer: q.answer, hintUsed, streak: nextStreak });
+              setAdvancing(true);
 
               if (isCorrect) {
                 setConfettiKey((k) => k + 1);
@@ -514,45 +544,21 @@ export default function QuizClient() {
                 feedbackCorrect();
               } else {
                 // schedule one re-try after 3 more questions
-                setPendingRetry((p) => [...p, { kanjiId: q.kanjiId, dueAt: qIdx + 4, kind: q.kind }]);
+                setPendingRetry((p) => [...p, { kanjiId: q.kanjiId, dueAt: qIdx + 4 }]);
                 feedbackWrong();
               }
 
-              setAnswers((a) => [...a, { qid: q.id, correct: isCorrect, hintUsed, kanjiId: q.kanjiId, chosenId: chosen ?? undefined }]);
+              setAnswers((a) => [...a, { qid: q.id, correct: isCorrect, hintUsed, kanjiId: q.kanjiId, chosenId: chosen, streak }]);
               commitResult(isCorrect, q.kanjiId);
 
-              const delayMs = isCorrect ? 650 : 800;
               window.setTimeout(() => {
-                setFeedback(null);
-                setLocked(false);
+                setAdvancing(false);
                 setChosen(null);
-
-                setQIdx((i) => {
-                  const next = i + 1;
-                  const raw = window.sessionStorage.getItem(sessionKey(quizId)) || window.sessionStorage.getItem(LEGACY_SESSION_KEY);
-                  if (raw) {
-                    const session = JSON.parse(raw) as StudySession;
-                    const now = Date.now();
-                    saveLastSession({
-                      version: 1,
-                      mode: 'quiz',
-                      gradeLabel: session.gradeLabel,
-                      n: session.n,
-                      itemIds: session.itemIds,
-                      qIdx: next,
-                      startedAt: (() => {
-                        const prev = loadLastSession();
-                        return prev && prev.mode === 'quiz' ? prev.startedAt : now;
-                      })(),
-                      updatedAt: now,
-                    });
-                  }
-                  return next;
-                });
-              }, delayMs);
+                if (isCorrect) setQIdx((i) => i + 1);
+              }, 650);
             }}
           >
-            확인
+            {past && !advancing ? '다음' : '확인'}
           </button>
         </Card>
       </div>

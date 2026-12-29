@@ -10,6 +10,18 @@ export function initialProgress(now: number): KanjiProgress {
   };
 }
 
+/** now 기준 days일 뒤, 그날이 시작되는 시각(로컬 자정). 하루 중 언제 공부해도 복습일이 밀리지 않는다. */
+function startOfDayAfter(now: number, days: number): number {
+  const d = new Date(now);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + days).getTime();
+}
+
+/**
+ * 답 1개를 복습 일정에 반영한다.
+ * - 오답: 다음 날 다시 복습
+ * - 정답: 복습일이 됐을 때만 단계가 오른다. 복습일 전 정답은 횟수만 센다.
+ *   (같은 날 반복해서 맞혀 바로 마스터되거나, 틀린 직후 다시 맞혀 복습이 밀리는 것을 막는다)
+ */
 export function applyAnswer(
   prev: KanjiProgress,
   isCorrect: boolean,
@@ -24,28 +36,30 @@ export function applyAnswer(
 
   const isHard = opts?.gradeLabel === '4급' || opts?.gradeLabel === '4급Ⅱ';
 
-  const day = 24 * 60 * 60 * 1000;
-  const d1 = 1 * day;
-  const d2 = isHard ? 2 * day : 3 * day;
-  const d3 = isHard ? 5 * day : 7 * day;
-  const dMaster = isHard ? 21 * day : 30 * day;
+  // 복습 간격(일)
+  const d1 = 1;
+  const d2 = isHard ? 2 : 3;
+  const d3 = isHard ? 5 : 7;
+  const dMaster = isHard ? 21 : 30;
 
   if (isCorrect) {
     correct += 1;
-    consecutiveCorrect += 1;
-    if (consecutiveCorrect >= 4) {
-      mastered = true;
-      nextReviewAt = now + dMaster;
-    } else if (consecutiveCorrect >= 2) {
-      nextReviewAt = now + d3;
-    } else {
-      nextReviewAt = now + d2;
+    if (now >= prev.nextReviewAt) {
+      consecutiveCorrect += 1;
+      if (consecutiveCorrect >= 4) {
+        mastered = true;
+        nextReviewAt = startOfDayAfter(now, dMaster);
+      } else if (consecutiveCorrect >= 2) {
+        nextReviewAt = startOfDayAfter(now, d3);
+      } else {
+        nextReviewAt = startOfDayAfter(now, d2);
+      }
     }
   } else {
     wrong += 1;
     consecutiveCorrect = 0;
     mastered = false;
-    nextReviewAt = now + d1;
+    nextReviewAt = startOfDayAfter(now, d1);
   }
 
   return { correct, wrong, consecutiveCorrect, nextReviewAt, mastered };

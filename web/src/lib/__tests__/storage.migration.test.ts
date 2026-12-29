@@ -7,7 +7,7 @@ describe('storage migration (localStorage v1)', () => {
   });
 
   test('normalizes legacy ids and merges duplicates, then persists once', () => {
-    const legacy: AppState = {
+    const legacy: Omit<AppState, 'gamification' | 'examHistory'> = {
       version: 1,
       settings: { dailyCount: 5, lastGradeLabel: '8급' },
       streak: { count: 0, lastStudyDate: null },
@@ -42,7 +42,7 @@ describe('storage migration (localStorage v1)', () => {
   });
 
   test('normalizes legacy II variants (e.g. 4II-001 / 4급II-001) to 4급Ⅱ-001', () => {
-    const legacy: AppState = {
+    const legacy: Omit<AppState, 'gamification' | 'examHistory'> = {
       version: 1,
       settings: { dailyCount: 5, lastGradeLabel: '4급Ⅱ' },
       streak: { count: 0, lastStudyDate: null },

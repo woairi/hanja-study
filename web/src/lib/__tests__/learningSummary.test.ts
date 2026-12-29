@@ -15,8 +15,8 @@ describe('learningSummary', () => {
     it('마스터 안 됐고 시간 지나면 true', () => {
       expect(isDue({ mastered: false, nextReviewAt: 100 }, 200)).toBe(true);
     });
-    it('마스터 됐으면 false', () => {
-      expect(isDue({ mastered: true, nextReviewAt: 100 }, 200)).toBe(false);
+    it('마스터했어도 복습일이 지나면 true', () => {
+      expect(isDue({ mastered: true, nextReviewAt: 100 }, 200)).toBe(true);
     });
     it('아직 시간 안 됐으면 false', () => {
       expect(isDue({ mastered: false, nextReviewAt: 300 }, 200)).toBe(false);
@@ -26,9 +26,9 @@ describe('learningSummary', () => {
   describe('getWeakTop', () => {
     it('오답 비율 높은 순으로 정렬', () => {
       const progress: AppState['progress'] = {
-        a: { wrong: 5, correct: 1, mastered: false, nextReviewAt: 0 },
-        b: { wrong: 1, correct: 5, mastered: false, nextReviewAt: 0 },
-        c: { wrong: 3, correct: 1, mastered: false, nextReviewAt: 0 },
+        a: { wrong: 5, correct: 1, consecutiveCorrect: 0, mastered: false, nextReviewAt: 0 },
+        b: { wrong: 1, correct: 5, consecutiveCorrect: 0, mastered: false, nextReviewAt: 0 },
+        c: { wrong: 3, correct: 1, consecutiveCorrect: 0, mastered: false, nextReviewAt: 0 },
       };
       const result = getWeakTop(progress, 3);
       expect(result[0].id).toBe('a');

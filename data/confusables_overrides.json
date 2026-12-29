@@ -3,29 +3,33 @@
   "kind": "confusables_overrides",
   "note": "High-confidence confusable overrides for 4급/4급Ⅱ (auto-generated homophone seed).",
   "generatedAt": "2026-02-15T02:02:44.190Z",
-  "updated_at": "2026-02-16T22:08:39.701Z",
+  "updated_at": "2026-12-29T00:00:00.000Z",
   "overrides": [
     {
       "id": "conf:拒",
       "target": "拒",
       "confusables": [
         "居",
-        "據"
+        "據",
+        "拍",
+        "批"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:傾",
       "target": "傾",
       "confusables": [
-        "經",
-        "境"
+        "傑",
+        "傷",
+        "儉",
+        "儀"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:季",
@@ -33,11 +37,12 @@
       "confusables": [
         "系",
         "戒",
-        "係"
+        "孤",
+        "存"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:系",
@@ -45,255 +50,283 @@
       "confusables": [
         "繼",
         "戒",
-        "季"
+        "季",
+        "紀"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:繼",
       "target": "繼",
       "confusables": [
         "系",
-        "鷄"
+        "鷄",
+        "織",
+        "績"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:戒",
       "target": "戒",
       "confusables": [
         "系",
-        "季"
+        "季",
+        "或"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:紀",
       "target": "紀",
       "confusables": [
         "奇",
-        "起"
+        "納",
+        "紅",
+        "系"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:妨",
       "target": "妨",
       "confusables": [
-        "防",
-        "房"
+        "妹",
+        "妙",
+        "委",
+        "姉"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:碑",
       "target": "碑",
       "confusables": [
-        "備",
-        "悲"
+        "祕"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:私",
       "target": "私",
       "confusables": [
-        "寺",
-        "舍"
+        "秀",
+        "射"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:射",
       "target": "射",
       "confusables": [
-        "寺",
-        "師"
+        "專",
+        "絲",
+        "私"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:傷",
       "target": "傷",
       "confusables": [
-        "想",
-        "象"
+        "象",
+        "傑",
+        "傾",
+        "儉"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:象",
       "target": "象",
       "confusables": [
         "傷",
-        "常",
-        "想"
+        "豫"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:秀",
       "target": "秀",
       "confusables": [
-        "受",
-        "守",
-        "收"
+        "私"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:燃",
       "target": "燃",
       "confusables": [
-        "煙",
-        "緣"
+        "緣",
+        "營",
+        "爆",
+        "鉛"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:鉛",
       "target": "鉛",
       "confusables": [
-        "煙",
-        "演"
+        "錢",
+        "針",
+        "緣",
+        "鍾"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:緣",
       "target": "緣",
       "confusables": [
         "燃",
-        "演"
+        "績",
+        "縮",
+        "絲"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:援",
       "target": "援",
       "confusables": [
         "源",
-        "圓"
+        "損",
+        "採",
+        "推"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:源",
       "target": "源",
       "confusables": [
-        "圓",
-        "援"
+        "援",
+        "潮",
+        "混",
+        "激"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:遺",
       "target": "遺",
       "confusables": [
         "遊",
-        "儒"
+        "儒",
+        "適",
+        "避"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:儀",
       "target": "儀",
       "confusables": [
         "依",
-        "疑"
+        "疑",
+        "儉",
+        "儒"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:疑",
       "target": "疑",
       "confusables": [
-        "儀",
-        "義"
+        "儀"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:裝",
       "target": "裝",
       "confusables": [
         "腸",
-        "障"
+        "複",
+        "獎",
+        "張"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:腸",
       "target": "腸",
       "confusables": [
         "裝",
-        "障"
+        "脫",
+        "獎",
+        "張"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:張",
       "target": "張",
       "confusables": [
         "帳",
-        "將"
+        "裝",
+        "腸",
+        "彈"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:帳",
       "target": "帳",
       "confusables": [
         "張",
-        "將"
+        "帝",
+        "裝",
+        "腸"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:積",
@@ -301,201 +334,217 @@
       "confusables": [
         "適",
         "績",
-        "敵"
+        "穀",
+        "稱"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:適",
       "target": "適",
       "confusables": [
-        "敵",
-        "積"
+        "積",
+        "遺",
+        "遇",
+        "遊"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:整",
       "target": "整",
       "confusables": [
         "靜",
-        "政"
+        "敢",
+        "散"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:帝",
       "target": "帝",
       "confusables": [
-        "制",
-        "除"
+        "帳"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:條",
       "target": "條",
       "confusables": [
         "組",
-        "鳥",
-        "造"
+        "核",
+        "柳",
+        "構"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:組",
       "target": "組",
       "confusables": [
         "條",
-        "鳥",
-        "造"
+        "納",
+        "絲",
+        "紀"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:珍",
       "target": "珍",
       "confusables": [
-        "陣",
-        "眞"
+        "陣"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:陣",
       "target": "陣",
       "confusables": [
-        "眞",
-        "珍"
+        "珍",
+        "降",
+        "階"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:派",
       "target": "派",
       "confusables": [
-        "波",
-        "破"
+        "泉",
+        "況",
+        "混",
+        "源"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:街",
       "target": "街",
       "confusables": [
-        "暇",
-        "假"
+        "假",
+        "衛"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:境",
       "target": "境",
       "confusables": [
-        "傾",
         "經",
-        "慶"
+        "慶",
+        "增",
+        "壁"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:經",
       "target": "經",
       "confusables": [
-        "傾",
-        "境"
+        "境",
+        "絶",
+        "統",
+        "細"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:故",
       "target": "故",
       "confusables": [
-        "孤",
-        "庫"
+        "政",
+        "收"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:起",
       "target": "起",
       "confusables": [
-        "寄",
-        "紀"
+        "走"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:防",
       "target": "防",
       "confusables": [
-        "妨",
-        "房"
+        "房",
+        "限",
+        "除",
+        "陰"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:房",
       "target": "房",
       "confusables": [
-        "妨",
-        "防"
+        "防",
+        "戶",
+        "訪"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:拜",
       "target": "拜",
       "confusables": [
         "背",
-        "配"
+        "配",
+        "承",
+        "指"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:背",
       "target": "背",
       "confusables": [
         "拜",
-        "配"
+        "配",
+        "脈",
+        "肉"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:配",
@@ -512,111 +561,123 @@
       "id": "conf:府",
       "target": "府",
       "confusables": [
-        "否",
-        "負"
+        "床",
+        "康",
+        "副",
+        "婦"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:富",
       "target": "富",
       "confusables": [
         "副",
-        "婦"
+        "婦",
+        "密",
+        "宮"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:副",
       "target": "副",
       "confusables": [
         "婦",
-        "富"
+        "富",
+        "創",
+        "制"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:婦",
       "target": "婦",
       "confusables": [
         "副",
-        "富"
+        "富",
+        "府"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:飛",
       "target": "飛",
       "confusables": [
-        "祕",
-        "非"
+        "非",
+        "備",
+        "悲"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:備",
       "target": "備",
       "confusables": [
         "悲",
-        "碑"
+        "假",
+        "個",
+        "修"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:非",
       "target": "非",
       "confusables": [
-        "批",
         "飛"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:悲",
       "target": "悲",
       "confusables": [
         "備",
-        "碑"
+        "想",
+        "惠",
+        "息"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:寺",
       "target": "寺",
       "confusables": [
-        "射",
-        "私"
+        "舍"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:想",
       "target": "想",
       "confusables": [
-        "傷",
-        "象"
+        "悲",
+        "態",
+        "惠",
+        "慶"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:聖",
@@ -624,389 +685,397 @@
       "confusables": [
         "聲",
         "誠",
-        "盛"
+        "盛",
+        "城"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:稅",
       "target": "稅",
       "confusables": [
         "勢",
-        "細"
+        "細",
+        "移",
+        "程"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:笑",
       "target": "笑",
       "confusables": [
         "素",
-        "掃"
+        "掃",
+        "竹"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:掃",
       "target": "掃",
       "confusables": [
         "笑",
-        "素"
+        "素",
+        "授",
+        "接"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:素",
       "target": "素",
       "confusables": [
         "笑",
-        "掃"
+        "掃",
+        "細",
+        "純"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:守",
       "target": "守",
       "confusables": [
         "收",
-        "秀"
+        "官",
+        "宗",
+        "受"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:收",
       "target": "收",
       "confusables": [
         "守",
-        "秀"
+        "故",
+        "政",
+        "受"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:詩",
       "target": "詩",
       "confusables": [
         "試",
-        "視"
+        "視",
+        "誠",
+        "誤"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:試",
       "target": "試",
       "confusables": [
         "詩",
-        "視"
+        "視",
+        "誠",
+        "誤"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:視",
       "target": "視",
       "confusables": [
         "詩",
-        "試"
+        "試",
+        "施",
+        "是"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:煙",
       "target": "煙",
       "confusables": [
-        "燃",
-        "鉛",
-        "演"
+        "演",
+        "燈",
+        "硏"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:演",
       "target": "演",
       "confusables": [
-        "鉛",
-        "緣",
-        "煙"
+        "煙",
+        "潔",
+        "滿",
+        "準"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:圓",
       "target": "圓",
       "confusables": [
-        "源",
-        "援"
+        "員"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:將",
       "target": "將",
       "confusables": [
-        "張",
-        "帳"
+        "尊",
+        "障"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:障",
       "target": "障",
       "confusables": [
-        "獎",
-        "裝",
-        "腸"
+        "際",
+        "隊",
+        "陰",
+        "除"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:敵",
       "target": "敵",
       "confusables": [
-        "適",
-        "積"
+        "適"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:除",
       "target": "除",
       "confusables": [
         "際",
-        "帝",
-        "祭"
+        "祭",
+        "陰",
+        "限"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:際",
       "target": "際",
       "confusables": [
         "製",
-        "除"
+        "除",
+        "障",
+        "隊"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:祭",
       "target": "祭",
       "confusables": [
         "提",
-        "除"
+        "除",
+        "票",
+        "禁"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:鳥",
       "target": "鳥",
       "confusables": [
-        "條",
-        "組",
         "造"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:造",
       "target": "造",
       "confusables": [
-        "條",
-        "組",
-        "鳥"
+        "鳥",
+        "連",
+        "送",
+        "逆"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:走",
       "target": "走",
       "confusables": [
-        "朱",
-        "周"
+        "起"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "conf:眞",
       "target": "眞",
       "confusables": [
-        "陣",
-        "珍"
+        "眼",
+        "督",
+        "進"
       ],
-      "reason": "homophone seed + manual review",
-      "source": "data/confusables_overrides.json",
-      "updated_at": "2026-02-15T06:36:32.260Z"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-005",
       "target": "看",
       "confusables": [
-        "間",
         "簡",
         "干"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-006",
       "target": "干",
       "confusables": [
-        "間",
         "簡",
         "看"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-007",
       "target": "甘",
       "confusables": [
-        "感",
-        "敢",
-        "減",
-        "監"
+        "敢"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-021",
       "target": "驚",
       "confusables": [
-        "京",
-        "輕",
-        "競",
-        "景"
+        "馬",
+        "驗"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-022",
       "target": "更",
       "confusables": [
-        "京",
-        "輕",
-        "競",
-        "景"
+        "便"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-042",
       "target": "群",
       "confusables": [
-        "軍",
-        "郡",
         "君"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-044",
       "target": "窮",
       "confusables": [
-        "宮"
+        "空",
+        "究"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-046",
       "target": "勸",
       "confusables": [
         "券",
-        "卷",
-        "權"
+        "卷"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-048",
       "target": "歸",
       "confusables": [
-        "貴"
+        "復"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-050",
       "target": "劇",
       "confusables": [
-        "極"
+        "據"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-058",
       "target": "段",
       "confusables": [
-        "短",
-        "壇",
-        "斷",
-        "單"
+        "殺",
+        "殘"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-062",
@@ -1022,91 +1091,86 @@
       "id": "4급-066",
       "target": "糧",
       "confusables": [
-        "量",
-        "兩"
+        "量"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-075",
       "target": "鳴",
       "confusables": [
-        "命",
-        "名",
-        "明"
+        "鳥"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-079",
       "target": "舞",
       "confusables": [
         "無",
-        "務",
         "武"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-081",
       "target": "髮",
       "confusables": [
-        "發"
+        "發",
+        "犯"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-091",
       "target": "粉",
       "confusables": [
-        "分",
         "憤"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-104",
       "target": "舌",
       "confusables": [
-        "雪",
-        "設"
+        "古",
+        "苦",
+        "活"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-105",
       "target": "屬",
       "confusables": [
-        "速",
-        "續",
-        "俗"
+        "屋",
+        "居"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-107",
       "target": "頌",
       "confusables": [
-        "松",
-        "送"
+        "松"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-110",
@@ -1132,61 +1196,55 @@
       "id": "4급-114",
       "target": "額",
       "confusables": [
-        "液"
+        "頭",
+        "題"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-117",
       "target": "與",
       "confusables": [
-        "餘",
-        "如"
+        "興",
+        "擧"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-123",
       "target": "延",
       "confusables": [
-        "然",
         "燃",
         "鉛",
         "緣"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-140",
       "target": "乳",
       "confusables": [
-        "有",
-        "由",
-        "油",
         "遊"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-158",
       "target": "壯",
       "confusables": [
-        "長",
-        "場",
-        "章",
         "獎"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-170",
@@ -1212,34 +1270,33 @@
       "id": "4급-173",
       "target": "丁",
       "confusables": [
-        "正",
-        "定",
-        "庭",
-        "停"
+        "下",
+        "打"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-186",
       "target": "證",
       "confusables": [
-        "增"
+        "登"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-194",
       "target": "差",
       "confusables": [
-        "次"
+        "美",
+        "羊"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-218",
@@ -1255,47 +1312,43 @@
       "id": "4급-236",
       "target": "顯",
       "confusables": [
-        "現",
-        "賢"
+        "頭"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-242",
       "target": "華",
       "confusables": [
-        "火",
         "花",
-        "話",
-        "畫"
+        "葉",
+        "草"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-243",
       "target": "歡",
       "confusables": [
-        "患",
         "環"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급-244",
       "target": "環",
       "confusables": [
-        "患",
         "歡"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-010",
@@ -1311,13 +1364,11 @@
       "id": "4급Ⅱ-022",
       "target": "權",
       "confusables": [
-        "券",
-        "勸",
-        "卷"
+        "勸"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-028",
@@ -1333,188 +1384,182 @@
       "id": "4급Ⅱ-037",
       "target": "黨",
       "confusables": [
-        "堂"
+        "學",
+        "堂",
+        "常"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-040",
       "target": "導",
       "confusables": [
-        "道",
-        "度",
-        "圖",
-        "都"
+        "道"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-041",
       "target": "毒",
       "confusables": [
-        "讀",
         "督"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-049",
       "target": "兩",
       "confusables": [
-        "量",
-        "糧"
+        "滿",
+        "西"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-050",
       "target": "麗",
       "confusables": [
-        "慮"
+        "美"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-055",
       "target": "留",
       "confusables": [
-        "柳"
+        "男",
+        "番"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-059",
       "target": "毛",
       "confusables": [
-        "母",
-        "模"
+        "手"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-060",
       "target": "牧",
       "confusables": [
-        "木",
-        "目"
+        "放",
+        "救",
+        "攻"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-076",
       "target": "邊",
       "confusables": [
-        "辯"
+        "遠"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-080",
       "target": "寶",
       "confusables": [
-        "普",
         "保",
         "步",
         "報"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-136",
       "target": "羊",
       "confusables": [
-        "陽",
         "洋",
-        "樣"
+        "美"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-137",
       "target": "餘",
       "confusables": [
-        "與",
         "如"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-144",
       "target": "藝",
       "confusables": [
-        "豫"
+        "勢",
+        "熱"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-146",
       "target": "玉",
       "confusables": [
-        "屋"
+        "王"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-159",
       "target": "義",
       "confusables": [
-        "醫",
-        "衣",
-        "意",
-        "依"
+        "議",
+        "儀"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-191",
       "target": "衆",
       "confusables": [
-        "中",
-        "重"
+        "象"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-200",
       "target": "次",
       "confusables": [
-        "差"
+        "歌"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-210",
@@ -1530,64 +1575,861 @@
       "id": "4급Ⅱ-228",
       "target": "豊",
       "confusables": [
-        "風"
+        "禮",
+        "體",
+        "曲"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-232",
       "target": "解",
       "confusables": [
-        "海"
+        "角"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-233",
       "target": "鄕",
       "confusables": [
-        "向",
         "香"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-234",
       "target": "香",
       "confusables": [
-        "向",
         "鄕"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-236",
       "target": "驗",
       "confusables": [
-        "險"
+        "馬",
+        "檢"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     },
     {
       "id": "4급Ⅱ-247",
       "target": "回",
       "confusables": [
-        "會",
-        "灰"
+        "四",
+        "國"
       ],
-      "reason": "homophone-auto",
-      "source": "week5-p2",
-      "updated_at": "2026-02-17"
+      "reason": "앱 데이터에서 손본 값을 옮김",
+      "source": "web/src/data/kanji.json",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:價",
+      "target": "價",
+      "confusables": [
+        "偉",
+        "傳",
+        "仕"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:客",
+      "target": "客",
+      "confusables": [
+        "宅",
+        "宿",
+        "害"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:格",
+      "target": "格",
+      "confusables": [
+        "客",
+        "材"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:見",
+      "target": "見",
+      "confusables": [
+        "具",
+        "觀"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:結",
+      "target": "結",
+      "confusables": [
+        "約",
+        "練"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:決",
+      "target": "決",
+      "confusables": [
+        "法",
+        "流",
+        "洗"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:敬",
+      "target": "敬",
+      "confusables": [
+        "效",
+        "變"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:告",
+      "target": "告",
+      "confusables": [
+        "品",
+        "商"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:課",
+      "target": "課",
+      "confusables": [
+        "調",
+        "說",
+        "識"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:過",
+      "target": "過",
+      "confusables": [
+        "週"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:觀",
+      "target": "觀",
+      "confusables": [
+        "見",
+        "舊"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:廣",
+      "target": "廣",
+      "confusables": [
+        "店"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:具",
+      "target": "具",
+      "confusables": [
+        "見",
+        "典",
+        "基"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:舊",
+      "target": "舊",
+      "confusables": [
+        "觀"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:局",
+      "target": "局",
+      "confusables": [
+        "展"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:基",
+      "target": "基",
+      "confusables": [
+        "具",
+        "典"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:念",
+      "target": "念",
+      "confusables": [
+        "惡",
+        "必"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:團",
+      "target": "團",
+      "confusables": [
+        "傳"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:當",
+      "target": "當",
+      "confusables": [
+        "商"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:到",
+      "target": "到",
+      "confusables": [
+        "切"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:朗",
+      "target": "朗",
+      "confusables": [
+        "良",
+        "望"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:良",
+      "target": "良",
+      "confusables": [
+        "朗",
+        "養"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:練",
+      "target": "練",
+      "confusables": [
+        "約",
+        "結"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:流",
+      "target": "流",
+      "confusables": [
+        "洗",
+        "法",
+        "決"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:類",
+      "target": "類",
+      "confusables": [
+        "順"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:望",
+      "target": "望",
+      "confusables": [
+        "朗"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:法",
+      "target": "法",
+      "confusables": [
+        "決",
+        "洗",
+        "流"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:兵",
+      "target": "兵",
+      "confusables": [
+        "典",
+        "具"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:史",
+      "target": "史",
+      "confusables": [
+        "友"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:士",
+      "target": "士",
+      "confusables": [
+        "仕"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:仕",
+      "target": "仕",
+      "confusables": [
+        "任",
+        "化",
+        "以",
+        "士"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:商",
+      "target": "商",
+      "confusables": [
+        "當",
+        "告"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:相",
+      "target": "相",
+      "confusables": [
+        "材",
+        "格"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:鮮",
+      "target": "鮮",
+      "confusables": [
+        "養"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:仙",
+      "target": "仙",
+      "confusables": [
+        "仕",
+        "任",
+        "化"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:說",
+      "target": "說",
+      "confusables": [
+        "課",
+        "調",
+        "識"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:性",
+      "target": "性",
+      "confusables": [
+        "情"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:洗",
+      "target": "洗",
+      "confusables": [
+        "流",
+        "決"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:宿",
+      "target": "宿",
+      "confusables": [
+        "客",
+        "宅"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:順",
+      "target": "順",
+      "confusables": [
+        "類"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:識",
+      "target": "識",
+      "confusables": [
+        "說",
+        "調"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:實",
+      "target": "實",
+      "confusables": [
+        "客",
+        "害"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:兒",
+      "target": "兒",
+      "confusables": [
+        "元",
+        "充"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:惡",
+      "target": "惡",
+      "confusables": [
+        "念"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:約",
+      "target": "約",
+      "confusables": [
+        "的",
+        "結"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:友",
+      "target": "友",
+      "confusables": [
+        "史"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:雨",
+      "target": "雨",
+      "confusables": [
+        "雲"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:雲",
+      "target": "雲",
+      "confusables": [
+        "雨"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:元",
+      "target": "元",
+      "confusables": [
+        "兒",
+        "充"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:偉",
+      "target": "偉",
+      "confusables": [
+        "傳"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:以",
+      "target": "以",
+      "confusables": [
+        "仕"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:任",
+      "target": "任",
+      "confusables": [
+        "仕",
+        "仙"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:財",
+      "target": "財",
+      "confusables": [
+        "材",
+        "責"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:材",
+      "target": "材",
+      "confusables": [
+        "財",
+        "格"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:的",
+      "target": "的",
+      "confusables": [
+        "約"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:傳",
+      "target": "傳",
+      "confusables": [
+        "偉",
+        "團"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:典",
+      "target": "典",
+      "confusables": [
+        "具",
+        "兵",
+        "基"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:展",
+      "target": "展",
+      "confusables": [
+        "局"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:節",
+      "target": "節",
+      "confusables": [
+        "筆"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:切",
+      "target": "切",
+      "confusables": [
+        "到"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:店",
+      "target": "店",
+      "confusables": [
+        "廣"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:情",
+      "target": "情",
+      "confusables": [
+        "性"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:調",
+      "target": "調",
+      "confusables": [
+        "課",
+        "說"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:週",
+      "target": "週",
+      "confusables": [
+        "過"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:質",
+      "target": "質",
+      "confusables": [
+        "責",
+        "財"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:責",
+      "target": "責",
+      "confusables": [
+        "質",
+        "財"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:充",
+      "target": "充",
+      "confusables": [
+        "元",
+        "兒"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:宅",
+      "target": "宅",
+      "confusables": [
+        "客",
+        "宿"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:品",
+      "target": "品",
+      "confusables": [
+        "告"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:必",
+      "target": "必",
+      "confusables": [
+        "念"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:筆",
+      "target": "筆",
+      "confusables": [
+        "節"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:害",
+      "target": "害",
+      "confusables": [
+        "客",
+        "實",
+        "宅"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:化",
+      "target": "化",
+      "confusables": [
+        "仕",
+        "以"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
+    },
+    {
+      "id": "conf:效",
+      "target": "效",
+      "confusables": [
+        "敬"
+      ],
+      "reason": "5급Ⅱ 추가: 모양이 비슷한 같은 급수 한자",
+      "source": "AI 초안, 사람 검수 전",
+      "updated_at": "2026-12-29T00:00:00.000Z"
     }
   ]
 }

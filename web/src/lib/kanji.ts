@@ -3,7 +3,8 @@ import type { GradeLabel, KanjiItem } from './types';
 
 export const ALL_KANJI: KanjiItem[] = kanjiData as unknown as KanjiItem[];
 
-export const GRADE_LABELS: GradeLabel[] = ['8급', '7급', '7급Ⅱ', '6급', '6급Ⅱ', '5급', '4급', '4급Ⅱ'];
+/** 쉬운 급수부터. Ⅱ가 붙은 급수가 같은 숫자의 급수보다 쉽다. */
+export const GRADE_LABELS: GradeLabel[] = ['8급', '7급Ⅱ', '7급', '6급Ⅱ', '6급', '5급Ⅱ', '5급', '4급Ⅱ', '4급'];
 
 // Precompute grade -> items map once (many screens call this frequently).
 const BY_GRADE: Record<GradeLabel, KanjiItem[]> = GRADE_LABELS.reduce(

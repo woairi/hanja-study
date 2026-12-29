@@ -1,11 +1,11 @@
 {
   "dataset_version": "0.1.0",
   "schema_version": 1,
-  "build_id": "a342b0f8c1447559",
+  "build_id": "cf0dd527c6799a20",
   "checksum": {
     "algo": "sha256",
-    "hex": "a342b0f8c14475597761f413e9eaf18ea75cfaa4473cc15c46d3f690591f1b83",
+    "hex": "cf0dd527c6799a20927687f9b3f6033b73d52e4062daa269e4306692cc96e95c",
     "file": "kanji_8_to_5.json"
   },
-  "created_at": "2026-02-16T22:10:00.451Z"
+  "created_at": "2026-12-29T15:14:16.051Z"
 }

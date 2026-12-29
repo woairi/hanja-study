@@ -207,7 +207,7 @@ export default function WeeklyReportPage() {
   return (
     <main className="mx-auto max-w-md p-4">
       <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-blue-700 underline" href="/progress">
+        <Link className="text-sm text-link underline" href="/progress">
           ← 진도
         </Link>
         <div className="text-sm" style={{ color: 'var(--muted)' }}>

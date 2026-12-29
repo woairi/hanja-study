@@ -6,12 +6,12 @@ export type ThemeMode = 'system' | 'light' | 'dark';
 
 const STORAGE_KEY = 'hanja-study:theme';
 
-function getStoredTheme(): ThemeMode {
+export function getStoredTheme(): ThemeMode {
   if (typeof window === 'undefined') return 'system';
   return (localStorage.getItem(STORAGE_KEY) as ThemeMode) || 'system';
 }
 
-function applyTheme(mode: ThemeMode) {
+export function applyTheme(mode: ThemeMode) {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
   if (mode === 'system') {

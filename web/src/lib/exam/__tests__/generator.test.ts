@@ -1,4 +1,6 @@
 import { generateExam, getBlueprint, isPass, examTypeLabel } from '../generator';
+import { ALL_KANJI, GRADE_LABELS } from '../../kanji';
+import { antonyms, synonyms } from '@/data/examLexicon';
 import { defaultState, recordExamResult, xpProgress } from '../../storage';
 
 describe('exam generator', () => {
@@ -58,6 +60,59 @@ describe('exam generator', () => {
     const bp = getBlueprint('4급Ⅱ');
     expect(bp.gradeLabel).toBe('4급Ⅱ');
     expect(bp.passScore).toBe(70);
+  });
+
+  it('5급Ⅱ 청사진과 전체 문제', () => {
+    expect(getBlueprint('5급Ⅱ').gradeLabel).toBe('5급Ⅱ');
+    const ids = generateExam('5급Ⅱ', 'full').filter((q) => q.type === 'read_hanja').map((q) => q.kanjiId);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(ids.every((id) => id.startsWith('5급Ⅱ-'))).toBe(true);
+  });
+
+  it('5급Ⅱ 반대어·유의어 연습은 대체 문제 없이 채워진다', () => {
+    const qs = generateExam('5급Ⅱ', 'type_practice', 'antonym_synonym');
+    expect(qs.map((q) => q.type)).toEqual(Array(10).fill('antonym_synonym'));
+  });
+
+  describe('반대어·유의어·사자성어', () => {
+    const rank = new Map(ALL_KANJI.map((k) => [k.hanja, GRADE_LABELS.indexOf(k.gradeLabel)]));
+    const practice = (g: (typeof GRADE_LABELS)[number], type: 'antonym_synonym' | 'idiom') =>
+      Array.from({ length: 30 }, () => generateExam(g, 'type_practice', type)).flat().filter((q) => q.type === type);
+
+    it('아직 배우지 않은 급수의 한자를 묻지 않는다', () => {
+      const late = GRADE_LABELS.flatMap((g, i) =>
+        [
+          ...practice(g, 'antonym_synonym').map((q) => q.prompt + q.answer),
+          ...practice(g, 'idiom').map((q) => q.prompt),
+        ].filter((s) => [...s].some((h) => rank.get(h)! > i)).map((s) => `${g} ${s}`),
+      );
+      expect([...new Set(late)]).toEqual([]);
+    });
+
+    it('다른 정답이나 문제의 한자가 보기에 섞이지 않는다', () => {
+      const bad = GRADE_LABELS.flatMap((g) => practice(g, 'antonym_synonym')).flatMap((q) => {
+        const list = q.subtitle!.includes('반대어') ? antonyms : synonyms;
+        const partners = list.flatMap((e) => (e.a === q.prompt ? [e.b] : e.b === q.prompt ? [e.a] : []));
+        return q.options.filter((o) => o.value !== q.answer && (o.value === q.prompt || partners.includes(o.value)))
+          .map((o) => `${q.prompt}: ${q.answer}, ${o.value}`);
+      });
+      expect([...new Set(bad)]).toEqual([]);
+    });
+
+    it('6급Ⅱ부터는 앞 급수의 한자까지 써서 문제를 채운다', () => {
+      for (const g of GRADE_LABELS.slice(3)) {
+        const qs = generateExam(g, 'type_practice', 'antonym_synonym');
+        expect([g, qs.filter((q) => q.type === 'antonym_synonym').length]).toEqual([g, 10]);
+      }
+    });
+
+    it('사자성어 보기는 서로 다른 실제 읽기와 뜻이다', () => {
+      for (const q of practice('8급', 'idiom')) {
+        const texts = q.options.map((o) => o.text);
+        expect(new Set(texts).size).toBe(4);
+        expect(texts.filter((t) => t.endsWith('?') || t === '알 수 없음')).toEqual([]);
+      }
+    });
   });
 
   // P1 tests

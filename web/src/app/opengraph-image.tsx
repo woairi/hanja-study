@@ -1,6 +1,5 @@
 import { ImageResponse } from 'next/og';
 
-export const runtime = 'edge';
 export const alt = '한자 공부 - 초등 한자 키즈 학습';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
@@ -39,7 +38,7 @@ export default async function OGImage() {
             fontWeight: 600,
           }}
         >
-          초등 한자(어문회 8급~4급Ⅱ) 키즈 학습
+          초등 한자(어문회 8급~4급) 키즈 학습
         </div>
         <div
           style={{
@@ -50,7 +49,7 @@ export default async function OGImage() {
             color: '#0284c7',
           }}
         >
-          <span>📚 900자</span>
+          <span>📚 1000자</span>
           <span>·</span>
           <span>🎯 퀴즈+함정문제</span>
           <span>·</span>
