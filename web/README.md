@@ -4,7 +4,7 @@ Next.js 16 + React 19 + Turbopack 기반 초등학생 한자 학습 웹앱.
 
 ## 기술 스택
 
-- **Framework**: Next.js 16.1.6 (App Router, Turbopack)
+- **Framework**: Next.js 16.5.3 (App Router, Turbopack)
 - **UI**: React 19, Tailwind CSS
 - **PWA**: @serwist/turbopack (오프라인 캐시, 프리캐시)
 - **상태**: localStorage only (로그인 없음)
