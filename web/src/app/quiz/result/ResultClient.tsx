@@ -9,7 +9,7 @@ import { ALL_KANJI, kanjiByGradeLabel, todayKey } from '@/lib/kanji';
 import { pickOne } from '@/lib/copy';
 import { calcQuizXp, loadQuizResult, wrongReasonCoaching, QUIZ_RETRY_KEY, type QuizResultPayload } from '@/lib/quizResult';
 import { isDue } from '@/lib/learningSummary';
-import { loadState } from '@/lib/storage';
+import { loadState, xpProgress } from '@/lib/storage';
 import { logEvent } from '@/lib/telemetry';
 import type { GradeLabel, KanjiItem } from '@/lib/types';
 
@@ -53,6 +53,7 @@ export default function ResultClient() {
 
   const st = useMemo(() => loadState(), []);
   const streakCount = st.streak.count;
+  const level = xpProgress(st.gamification?.xpTotal || 0);
   const quizAnswered = st.stats?.quizAnswered || 0;
 
   const nextBadgeHint = useMemo(() => {
@@ -201,12 +202,15 @@ export default function ResultClient() {
             <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>
               획득 XP
             </div>
-            <div className="mt-1 text-lg font-extrabold">+{xp}</div>
+            <div className="mt-1 text-lg font-extrabold" data-testid="quiz-result-xp">+{xp}</div>
           </div>
         </div>
 
         <div className="mt-4 rounded-2xl bg-panel px-4 py-3 text-left text-sm">
           <div className="font-extrabold">오늘의 성과</div>
+          <div className="mt-1" style={{ color: 'var(--muted)' }} data-testid="quiz-result-level">
+            ⭐ 레벨 {level.level} ({level.current}/{level.needed} XP)
+          </div>
           <div className="mt-1" style={{ color: 'var(--muted)' }}>
             🔥 연속 {streakCount}일
           </div>

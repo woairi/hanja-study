@@ -72,7 +72,7 @@ export default function ExamSessionClient() {
       if (a.correct) byType[a.type].correct += 1;
     }
 
-    const passed = isPass(score, total, grade);
+    const passed = isPass(score, total, grade, mode);
     const finishedAt = Date.now();
 
     // XP + 이력 + 뱃지 저장

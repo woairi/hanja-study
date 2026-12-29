@@ -1,7 +1,7 @@
 import { generateExam, getBlueprint, isPass, examTypeLabel } from '../generator';
 import { ALL_KANJI, GRADE_LABELS } from '../../kanji';
 import { antonyms, synonyms } from '@/data/examLexicon';
-import { defaultState, recordExamResult, xpProgress } from '../../storage';
+import { addXp, defaultState, recordExamResult, xpProgress } from '../../storage';
 
 describe('exam generator', () => {
   it('8급 빠른 도전 10문항 생성', () => {
@@ -44,8 +44,8 @@ describe('exam generator', () => {
   });
 
   it('isPass 70% 기준', () => {
-    expect(isPass(7, 10, '8급')).toBe(true);
-    expect(isPass(6, 10, '8급')).toBe(false);
+    expect(isPass(7, 10, '8급', 'quick')).toBe(true);
+    expect(isPass(6, 10, '8급', 'quick')).toBe(false);
   });
 
   it('examTypeLabel 반환', () => {
@@ -174,6 +174,18 @@ describe('exam XP & history', () => {
     expect(st.gamification.xpTotal).toBe(3 * 2); // 6
     expect(st.gamification.examClearCount).toBe(0);
     expect(st.gamification.badges).not.toContain('7급');
+  });
+
+  it('빠른·실전 도전만 합격이 있고 유형 훈련은 만점이어도 합격이 아니다', () => {
+    expect(isPass(10, 10, '8급', 'quick')).toBe(true);
+    expect(isPass(35, 50, '8급', 'full')).toBe(true);
+    expect(isPass(10, 10, '8급', 'type_practice')).toBe(false);
+  });
+
+  it('addXp는 다른 보상 기록을 두고 XP와 레벨만 올린다', () => {
+    const st = defaultState();
+    st.gamification = { xpTotal: 95, level: 1, examClearCount: 2, badges: ['8급'] };
+    expect(addXp(st, 40).gamification).toEqual({ xpTotal: 135, level: 2, examClearCount: 2, badges: ['8급'] });
   });
 
   it('xpProgress 레벨 계산', () => {

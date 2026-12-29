@@ -478,8 +478,9 @@ export function generateExam(
   }));
 }
 
-/** 합격 여부 */
-export function isPass(score: number, total: number, grade: GradeLabel): boolean {
+/** 합격 여부. 유형 훈련은 한 유형만 푸는 연습이라 합격(뱃지·보너스)이 없다. */
+export function isPass(score: number, total: number, grade: GradeLabel, mode: ExamMode): boolean {
+  if (mode === 'type_practice') return false;
   const bp = getBlueprint(grade);
   const pct = total > 0 ? Math.round((score / total) * 100) : 0;
   return pct >= bp.passScore;

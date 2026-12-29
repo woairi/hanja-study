@@ -33,7 +33,7 @@ export default function ExamHistoryPage() {
             <div className="text-xs" style={{ color: 'var(--muted)' }}>{xp.current}/{xp.needed} XP</div>
           </div>
           <div className="text-right">
-            <div className="text-sm font-extrabold">{records.filter((r) => r.passed).length}회 합격</div>
+            <div className="text-sm font-extrabold">{records.filter((r) => r.passed && r.mode !== 'type_practice').length}회 합격</div>
             <div className="text-xs" style={{ color: 'var(--muted)' }}>총 {records.length}회 도전</div>
           </div>
         </div>
@@ -67,7 +67,7 @@ export default function ExamHistoryPage() {
               <Card key={`${r.finishedAt}-${i}`} className="p-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="text-lg">{r.passed ? '✅' : '❌'}</span>
+                    <span className="text-lg">{r.mode === 'type_practice' ? '🎯' : r.passed ? '✅' : '❌'}</span>
                     <div>
                       <div className="text-sm font-extrabold">{r.grade} {r.mode === 'quick' ? '빠른' : r.mode === 'full' ? '실전' : '유형'}</div>
                       <div className="text-xs" style={{ color: 'var(--muted)' }}>{dateStr}</div>
