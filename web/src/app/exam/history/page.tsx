@@ -20,12 +20,10 @@ export default function ExamHistoryPage() {
 
   return (
     <main className="mx-auto max-w-md p-4">
-      <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-link underline" href="/exam">← 급수 도전</Link>
-        <div className="text-sm" style={{ color: 'var(--muted)' }}>도전 이력</div>
-      </div>
-
-      <h1 className="text-xl font-extrabold">📋 도전 이력</h1>
+      <Link className="tap text-link underline" href="/exam">
+        ← 급수 도전
+      </Link>
+      <h1 className="text-2xl font-extrabold tracking-tight">도전 이력</h1>
 
       {/* 뱃지 + 레벨 */}
       <Card className="mt-3 p-4">

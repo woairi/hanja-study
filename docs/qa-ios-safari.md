@@ -14,7 +14,7 @@ hanja-study 실기기 QA 시 iOS Safari에서 자주 발생하는 항목을 빠�
 ## 2) input focus / 키보드
 - 증상: 입력창 focus 시 화면 점프, 버튼 가림
 - 점검
-  - [ ] settings 입력(닉네임/RESET)에서 키보드가 올라와도 입력 필드와 확인 버튼 접근 가능
+  - [ ] settings 닉네임, parents RESET 입력에서 키보드가 올라와도 입력 필드와 확인 버튼 접근 가능
 - 대응
   - 입력 폼 주변 여백 확보, 스크롤 가능한 레이아웃 유지
 
@@ -33,5 +33,5 @@ hanja-study 실기기 QA 시 iOS Safari에서 자주 발생하는 항목을 빠�
 ## RC 최소 합격선 (iOS Safari)
 - [ ] 홈→학습→퀴즈→결과 핵심 플로우 통과
 - [ ] 결과 화면 CTA/오답 다시풀기/다음 미션 동작
-- [ ] settings 저장/초기화 2단 확인 동작
-- [ ] `/progress` 레거시 안내(보이기/숨김/`?legacy=1`) 동작
+- [ ] settings 저장, parents 초기화 2단 확인 동작
+- [ ] 하단 탭이 홈 인디케이터에 가려지지 않음

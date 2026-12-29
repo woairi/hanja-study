@@ -128,8 +128,8 @@ export default function ProgressExportPage() {
       {toast && <Toast text={toast} onDone={() => setToast(null)} />}
 
       <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-link underline" href="/progress">
-          ← 진도
+        <Link className="tap text-link underline" href="/parents">
+          ← 보호자 화면
         </Link>
         <h1 className="text-xl font-bold">내보내기</h1>
         <div />
@@ -292,7 +292,7 @@ export default function ProgressExportPage() {
                   <Button variant="ghost" onClick={shareText}>
                     공유
                   </Button>
-                  <Link className="btn btn-primary focus-ring inline-flex items-center justify-center" href="/progress">
+                  <Link className="btn btn-primary focus-ring inline-flex items-center justify-center" href="/parents">
                     닫기
                   </Link>
                 </div>
@@ -304,7 +304,7 @@ export default function ProgressExportPage() {
                 <Button className="w-full" variant="ghost" onClick={() => setStep(3)}>
                   미리보기로
                 </Button>
-                <Link className="btn btn-primary focus-ring inline-flex w-full items-center justify-center" href="/progress">
+                <Link className="btn btn-primary focus-ring inline-flex w-full items-center justify-center" href="/parents">
                   닫기
                 </Link>
               </div>

@@ -10,6 +10,7 @@ import { pickStudyItems } from '@/lib/selection';
 import { isDue } from '@/lib/learningSummary';
 import { loadLastSession, saveLastSession } from '@/lib/session';
 import { applyAnswer, initialProgress } from '@/lib/srs';
+import HanjaBox from '@/components/HanjaBox';
 import { StateCard } from '@/components/ui/StateCard';
 import { logEvent } from '@/lib/telemetry';
 import { pickOne } from '@/lib/copy';
@@ -370,75 +371,73 @@ export default function StudyClient() {
   }
 
   return (
-    <main className="mx-auto max-w-md p-4">
-      <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-link underline" href={selfCheck ? "/progress" : "/"}>
-          ← {selfCheck ? '진도' : '급수 선택'}
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-2">
+      <div className="flex items-center justify-between">
+        <Link className="tap text-link underline" href={selfCheck ? '/progress' : '/'}>
+          ← {selfCheck ? '진도' : '홈'}
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 text-sm text-muted">
           {selfCheck && (
-            <span
-              className="inline-flex items-center rounded-full px-2 py-1 text-xs font-extrabold"
-              style={{ background: 'var(--tint)' }}
-            >
-              {focusWeak ? '🎯 약점' : '🔁 복습'}
-            </span>
+            <span className="rounded-full bg-tint px-3 py-1 font-extrabold text-foreground">{focusWeak ? '🎯 약점' : '🔁 복습'}</span>
           )}
-          <div className="text-sm text-muted">
+          <span>
             {grade} · {idx + 1}/{items.length}
-          </div>
+          </span>
         </div>
       </div>
 
-      <div className="card p-6 text-center" {...swipeHandlers}>
-        <div className="text-6xl font-black tracking-wide">{current.hanja}</div>
-        <div className="mt-4">
+      <div className="card mt-2 flex flex-1 flex-col items-center p-4 text-center" {...swipeHandlers}>
+        <HanjaBox hanja={current.hanja} testId="study-hanja" className="my-auto w-[min(100%,20rem,46dvh)]" />
+        <div className="mt-4 flex min-h-36 w-full flex-col items-center justify-center">
           {revealed ? (
             <>
-              <div className="text-xl font-semibold">{current.meaning} {current.reading}</div>
-              <div className="mt-2 text-sm text-muted">
-                부수: {current.radical ?? '-'}{current.radicalMeaning ? `(${current.radicalMeaning})` : ''} · 획수: {current.totalStrokes ?? '-'}
+              <div className="text-3xl font-extrabold">
+                {current.meaning} {current.reading}
               </div>
               {current.exampleWord && (
-                <div className="mt-2 text-sm" style={{ color: 'var(--muted)' }}>
-                  예: <span className="font-extrabold">{current.exampleWord}</span>
-                  {current.exampleMeaning ? ` · ${current.exampleMeaning}` : ''}
+                <div className="mt-2">
+                  <span className="text-lg font-extrabold">{current.exampleWord}</span>
+                  {current.exampleMeaning && <span className="block text-muted">{current.exampleMeaning}</span>}
                 </div>
               )}
+              <div className="mt-2 text-sm text-muted">
+                부수 {current.radical ?? '-'}
+                {current.radicalMeaning ? `(${current.radicalMeaning})` : ''} · {current.totalStrokes ?? '-'}획
+              </div>
             </>
           ) : (
-            <button
-              className="btn btn-primary focus-ring"
-              data-testid="study-reveal"
-              onClick={() => setRevealed(true)}
-            >
-              뜻/음 보기
-            </button>
+            <>
+              <button
+                className="btn btn-primary focus-ring w-full text-lg"
+                data-testid="study-reveal"
+                onClick={() => setRevealed(true)}
+              >
+                뜻/음 보기
+              </button>
+              <p className="mt-3 text-sm text-muted">
+                {selfCheck ? '먼저 떠올려 봐. 헷갈린 한자는 내일 다시 나와!' : '뜻과 음을 먼저 떠올려 봐!'}
+              </p>
+            </>
           )}
         </div>
       </div>
 
       {selfCheck ? (
-        revealed && (
-          <div className="mt-4 flex gap-2">
-            <button
-              className="btn btn-ghost focus-ring flex-1"
-              data-testid="review-unsure"
-              onClick={() => gradeCard(false)}
-            >
-              🤔 헷갈려
-            </button>
-            <button
-              className="btn btn-primary focus-ring flex-1"
-              data-testid="review-known"
-              onClick={() => gradeCard(true)}
-            >
-              😀 기억나
-            </button>
-          </div>
-        )
+        // 보기 전에도 자리를 비워 두어 한자 칸이 움직이지 않게 한다
+        <div className="mt-3 flex min-h-12 gap-2">
+          {revealed && (
+            <>
+              <button className="btn btn-ghost focus-ring flex-1" data-testid="review-unsure" onClick={() => gradeCard(false)}>
+                🤔 헷갈려
+              </button>
+              <button className="btn btn-primary focus-ring flex-1" data-testid="review-known" onClick={() => gradeCard(true)}>
+                😀 기억나
+              </button>
+            </>
+          )}
+        </div>
       ) : (
-        <div className="mt-4 flex gap-2">
+        <div className="mt-3 flex min-h-12 gap-2">
           <button
             className="btn btn-ghost focus-ring flex-1"
             onClick={goPrev}
@@ -455,19 +454,6 @@ export default function StudyClient() {
           </button>
         </div>
       )}
-
-      <div className="mt-4 text-xs text-muted">
-        {selfCheck ? (
-          <>팁: 뜻/음을 먼저 떠올려 보고 확인해. 헷갈린 한자는 내일 다시 나와!</>
-        ) : (
-          <>팁: 한자를 보고, 뜻/음을 떠올린 다음에 &ldquo;보기&rdquo;를 눌러. 👈👉 스와이프로도 넘길 수 있어!</>
-        )}
-      </div>
     </main>
   );
-}
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-function idToItem(id: string): KanjiItem | undefined {
-  return ALL_KANJI.find((k) => k.id === id);
 }

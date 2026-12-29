@@ -8,12 +8,15 @@ const PAGES = [
   { name: "홈", path: "/" },
   { name: "진도", path: "/progress" },
   { name: "설정", path: "/settings" },
+  { name: "보호자", path: "/parents" },
+  { name: "급수 도전", path: "/exam" },
+  { name: "학습 카드", path: "/study?grade=8급&n=1" },
 ];
 
 for (const { name, path } of PAGES) {
   test(`접근성 점검: ${name} (${path})`, async ({ page }) => {
     await page.goto(path);
-    await page.waitForLoadState("domcontentloaded");
+    await expect(page.locator("main a, main button").first()).toBeVisible();
 
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa"])

@@ -1,5 +1,6 @@
-import { weakScore, isDue, getWeakTop, dailyMissionItems } from '../learningSummary';
-import type { AppState, KanjiItem } from '../types';
+import { weakScore, isDue, getWeakTop, reviewTarget } from '../learningSummary';
+import { kanjiByGradeLabel } from '../kanji';
+import type { AppState } from '../types';
 
 describe('learningSummary', () => {
   describe('weakScore', () => {
@@ -37,18 +38,16 @@ describe('learningSummary', () => {
     });
   });
 
-  describe('dailyMissionItems', () => {
-    it('빈 진도에서는 전부 신규', () => {
-      const items = [
-        { id: '1', hanja: '一' },
-        { id: '2', hanja: '二' },
-        { id: '3', hanja: '三' },
-      ] as KanjiItem[];
-      const result = dailyMissionItems(items, {}, Date.now(), 3);
-      expect(result.composition.fresh).toBe(3);
-      expect(result.composition.review).toBe(0);
-      expect(result.composition.weak).toBe(0);
-      expect(result.items).toHaveLength(3);
+  describe('reviewTarget', () => {
+    const due = { wrong: 0, correct: 0, consecutiveCorrect: 0, mastered: false, nextReviewAt: 100 };
+    it('모든 급수의 복습 대기를 세고 가장 많은 급수를 고른다', () => {
+      const [a] = kanjiByGradeLabel('8급');
+      const [b, c, d] = kanjiByGradeLabel('6급');
+      const progress = { [a.id]: due, [b.id]: due, [c.id]: due, [d.id]: { ...due, nextReviewAt: 300 } };
+      expect(reviewTarget(progress, 200)).toEqual({ total: 3, grade: '6급' });
+    });
+    it('복습할 것이 없으면 0개다', () => {
+      expect(reviewTarget({}, 200)).toEqual({ total: 0, grade: '8급' });
     });
   });
 });

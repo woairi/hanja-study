@@ -1,500 +1,190 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
+import ClientOnly from '@/components/ClientOnly';
 import Dino from '@/components/Dino';
-import Modal from '@/components/Modal';
-import StickerBadge, { type Badge } from '@/components/StickerBadge';
-import { Button } from '@/components/ui/Button';
+import HanjaBox from '@/components/HanjaBox';
 import { Card } from '@/components/ui/Card';
-import { GRADE_LABELS, kanjiByGradeLabel, todayKey } from '@/lib/kanji';
-import { loadLastSession, type LastSession } from '@/lib/session';
-import { loadState, saveState, xpProgress } from '@/lib/storage';
-import { dailyMissionItems, isDue } from '@/lib/learningSummary';
 import { homeGreeting } from '@/lib/copy';
+import { GRADE_LABELS, kanjiByGradeLabel, todayKey } from '@/lib/kanji';
+import { gradeStats, reviewTarget } from '@/lib/learningSummary';
+import { missionParts, pickStudyItems } from '@/lib/selection';
+import { loadLastSession } from '@/lib/session';
+import { loadState, saveState, xpProgress } from '@/lib/storage';
 import { logEvent } from '@/lib/telemetry';
 import type { GradeLabel } from '@/lib/types';
 
 export default function HomePage() {
-  const [dailyCount, setDailyCount] = useState<5 | 10 | 15>(5);
-  const [lastGrade, setLastGrade] = useState<GradeLabel>('8급');
-  const [nickname, setNickname] = useState<string>('');
-  const [onboardingDone, setOnboardingDone] = useState<boolean>(false);
-  const [streak, setStreak] = useState<{ count: number; lastStudyDate: string | null }>({
-    count: 0,
-    lastStudyDate: null,
-  });
-  const [badgeModal, setBadgeModal] = useState<Badge | null>(null);
-  const [lastSession, setLastSession] = useState<LastSession | null>(null);
-  const [xp, setXp] = useState({ level: 1, current: 0, needed: 100, pct: 0 });
-  const [examBadges, setExamBadges] = useState<string[]>([]);
+  return (
+    <ClientOnly>
+      <Home />
+    </ClientOnly>
+  );
+}
 
-  // collapsibles (progressive disclosure)
-  const [showGrades, setShowGrades] = useState(false);
-  const [showGoals, setShowGoals] = useState(false);
+function Home() {
+  const [st, setSt] = useState(loadState);
+  const [now] = useState(() => Date.now());
+  const [lastSession] = useState(loadLastSession);
 
-  useEffect(() => {
-    const st = loadState();
-    setDailyCount(st.settings.dailyCount);
-    setLastGrade((st.settings.lastGradeLabel as GradeLabel) || '8급');
-    setNickname(st.settings.nickname || '');
-    setOnboardingDone(!!st.settings.onboardingCompleted);
-    setStreak(st.streak);
-    setXp(xpProgress(st.gamification?.xpTotal || 0));
-    setExamBadges(st.gamification?.badges || []);
-    setLastSession(loadLastSession());
+  const { nickname, dailyCount, onboardingCompleted } = st.settings;
+  const grade = (st.settings.lastGradeLabel as GradeLabel) || '8급';
+  const mastered = Object.values(st.progress).filter((p) => p?.mastered).length;
+  const isNew = Object.keys(st.progress).length === 0;
 
-    // restore collapsible prefs
-    try {
-      const raw = window.localStorage.getItem('hanja-study:home:ui');
-      if (raw) {
-        const ui = JSON.parse(raw) as { showGrades?: boolean; showGoals?: boolean };
-        setShowGrades(!!ui.showGrades);
-        setShowGoals(!!ui.showGoals);
-      }
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  useEffect(() => {
-    const st = loadState();
-    st.settings.dailyCount = dailyCount;
-    st.settings.lastGradeLabel = lastGrade;
-    saveState(st);
-  }, [dailyCount, lastGrade]);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem('hanja-study:home:ui', JSON.stringify({ showGrades, showGoals }));
-    } catch {
-      // ignore
-    }
-  }, [showGrades, showGoals]);
-
-  const seenCount = useMemo(() => Object.keys(loadState().progress || {}).length, []);
-  const masteredCount = useMemo(() => Object.values(loadState().progress || {}).filter((p) => p?.mastered).length, []);
-  const isNew = seenCount <= 0;
-
-  const greeting = useMemo(() => {
-    if (isNew) return null;
-    return homeGreeting(streak.count, masteredCount, todayKey());
-  }, [isNew, streak.count, masteredCount]);
-
-  const gradeSummaries = useMemo(() => {
-    const st = loadState();
-    return GRADE_LABELS.map((label) => {
-      const items = kanjiByGradeLabel(label);
-      const mastered = items.filter((k) => st.progress[k.id]?.mastered).length;
-      return { label, total: items.length, mastered };
-    });
-  }, []);
-
-  const reviewInfo = useMemo(() => {
-    const st = loadState();
-    const now = Date.now();
-    let totalDue = 0;
-    let best: { label: GradeLabel; due: number } | null = null;
-
-    for (const label of GRADE_LABELS) {
-      const items = kanjiByGradeLabel(label);
-      const due = items.filter((k) => isDue(st.progress[k.id], now)).length;
-      totalDue += due;
-      if (!best || due > best.due) best = { label, due };
-    }
-
-    const target = best?.label ?? '8급';
-    const href = `/study?grade=${encodeURIComponent(target)}&n=${Math.min(10, dailyCount)}&review=1`;
-
-    return { totalDue, target, href };
-  }, [dailyCount]);
-
-  const todayMission = useMemo(() => {
-    const st = loadState();
-    const now = Date.now();
-    const gradeItems = kanjiByGradeLabel(lastGrade);
-    const mission = dailyMissionItems(gradeItems, st.progress, now, dailyCount);
-    const { review, weak, fresh } = mission.composition;
-
-    // 구성 설명 생성
-    const parts: string[] = [];
-    if (review > 0) parts.push(`복습 ${review}`);
-    if (weak > 0) parts.push(`약점 ${weak}`);
-    if (fresh > 0) parts.push(`새 한자 ${fresh}`);
-    const subtitle = `${lastGrade} · ${parts.join(' + ')}자`;
-
-    // 힌트 메시지
-    let hint = '오늘 분량만 딱 끝내자!';
-    if (review > 0 && weak > 0) {
-      hint = '복습 + 약점 보강으로 실력이 쑥쑥!';
-    } else if (review > 0) {
-      hint = '복습부터 하면 기억이 더 잘 남아!';
-    } else if (weak > 0) {
-      hint = '약점을 잡으면 실력이 확 올라!';
-    }
-
+  const mission = useMemo(() => {
+    const { items } = pickStudyItems(grade, dailyCount, st, now);
     return {
-      kind: (review > 0 ? 'review' : 'learn') as 'review' | 'learn',
-      title: '오늘 미션',
-      subtitle,
-      hint,
-      href: `/study?grade=${encodeURIComponent(lastGrade)}&n=${dailyCount}`,
-      cta: isNew ? '첫 미션 시작' : '미션 시작',
+      items,
+      parts: missionParts(items, st.progress, now),
+      href: `/study?grade=${encodeURIComponent(grade)}&n=${dailyCount}`,
     };
-  }, [lastGrade, dailyCount, isNew]);
+  }, [st, grade, dailyCount, now]);
 
-  const continueCard = useMemo(() => {
-    if (lastSession) {
-      return {
-        kind: 'resume' as const,
-        title: '이어하기',
-        subtitle: `${lastSession.gradeLabel} · ${lastSession.mode === 'study' ? '학습' : '퀴즈'}`,
-        hint: '중간에 멈춰도 괜찮아. 여기서 다시 시작!',
-        href: '/resume',
-        cta: '이어하기',
-        disabled: false,
-      };
-    }
+  // 미션에 이미 들어간 복습은 따로 권하지 않는다
+  const review = useMemo(() => {
+    const inMission = new Set(mission.items.map((k) => k.id));
+    return reviewTarget(Object.fromEntries(Object.entries(st.progress).filter(([id]) => !inMission.has(id))), now);
+  }, [st, now, mission]);
 
-    // New vs existing: make the state obvious.
-    if (isNew) {
-      return {
-        kind: 'none' as const,
-        title: '이어하기',
-        subtitle: '아직 이어할 기록이 없어',
-        hint: '첫 미션을 하면 다음부터는 이어하기가 생겨!',
-        href: '#',
-        cta: '아직 없음',
-        disabled: true,
-      };
-    }
+  const grades = useMemo(
+    () => GRADE_LABELS.map((label) => ({ label, ...gradeStats(kanjiByGradeLabel(label), st.progress, now) })),
+    [st, now],
+  );
 
-    return {
-      kind: 'none' as const,
-      title: '이어하기',
-      subtitle: '최근 기록을 못 찾았어',
-      hint: '괜찮아! 오늘 미션으로 다시 시작하면 돼.',
-      href: '#',
-      cta: '기록 없음',
-      disabled: true,
-    };
-  }, [lastSession, isNew]);
-
-  const badges: Badge[] = useMemo(() => {
-    const st = loadState();
-    const streakCount = st.streak.count;
-    const quizAnswered = st.stats?.quizAnswered || 0;
-    return [
-      { id: 'first', label: '첫 공부', emoji: '🦖', achieved: seenCount > 0 },
-      { id: 'streak3', label: '연속 3일', emoji: '⭐', achieved: streakCount >= 3 },
-      { id: 'streak7', label: '연속 7일', emoji: '🌈', achieved: streakCount >= 7 },
-      { id: 'quiz50', label: '퀴즈 50문제', emoji: '🏅', achieved: quizAnswered >= 50 },
-    ];
-  }, [seenCount]);
-
-  const badgeDesc: Record<string, string> = {
-    first: '첫 한자를 공부했어! 시작이 반이야.',
-    streak3: '3일 연속 성공! 꾸준함이 실력이야.',
-    streak7: '7일 연속 성공! 공룡처럼 강해지고 있어.',
-    quiz50: '퀴즈 50문제 돌파! 실력이 쑥쑥.',
-  };
+  function chooseGrade(label: GradeLabel) {
+    const next = { ...st, settings: { ...st.settings, lastGradeLabel: label } };
+    saveState(next);
+    setSt(next);
+    window.scrollTo({ top: 0 });
+  }
 
   return (
-    <main className="mx-auto max-w-md p-4 pb-[calc(5rem+env(safe-area-inset-bottom))]">
-      {/* Header */}
-      <header className="mb-3">
-        <div className="flex items-end justify-between gap-3">
-          <h1 className="min-w-0 truncate text-2xl font-extrabold tracking-tight">{nickname ? `${nickname}의 한자 공부` : '한자 공부'}</h1>
-          <Dino className="shrink-0 text-2xl" />
-        </div>
-
-        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs" style={{ color: 'var(--muted)' }}>
-          <span className="rounded-full bg-panel px-2 py-1">⭐ Lv.{xp.level}</span>
-          <span className="rounded-full bg-panel px-2 py-1">🔥 연속 {streak.count}일</span>
-          <span className="rounded-full bg-panel px-2 py-1">🎯 목표 {dailyCount}자</span>
-          <span className="rounded-full bg-panel px-2 py-1">🔁 복습 {reviewInfo.totalDue}개</span>
-          {examBadges.length > 0 && (
-            <span className="rounded-full px-2 py-1" style={{ background: 'var(--warn)', color: 'var(--warn-text)' }}>
-              🏅 {examBadges.length}급수
-            </span>
-          )}
-        </div>
-
-        {greeting && (
-          <div className="mt-2 text-xs font-semibold" style={{ color: 'var(--accent-text)' }}>
-            {greeting}
-          </div>
-        )}
-
-        <div className="mt-2 flex items-center gap-2 overflow-x-auto pb-1">
-          <Link
-            href="/settings"
-            className="shrink-0 text-xs font-extrabold underline"
-            style={{ color: 'var(--muted)' }}
-            aria-label="설정 열기"
-          >
-            ⚙️ 설정
+    <main className="mx-auto max-w-md space-y-3 p-4">
+      <header>
+        <div className="flex items-center justify-between gap-3">
+          <h1 className="min-w-0 truncate text-2xl font-extrabold tracking-tight">
+            {nickname ? `${nickname}의 한자 공부` : '한자 공부'} <Dino />
+          </h1>
+          <Link href="/settings" aria-label="설정" className="tap focus-ring shrink-0 justify-center rounded-full text-2xl">
+            ⚙️
           </Link>
-          <Button className="shrink-0" variant="ghost" size="sm" onClick={() => setShowGoals((v) => !v)}>
-            목표/뱃지 {showGoals ? '▴' : '▾'}
-          </Button>
-          <Button className="shrink-0" variant="ghost" size="sm" onClick={() => setShowGrades((v) => !v)}>
-            급수 {showGrades ? '▴' : '▾'}
-          </Button>
         </div>
+        {!isNew && (
+          <>
+            <p className="text-sm font-semibold text-accent-text">{homeGreeting(st.streak.count, mastered, todayKey())}</p>
+            <div className="mt-2 flex gap-2 text-sm font-bold text-muted">
+              <span className="rounded-full bg-panel px-3 py-1">🔥 연속 {st.streak.count}일</span>
+              <span className="rounded-full bg-panel px-3 py-1">⭐ 레벨 {xpProgress(st.gamification?.xpTotal || 0).level}</span>
+            </div>
+          </>
+        )}
       </header>
 
-      {!onboardingDone && (
-        <section className="mb-3">
-          <Card className="p-4">
-            <div className="flex items-start justify-between gap-4">
-              <div className="min-w-0">
-                <div className="text-sm font-extrabold" style={{ color: 'var(--muted)' }}>
-                  처음 설정
-                </div>
-                <div className="mt-1 text-base font-extrabold">내 미션을 딱 맞게 만들자</div>
-                <div className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>
-                  닉네임/목표/시작 급수를 고르면 더 편해져.
-                </div>
-              </div>
-              <Link
-                href="/onboarding"
-                className="focus-ring inline-flex items-center justify-center gap-2 btn btn-primary px-4 py-3 text-sm"
-                onClick={() => logEvent('home_onboarding_click', { from: 'home_banner' })}
-              >
-                시작하기 <span aria-hidden>▶</span>
-              </Link>
-            </div>
-          </Card>
-        </section>
+      <Card className="p-4" data-testid="home-mission">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="text-xl font-extrabold">오늘의 미션</h2>
+          <span className="font-extrabold text-accent-text">{grade}</span>
+        </div>
+        <p className="mt-1 text-sm text-muted">{mission.parts.join(', ')}</p>
+        <div className="mt-3 grid grid-cols-5 gap-2">
+          {mission.items.map((k) => (
+            <HanjaBox key={k.id} hanja={k.hanja} testId="home-mission-hanja" />
+          ))}
+        </div>
+        <Link
+          href={mission.href}
+          className="btn btn-primary focus-ring mt-4 flex w-full items-center justify-center text-lg"
+          data-testid="home-mission-cta"
+          onClick={() => logEvent('home_primary_click', { href: mission.href })}
+        >
+          {isNew ? '첫 미션 시작' : '미션 시작'}
+        </Link>
+      </Card>
+
+      {lastSession && (
+        <RowLink
+          href="/resume"
+          testId="home-resume-cta"
+          title="이어하기"
+          detail={`${lastSession.gradeLabel} ${lastSession.mode === 'study' ? '학습' : '퀴즈'}, 하던 곳부터`}
+          onClick={() => logEvent('home_secondary_click', { kind: 'continue', href: '/resume' })}
+        />
+      )}
+      {review.total > 0 && (
+        <RowLink
+          href={`/study?grade=${encodeURIComponent(review.grade)}&n=${Math.min(10, dailyCount)}&review=1`}
+          testId="home-review"
+          title={`더 복습할 한자 ${review.total}자`}
+          detail={`${review.grade}, 잊기 전에 한 번 더!`}
+          onClick={() => logEvent('home_secondary_click', { kind: 'review' })}
+        />
+      )}
+      {!onboardingCompleted && (
+        <RowLink
+          href="/onboarding"
+          title="처음 설정"
+          detail="이름과 하루 목표를 정해 볼까?"
+          onClick={() => logEvent('home_onboarding_click', { from: 'home_banner' })}
+        />
       )}
 
-      {/* P1: Today mission + Continue (always shown together) */}
-      <section className="mb-3 space-y-3">
-        <Card className="p-4">
-          <div className="flex items-start justify-between gap-4">
-            <div className="min-w-0">
-              <div className="text-sm font-extrabold" style={{ color: 'var(--muted)' }}>
-                {todayMission.title}
-              </div>
-              <div className="mt-1 text-base font-extrabold">{todayMission.subtitle}</div>
-              <div className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>
-                {todayMission.hint}
-              </div>
-            </div>
-            <Link
-              href={todayMission.href}
-              className="focus-ring inline-flex items-center justify-center gap-2 btn btn-primary px-4 py-3 text-sm"
-              data-testid="home-mission-cta"
-              onClick={() => logEvent('home_primary_click', { kind: todayMission.kind, href: todayMission.href })}
+      <section>
+        <h2 className="mt-5 text-lg font-extrabold">급수 고르기</h2>
+        <div className="mt-2 grid grid-cols-3 gap-2">
+          {grades.map((g) => (
+            <button
+              key={g.label}
+              type="button"
+              aria-pressed={g.label === grade}
+              onClick={() => chooseGrade(g.label)}
+              className={`focus-ring rounded-2xl border-2 p-3 text-left ${
+                g.label === grade ? 'border-pick-line bg-pick' : 'border-line bg-panel-strong'
+              }`}
             >
-              {todayMission.cta} <span aria-hidden>▶</span>
-            </Link>
-          </div>
-
-          {/* gentle guidance for kids */}
-          <div className="mt-3 text-xs" style={{ color: 'var(--muted)' }}>
-            {isNew ? '팁: 버튼을 한 번만 누르면 바로 공부가 시작돼!' : '팁: 오늘 미션만 끝내도 실력이 쑥쑥!'}
-          </div>
-        </Card>
-
-        <Card className={`p-4 ${continueCard.disabled ? 'opacity-75' : ''}`} aria-disabled={continueCard.disabled || undefined}>
-          <div className="flex items-start justify-between gap-4">
-            <div className="min-w-0">
-              <div className="text-sm font-extrabold" style={{ color: 'var(--muted)' }}>
-                {continueCard.title}
-              </div>
-              <div className="mt-1 text-base font-extrabold">{continueCard.subtitle}</div>
-              <div className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>
-                {continueCard.hint}
-              </div>
-            </div>
-            {continueCard.disabled ? (
-              <div className="btn btn-ghost px-4 py-3 text-sm" aria-hidden>
-                {continueCard.cta}
-              </div>
-            ) : (
-              <Link
-                href={continueCard.href}
-                className="focus-ring inline-flex items-center justify-center gap-2 btn btn-ghost px-4 py-3 text-sm"
-                data-testid="home-resume-cta"
-                onClick={() => logEvent('home_secondary_click', { kind: 'continue', href: continueCard.href })}
-              >
-                {continueCard.cta}
-              </Link>
-            )}
-          </div>
-        </Card>
-      </section>
-
-      {/* Collapsible: goals/badges */}
-      {showGoals && (
-        <section className="mb-3">
-          <Card className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="text-sm" style={{ color: 'var(--muted)' }}>
-                  오늘 목표
-                </div>
-                <div className="text-lg font-extrabold">{dailyCount}자</div>
-              </div>
-              <select
-                className="focus-ring rounded-2xl border-2 px-3 py-2 font-extrabold"
-                style={{ borderColor: 'var(--line)', background: 'var(--panel-strong)' }}
-                value={dailyCount}
-                onChange={(e) => setDailyCount(Number(e.target.value) as 5 | 10 | 15)}
-              >
-                <option value={5}>5자</option>
-                <option value={10}>10자</option>
-                <option value={15}>15자</option>
-              </select>
-            </div>
-
-            <div className="mt-3 text-sm">
-              <span className="font-bold">연속 학습:</span> {streak.count}일
-            </div>
-
-            <div className="mt-3 flex flex-wrap gap-2">
-              {badges.map((b) => (
-                <StickerBadge key={b.id} badge={b} onClick={(bb) => setBadgeModal(bb)} />
-              ))}
-            </div>
-          </Card>
-        </section>
-      )}
-
-      {/* Collapsible: grades */}
-      {showGrades && (
-        <section className="mb-3">
-          <Card className="p-4">
-            <div className="text-sm font-extrabold" style={{ color: 'var(--muted)' }}>
-              급수 선택
-            </div>
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              {gradeSummaries.map(({ label, total, mastered }) => (
-                <GradeCard
-                  key={label}
-                  label={label as GradeLabel}
-                  total={total}
-                  mastered={mastered}
-                  dailyCount={dailyCount}
-                  onPickGrade={(g) => setLastGrade(g)}
-                />
-              ))}
-            </div>
-          </Card>
-        </section>
-      )}
-
-      <div className="mt-4 flex justify-between text-sm">
-        <Link className="text-link underline" href="/progress">
-          진도 보기
-        </Link>
-        <Link className="font-extrabold underline" href="/exam" style={{ color: 'var(--accent-text)' }}>
-          🏆 급수 도전
-        </Link>
-        <Link className="text-link underline" href="/about">
-          안내
-        </Link>
-      </div>
-
-      <Modal
-        open={!!badgeModal}
-        title={badgeModal ? `${badgeModal.emoji} ${badgeModal.label}` : '뱃지'}
-        onClose={() => setBadgeModal(null)}
-      >
-        <div className="space-y-2">
-          <div>{badgeModal ? badgeDesc[badgeModal.id] : ''}</div>
-          {badgeModal && (
-            <div className="text-sm">
-              상태:{' '}
-              <span className={badgeModal.achieved ? 'font-extrabold text-good-text' : 'font-extrabold text-muted'}>
-                {badgeModal.achieved ? '달성!' : '아직 미달성'}
+              <span className="flex items-center justify-between">
+                <span className="font-extrabold">{g.label}</span>
+                <span aria-hidden>{growth(g.seen, g.pct)}</span>
               </span>
-            </div>
-          )}
+              <span className="mt-2 block h-2 overflow-hidden rounded bg-track">
+                <span className="block h-2 rounded bg-fill" style={{ width: `${g.pct}%` }} />
+              </span>
+              <span className="mt-1 block text-xs text-muted">
+                {g.mastered}/{g.total}자
+              </span>
+            </button>
+          ))}
         </div>
-      </Modal>
-
-      {/* 하단 고정 CTA — 엄지 영역 */}
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t" style={{ background: 'var(--bar)', borderColor: 'var(--line)' }}>
-        <div className="mx-auto w-full max-w-md p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
-          <Link
-            href={todayMission.href}
-            className="btn btn-primary focus-ring inline-flex w-full items-center justify-center text-base"
-            onClick={() => logEvent('home_primary_click', { kind: todayMission.kind, href: todayMission.href, from: 'bottom_cta' })}
-          >
-            {todayMission.cta} 🚀
-          </Link>
-        </div>
-      </div>
+        <p className="mt-2 text-sm text-muted">한자를 마스터하면 알이 공룡으로 자라!</p>
+      </section>
     </main>
   );
 }
 
-function GradeCard(props: {
-  label: GradeLabel;
-  total: number;
-  mastered: number;
-  dailyCount: number;
-  onPickGrade: (g: GradeLabel) => void;
-}) {
-  const { label, total, mastered, dailyCount, onPickGrade } = props;
-  const pct = total ? Math.round((mastered / total) * 100) : 0;
-  const dino = gradeDino(label);
-
+function RowLink(props: { href: string; title: string; detail: string; testId?: string; onClick?: () => void }) {
   return (
     <Link
-      href={`/study?grade=${encodeURIComponent(label)}&n=${dailyCount}`}
-      onClick={() => onPickGrade(label)}
-      className="card p-3 active:scale-[0.99]"
+      href={props.href}
+      data-testid={props.testId}
+      onClick={props.onClick}
+      className="card focus-ring flex items-center justify-between gap-3 px-4 py-3"
     >
-      <div className="flex items-center justify-between">
-        <div className="text-lg font-extrabold">{label}</div>
-        <div className="flex items-center gap-2">
-          <span aria-hidden className="text-base" style={{ opacity: 0.9 }}>
-            {dino}
-          </span>
-          <div className="text-xs" style={{ color: 'var(--muted)' }}>
-            {pct}%
-          </div>
-        </div>
-      </div>
-      <div className="mt-2 text-sm" style={{ color: 'var(--muted)' }}>
-        마스터 {mastered}/{total}
-      </div>
-      <div className="mt-2 h-2 w-full rounded bg-track">
-        <div
-          className="h-2 rounded"
-          style={{ width: `${pct}%`, background: 'linear-gradient(180deg, var(--primary), var(--primary-600))' }}
-        />
-      </div>
+      <span className="min-w-0">
+        <span className="block font-extrabold">{props.title}</span>
+        <span className="block text-sm text-muted">{props.detail}</span>
+      </span>
+      <span aria-hidden className="text-muted">
+        ▶
+      </span>
     </Link>
   );
 }
 
-function gradeDino(label: GradeLabel): string {
-  // Keep exactly ONE icon per grade for visual simplicity.
-  switch (label) {
-    case '8급':
-      return '🥚';
-    case '7급':
-      return '🦕';
-    case '7급Ⅱ':
-      return '🦖';
-    case '6급':
-      return '🦖';
-    case '6급Ⅱ':
-      return '🐲';
-    case '5급Ⅱ':
-      return '🐉';
-    case '5급':
-      return '👑';
-    case '4급':
-      return '🦖';
-    case '4급Ⅱ':
-      return '🧠';
-    default:
-      return '🦖';
-  }
+/** 급수마다 마스터한 만큼 알이 공룡으로 자란다 */
+function growth(seen: number, pct: number): string {
+  if (pct >= 100) return '🦖';
+  if (pct >= 50) return '🦕';
+  if (seen > 0) return '🐣';
+  return '🥚';
 }

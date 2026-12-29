@@ -130,7 +130,7 @@ export default function ExamSessionClient() {
     <main className="mx-auto max-w-md p-4">
       {/* 상단 진행바 */}
       <div className="mb-1 flex items-center justify-between text-xs" style={{ color: 'var(--muted)' }}>
-        <Link href="/exam" className="text-link underline">← 나가기</Link>
+        <Link href="/exam" className="tap text-link underline">← 나가기</Link>
         <span>{qIdx + 1} / {questions.length}</span>
       </div>
       <div className="mb-4 h-2 w-full rounded bg-track">
