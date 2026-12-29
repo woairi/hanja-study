@@ -50,7 +50,7 @@ npm run dev           # 개발 서버 (http://localhost:3000)
 | `npm run dev` | 개발 서버 (Turbopack) |
 | `npm run build` | 프로덕션 빌드 |
 | `npm run lint` | ESLint |
-| `npm test` | Jest 유닛 테스트 (19건) |
+| `npm test` | Jest 유닛 테스트 |
 | `npm run test:e2e` | Playwright E2E (18건) |
 | `npm run predeploy` | 전체 배포 전 검증 |
 | `npm run check:data` | 데이터 무결성 검증 |
