@@ -15,8 +15,8 @@ describe('learningSummary', () => {
     it('마스터 안 됐고 시간 지나면 true', () => {
       expect(isDue({ mastered: false, nextReviewAt: 100 }, 200)).toBe(true);
     });
-    it('마스터 됐으면 false', () => {
-      expect(isDue({ mastered: true, nextReviewAt: 100 }, 200)).toBe(false);
+    it('마스터했어도 복습일이 지나면 true', () => {
+      expect(isDue({ mastered: true, nextReviewAt: 100 }, 200)).toBe(true);
     });
     it('아직 시간 안 됐으면 false', () => {
       expect(isDue({ mastered: false, nextReviewAt: 300 }, 200)).toBe(false);

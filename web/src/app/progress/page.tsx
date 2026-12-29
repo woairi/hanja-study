@@ -9,6 +9,7 @@ import { Card } from '@/components/ui/Card';
 import { MiniBarChart } from '@/components/ui/MiniBarChart';
 import { StateCard } from '@/components/ui/StateCard';
 import { ALL_KANJI, GRADE_LABELS, kanjiByGradeLabel } from '@/lib/kanji';
+import { isDue } from '@/lib/learningSummary';
 import { loadState } from '@/lib/storage';
 import type { AppState, GradeLabel } from '@/lib/types';
 
@@ -148,7 +149,7 @@ export default function ProgressPage() {
       const mastered = items.filter((k) => st.progress[k.id]?.mastered).length;
       const due = items.filter((k) => {
         const p = st.progress[k.id];
-        return p && !p.mastered && p.nextReviewAt <= now;
+        return isDue(p, now);
       }).length;
       const seen = items.filter((k) => !!st.progress[k.id]).length;
       return { label, total: items.length, seen, mastered, due };
@@ -165,7 +166,7 @@ export default function ProgressPage() {
 
   const dueTop = useMemo(() => {
     return Object.entries(st.progress)
-      .map(([id, p]) => ({ id, wrong: p.wrong, correct: p.correct, due: !p.mastered && p.nextReviewAt <= now, nextReviewAt: p.nextReviewAt }))
+      .map(([id, p]) => ({ id, wrong: p.wrong, correct: p.correct, due: isDue(p, now), nextReviewAt: p.nextReviewAt }))
       .filter((w) => w.due)
       .sort((a, b) => (a.nextReviewAt || 0) - (b.nextReviewAt || 0))
       .slice(0, 10);
@@ -192,7 +193,7 @@ export default function ProgressPage() {
 
   const dueIdsText = useMemo(() => {
     const top = Object.entries(st.progress)
-      .map(([id, p]) => ({ id, due: !p.mastered && p.nextReviewAt <= now, nextReviewAt: p.nextReviewAt }))
+      .map(([id, p]) => ({ id, due: isDue(p, now), nextReviewAt: p.nextReviewAt }))
       .filter((w) => w.due)
       .sort((a, b) => (a.nextReviewAt || 0) - (b.nextReviewAt || 0))
       .slice(0, 50)
@@ -206,7 +207,7 @@ export default function ProgressPage() {
 
     const top = Object.entries(st.progress)
       .map(([id, p]) => {
-        const due = !!p && !p.mastered && p.nextReviewAt <= now;
+        const due = isDue(p, now);
         const answered = (p.wrong || 0) + (p.correct || 0) > 0;
         const score = (p.wrong + 1) / (p.correct + 1);
         return {
@@ -260,7 +261,7 @@ export default function ProgressPage() {
 
     const top = Object.entries(st.progress)
       .map(([id, p]) => {
-        const due = !!p && !p.mastered && p.nextReviewAt <= now;
+        const due = isDue(p, now);
         return { id, due, wrong: p.wrong, correct: p.correct, nextReviewAt: p.nextReviewAt };
       })
       .filter((w) => w.due)
@@ -297,7 +298,7 @@ export default function ProgressPage() {
   const totalDue = useMemo(() => {
     return ALL_KANJI.filter((k) => {
       const p = st.progress[k.id];
-      return p && !p.mastered && p.nextReviewAt <= now;
+      return isDue(p, now);
     }).length;
   }, [now, st]);
 
@@ -309,7 +310,7 @@ export default function ProgressPage() {
       const items = kanjiByGradeLabel(label);
       const due = items.filter((k) => {
         const p = st.progress[k.id];
-        return p && !p.mastered && p.nextReviewAt <= now;
+        return isDue(p, now);
       }).length;
       if (!best || due > best.due) best = { label, due };
     }

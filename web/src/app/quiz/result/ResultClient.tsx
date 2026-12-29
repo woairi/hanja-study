@@ -8,6 +8,7 @@ import { StateCard } from '@/components/ui/StateCard';
 import { ALL_KANJI, kanjiByGradeLabel, todayKey } from '@/lib/kanji';
 import { pickOne } from '@/lib/copy';
 import { calcQuizXp, loadQuizResult, wrongReasonCoaching, QUIZ_RETRY_KEY, type QuizResultPayload } from '@/lib/quizResult';
+import { isDue } from '@/lib/learningSummary';
 import { loadState } from '@/lib/storage';
 import { logEvent } from '@/lib/telemetry';
 import type { GradeLabel, KanjiItem } from '@/lib/types';
@@ -63,10 +64,7 @@ export default function ResultClient() {
 
   const dueCountInGrade = useMemo(() => {
     const now = Date.now();
-    return kanjiByGradeLabel(grade).filter((k) => {
-      const p = st.progress[k.id];
-      return p && !p.mastered && p.nextReviewAt <= now;
-    }).length;
+    return kanjiByGradeLabel(grade).filter((k) => isDue(st.progress[k.id], now)).length;
   }, [grade, st]);
 
   const finishMsg = useMemo(() => {
@@ -111,10 +109,13 @@ export default function ResultClient() {
 
   const hasWrong = wrongItems.length > 0;
   const reviewCount = Math.min(10, dueCountInGrade);
-  const primaryHref = hasWrong
-    ? `/quiz/${encodeURIComponent(quizId)}?grade=${encodeURIComponent(grade)}&retry=1`
-    : `/study?grade=${encodeURIComponent(grade)}&n=${10}&review=1`;
-  const primaryLabel = hasWrong ? '오답 다시풀기' : `복습 ${reviewCount}개 더 하기`;
+  const nextMissionHref = `/study?grade=${encodeURIComponent(grade)}&n=${10}`;
+  const primary = hasWrong
+    ? { href: `/quiz/${encodeURIComponent(quizId)}?grade=${encodeURIComponent(grade)}&retry=1`, label: '오답 다시풀기' }
+    : reviewCount > 0
+      ? { href: `${nextMissionHref}&review=1`, label: `복습 ${reviewCount}개 더 하기` }
+      : { href: nextMissionHref, label: '다음 미션 가기' };
+  const primaryIsNextMission = primary.href === nextMissionHref;
 
   if (!payload) {
     return (
@@ -183,7 +184,7 @@ export default function ResultClient() {
             <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>
               점수
             </div>
-            <div className="mt-1 text-lg font-extrabold">
+            <div className="mt-1 text-lg font-extrabold" data-testid="quiz-result-score">
               {score}
               <span className="text-xs" style={{ color: 'var(--muted)' }}>
                 {' '}/ {total}
@@ -220,14 +221,16 @@ export default function ResultClient() {
         </div>
 
         <div className="mt-5 flex flex-col gap-2">
-          <Link
-            className="btn btn-ghost focus-ring inline-flex w-full items-center justify-center"
-            href={`/study?grade=${encodeURIComponent(grade)}&n=${10}`}
-            data-testid="quiz-result-next-mission"
-            onClick={() => logEvent('quiz_next_mission_click', { grade })}
-          >
-            다음 미션 가기
-          </Link>
+          {!primaryIsNextMission && (
+            <Link
+              className="btn btn-ghost focus-ring inline-flex w-full items-center justify-center"
+              href={nextMissionHref}
+              data-testid="quiz-result-next-mission"
+              onClick={() => logEvent('quiz_next_mission_click', { grade })}
+            >
+              다음 미션 가기
+            </Link>
+          )}
           <Link className="btn btn-ghost focus-ring inline-flex w-full items-center justify-center" href="/">
             홈으로
           </Link>
@@ -340,7 +343,7 @@ export default function ResultClient() {
         <div className="mx-auto w-full max-w-md p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
           <Link
             className="btn btn-primary focus-ring inline-flex w-full items-center justify-center"
-            href={primaryHref}
+            href={primary.href}
             data-testid="quiz-result-primary-cta"
             onClick={() => {
               if (hasWrong) {
@@ -348,10 +351,14 @@ export default function ResultClient() {
                 window.sessionStorage.setItem(QUIZ_RETRY_KEY, JSON.stringify(wrongItems.map((w) => w.id)));
                 return;
               }
+              if (primaryIsNextMission) {
+                logEvent('quiz_next_mission_click', { grade });
+                return;
+              }
               logEvent('post_done_more_review_click', { grade, due: dueCountInGrade });
             }}
           >
-            {primaryLabel}
+            {primary.label}
           </Link>
         </div>
       </div>

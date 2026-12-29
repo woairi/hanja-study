@@ -42,10 +42,10 @@ export function InstantFeedback({
         <div className="flex shrink-0 items-center gap-2">
           {celebrate && isCorrect ? (
             <>
-              <div key={confettiKey} className="confetti text-lg" aria-hidden>
+              <div key={`confetti-${confettiKey}`} className="confetti text-lg" aria-hidden>
                 🎉
               </div>
-              <div key={sparkleKey} className="sparkle text-lg" aria-hidden>
+              <div key={`sparkle-${sparkleKey}`} className="sparkle text-lg" aria-hidden>
                 ✨
               </div>
             </>

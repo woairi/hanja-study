@@ -1,6 +1,26 @@
 'use client';
 
+import type { QuizQuestion } from './quiz';
 import type { GradeLabel } from './types';
+
+export type QuizAnswer = {
+  qid: string;
+  correct: boolean;
+  hintUsed: boolean;
+  kanjiId: string;
+  chosenId: string;
+  /** 이 답까지의 연속 정답 수 */
+  streak: number;
+};
+
+export type PendingRetry = { kanjiId: string; dueAt: number };
+
+/** 퀴즈 이어하기용 스냅샷. answers[i]는 questions[i]의 답이다. */
+export type QuizSnapshot = {
+  questions: QuizQuestion[];
+  answers: QuizAnswer[];
+  pendingRetry: PendingRetry[];
+};
 
 export type LastSession =
   | {
@@ -20,6 +40,8 @@ export type LastSession =
       n: 5 | 10 | 15;
       itemIds: string[];
       qIdx: number;
+      /** 문제를 만들기 전(학습 완료 화면)에는 없다 */
+      quiz?: QuizSnapshot;
       startedAt: number;
       updatedAt: number;
     };

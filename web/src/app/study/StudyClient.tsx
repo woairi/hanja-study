@@ -7,7 +7,10 @@ import { ALL_KANJI } from '@/lib/kanji';
 import type { GradeLabel, KanjiItem } from '@/lib/types';
 import { bumpStreakOnStudy, loadState, saveState } from '@/lib/storage';
 import { pickStudyItems } from '@/lib/selection';
+import { isDue } from '@/lib/learningSummary';
 import { loadLastSession, saveLastSession } from '@/lib/session';
+import { applyAnswer, initialProgress } from '@/lib/srs';
+import { StateCard } from '@/components/ui/StateCard';
 import { logEvent } from '@/lib/telemetry';
 import { pickOne } from '@/lib/copy';
 import { todayKey } from '@/lib/kanji';
@@ -34,6 +37,14 @@ export default function StudyClient() {
   const [items, setItems] = useState<KanjiItem[]>([]);
   const [idx, setIdx] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const [ready, setReady] = useState(false);
+  // 같은 주소에서 약점 복습을 한 번 더 시작할 때 올린다
+  const [round, setRound] = useState(0);
+
+  const reviewOnly = sp.get('review') === '1';
+  const focusWeak = sp.get('focus') === 'weak';
+  // 복습/약점 모드는 퀴즈 대신 카드마다 스스로 채점한다
+  const selfCheck = reviewOnly || focusWeak;
 
   useEffect(() => {
     const now = Date.now();
@@ -42,13 +53,11 @@ export default function StudyClient() {
     // resume if possible
     const last = loadLastSession();
     const wantResume = sp.get('resume') === '1';
-    const reviewOnly = sp.get('review') === '1';
-    const focus = sp.get('focus');
 
     let pickedItems: KanjiItem[] = [];
     let startIdx = 0;
 
-    if (focus === 'weak') {
+    if (focusWeak) {
       const raw = window.sessionStorage.getItem(FOCUS_KEY);
       const focusIds = raw ? (JSON.parse(raw) as string[]) : [];
       const map = new Map(ALL_KANJI.map((k) => [k.id, k] as const));
@@ -73,6 +82,10 @@ export default function StudyClient() {
     setItems(pickedItems);
     setIdx(startIdx);
     setRevealed(false);
+    setReady(true);
+
+    // 복습은 이어하기/퀴즈 세션을 남기지 않는다 (진행 중이던 학습을 덮어쓰지 않도록)
+    if (selfCheck || !pickedItems.length) return;
 
     const session: StudySession = {
       gradeLabel: grade,
@@ -94,7 +107,7 @@ export default function StudyClient() {
       startedAt: now,
       updatedAt: now,
     });
-  }, [grade, n, sp]);
+  }, [grade, n, sp, reviewOnly, focusWeak, selfCheck, round]);
 
   const current = items[idx];
   const isDone = idx >= items.length;
@@ -103,8 +116,6 @@ export default function StudyClient() {
   useEffect(() => {
     if (isDone && items.length > 0) feedbackCelebrate();
   }, [isDone, items.length]);
-  const reviewOnly = sp.get('review') === '1';
-  const focusWeak = sp.get('focus') === 'weak';
 
   const goPrev = useCallback(() => {
     if (idx === 0) return;
@@ -133,17 +144,46 @@ export default function StudyClient() {
     });
   }, [grade, n, items]);
 
+  function gradeCard(known: boolean) {
+    const now = Date.now();
+    const st = loadState();
+    const prev = st.progress[current.id] ?? initialProgress(now);
+    st.progress[current.id] = applyAnswer(prev, known, now, { gradeLabel: current.gradeLabel });
+    saveState(st);
+    setRevealed(false);
+    setIdx((i) => i + 1);
+  }
+
   const swipeHandlers = useSwipe((dir) => {
+    if (selfCheck) return; // 채점 없이 넘어가지 않도록
     if (dir === 'left') goNext();
     else goPrev();
   });
 
   const quizHref = `/quiz/${QUIZ_ID}?grade=${encodeURIComponent(grade)}&n=${n}`;
 
-  if (!items.length) {
+  if (!ready) {
     return (
       <main className="mx-auto max-w-md p-4">
         <div className="text-sm text-gray-600">로딩중…</div>
+      </main>
+    );
+  }
+
+  if (!items.length) {
+    return (
+      <main className="mx-auto max-w-md p-4">
+        <StateCard
+          icon={selfCheck ? '🎉' : '🧭'}
+          title={selfCheck ? '지금은 복습할 게 없어!' : '학습할 한자를 찾을 수 없어'}
+          description={selfCheck ? '복습할 때가 되면 홈에 개수가 보여. 새 한자를 배워볼까?' : '홈에서 급수를 다시 골라줘.'}
+          actions={[
+            ...(selfCheck
+              ? [{ label: '새 미션 시작', href: `/study?grade=${encodeURIComponent(grade)}&n=${n}`, variant: 'primary' as const, testId: 'study-empty-start' }]
+              : []),
+            { label: '홈으로', href: '/', variant: selfCheck ? 'ghost' : 'primary', testId: 'study-empty-home' },
+          ]}
+        />
       </main>
     );
   }
@@ -173,10 +213,7 @@ export default function StudyClient() {
 
       // 1) due-first (review debt)
       const due = itemsInGrade
-        .filter((k) => {
-          const p = st.progress[k.id];
-          return p && !p.mastered && p.nextReviewAt <= now;
-        })
+        .filter((k) => isDue(st.progress[k.id], now))
         .slice(0, 20) // keep stable enough
         .map((k) => k.id);
 
@@ -210,7 +247,7 @@ export default function StudyClient() {
     })();
 
     // focus/review mode: no quiz
-    if (reviewOnly || focusWeak) {
+    if (selfCheck) {
       // log done
       logEvent('review_done', { kind: focusWeak ? 'weak' : 'review', grade });
 
@@ -218,7 +255,7 @@ export default function StudyClient() {
       const msg = pickOne(
         focusWeak
           ? ['약점만 빠르게 정리했어.', '어려운 것만 콕 집어서 끝!', '오늘의 약점 미션 클리어!']
-          : ['오늘 복습할 게 다 끝났어.', '복습 완료! 기억이 더 단단해졌어.', '복습까지 끝냈다! 멋져.'],
+          : ['고른 한자를 끝까지 복습했어.', '복습 완료! 기억이 더 단단해졌어.', '복습까지 끝냈다! 멋져.'],
         `${todayKey()}|review|${grade}|${focusWeak ? 'weak' : 'due'}`
       );
 
@@ -246,12 +283,18 @@ export default function StudyClient() {
                 <Link
                   className="btn btn-primary focus-ring inline-flex w-full items-center justify-center"
                   href={`/study?grade=${encodeURIComponent(grade)}&n=${10}&focus=weak`}
-                  onClick={() => {
+                  data-testid="study-more-weak"
+                  onClick={(e) => {
                     logEvent('post_done_weak_review_click', { from: focusWeak ? 'weak_done' : 'review_done', grade });
                     window.sessionStorage.setItem(FOCUS_KEY, JSON.stringify(weakIds));
+                    if (focusWeak) {
+                      // 이미 같은 주소라 이동 대신 바로 다시 시작
+                      e.preventDefault();
+                      setRound((r) => r + 1);
+                    }
                   }}
                 >
-                  약점 10개 더 복습
+                  약점 {weakIds.length}개 더 복습
                 </Link>
               )}
               <Link className="btn btn-primary focus-ring inline-flex w-full items-center justify-center" href="/progress">
@@ -329,11 +372,11 @@ export default function StudyClient() {
   return (
     <main className="mx-auto max-w-md p-4">
       <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-blue-600 underline" href={reviewOnly || focusWeak ? "/progress" : "/"}>
-          ← {reviewOnly || focusWeak ? '진도' : '급수 선택'}
+        <Link className="text-sm text-blue-600 underline" href={selfCheck ? "/progress" : "/"}>
+          ← {selfCheck ? '진도' : '급수 선택'}
         </Link>
         <div className="flex items-center gap-2">
-          {(reviewOnly || focusWeak) && (
+          {selfCheck && (
             <span
               className="inline-flex items-center rounded-full px-2 py-1 text-xs font-extrabold"
               style={{ background: 'rgba(14,165,233,0.12)' }}
@@ -375,25 +418,50 @@ export default function StudyClient() {
         </div>
       </div>
 
-      <div className="mt-4 flex gap-2">
-        <button
-          className="btn btn-ghost focus-ring flex-1"
-          onClick={goPrev}
-          disabled={idx === 0}
-        >
-          이전
-        </button>
-        <button
-          className="btn btn-primary focus-ring flex-1"
-          data-testid="study-next"
-          onClick={goNext}
-        >
-          다음
-        </button>
-      </div>
+      {selfCheck ? (
+        revealed && (
+          <div className="mt-4 flex gap-2">
+            <button
+              className="btn btn-ghost focus-ring flex-1"
+              data-testid="review-unsure"
+              onClick={() => gradeCard(false)}
+            >
+              🤔 헷갈려
+            </button>
+            <button
+              className="btn btn-primary focus-ring flex-1"
+              data-testid="review-known"
+              onClick={() => gradeCard(true)}
+            >
+              😀 기억나
+            </button>
+          </div>
+        )
+      ) : (
+        <div className="mt-4 flex gap-2">
+          <button
+            className="btn btn-ghost focus-ring flex-1"
+            onClick={goPrev}
+            disabled={idx === 0}
+          >
+            이전
+          </button>
+          <button
+            className="btn btn-primary focus-ring flex-1"
+            data-testid="study-next"
+            onClick={goNext}
+          >
+            다음
+          </button>
+        </div>
+      )}
 
       <div className="mt-4 text-xs text-gray-500">
-        팁: 한자를 보고, 뜻/음을 떠올린 다음에 &ldquo;보기&rdquo;를 눌러. 👈👉 스와이프로도 넘길 수 있어!
+        {selfCheck ? (
+          <>팁: 뜻/음을 먼저 떠올려 보고 확인해. 헷갈린 한자는 내일 다시 나와!</>
+        ) : (
+          <>팁: 한자를 보고, 뜻/음을 떠올린 다음에 &ldquo;보기&rdquo;를 눌러. 👈👉 스와이프로도 넘길 수 있어!</>
+        )}
       </div>
     </main>
   );

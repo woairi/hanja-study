@@ -10,7 +10,7 @@ import { Card } from '@/components/ui/Card';
 import { GRADE_LABELS, kanjiByGradeLabel, todayKey } from '@/lib/kanji';
 import { loadLastSession, type LastSession } from '@/lib/session';
 import { loadState, saveState, xpProgress } from '@/lib/storage';
-import { dailyMissionItems } from '@/lib/learningSummary';
+import { dailyMissionItems, isDue } from '@/lib/learningSummary';
 import { homeGreeting } from '@/lib/copy';
 import { logEvent } from '@/lib/telemetry';
 import type { GradeLabel } from '@/lib/types';
@@ -98,10 +98,7 @@ export default function HomePage() {
 
     for (const label of GRADE_LABELS) {
       const items = kanjiByGradeLabel(label);
-      const due = items.filter((k) => {
-        const p = st.progress[k.id];
-        return p && !p.mastered && p.nextReviewAt <= now;
-      }).length;
+      const due = items.filter((k) => isDue(st.progress[k.id], now)).length;
       totalDue += due;
       if (!best || due > best.due) best = { label, due };
     }
