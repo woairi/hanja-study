@@ -18,6 +18,11 @@
 - examples:
   - exampleWord/exampleMeaning 공백 금지
   - 길이 상한(exampleWord 10, exampleMeaning 40)
+  - 형식은 `한글` 또는 `한글(漢字)`. 고유어가 섞이면 그 자리에 `─` (예: `송편(松─)`)
+  - 괄호 안에 배울 한자가 있어야 하고, 한글과 한자의 글자 수와 음이 맞아야 함 (두음법칙 허용, 다른 음은 `web/scripts/example_rules.mjs`의 `ALT_READINGS`)
+  - 자동으로 채운 문구 금지
+- 문자 코드: 모양만 같은 호환용 한자(예: U+F90A 金) 금지. NFC로 저장
+- `data/kanji_8_to_5.json`과 `web/src/data/kanji.json`이 같고, 예시 override가 모두 반영돼 있어야 함
 
 ## Confusables(함정문제)
 목표: **동음(같은 읽기)만으로 과도하게 엮지 않고**, "모양이 비슷해서 헷갈릴" 후보를 주로 사용.
@@ -28,7 +33,8 @@
 
 ### 생성/정리(재생성 파이프라인)
 - 스크립트: `data/build.mjs`
-- 동작: overrides + 휴리스틱(동음 + 같은 부수) → 시각 유사도(부수/획수) 점수로 필터 → 최대 4개 캡
+- 원본은 `data/kanji_8_to_5.json`이고 `web/src/data/kanji.json`은 복사본. **웹 파일을 직접 고치지 말 것** (override를 고치고 `node data/build.mjs`)
+- 동작: override → 원본에 있던 목록 → 둘 다 없으면 휴리스틱(동음 + 같은 부수를 부수/획수 점수로 거르고 최대 4개)
 - 수동 제외(미세 조정): `data/confusables_blocklist.json`
 
 ### Overrides 스키마(표준)
@@ -60,5 +66,9 @@ Confusables/examples override 파일은 **중복/충돌을 기계적으로 잡�
 - 반영 대상:
   - `data/kanji_8_to_5.json`
   - `web/src/data/kanji.json`
+
+### 검수 상태
+- `source`가 `AI 초안, 사람 검수 전`인 레코드는 사람이 아직 확인하지 않은 것입니다. 확인한 뒤 `source`를 검수자 메모로 바꿔 주세요.
+- 기계 검사는 한글과 한자의 짝만 봅니다. 뜻풀이가 맞는지, 아이에게 알맞은지는 보지 못합니다.
 
 예시는 학습 카드와 오답 피드백에서 문맥으로 사용합니다.

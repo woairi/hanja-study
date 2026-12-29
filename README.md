@@ -1,9 +1,9 @@
-# Hanja Study (어문회 8급~4급Ⅱ)
+# Hanja Study (어문회 8급~4급)
 
 초등학생이 **모바일 우선**으로 하루 5~10분씩 한자를 공부할 수 있는 무료 웹서비스.
 
 - 커리큘럼: **한자능력검정(어문회) 급수 기준**
-- 범위: **8급, 7급, 7급Ⅱ, 6급, 6급Ⅱ, 5급, 4급, 4급Ⅱ** (총 900자)
+- 범위: **8급, 7급Ⅱ, 7급, 6급Ⅱ, 6급, 5급Ⅱ, 5급, 4급Ⅱ, 4급** (총 1000자)
 - 로그인/계정: 없음 (학습 기록은 **이 기기(localStorage)** 에 저장)
 - 퀴즈: 뜻/음 + **함정문제 20%**(비슷한 한자 구분)
 
@@ -44,8 +44,8 @@ npm run start
 
 ```bash
 cd web
-npm test              # Jest 유닛 (19건)
-npm run test:e2e      # Playwright E2E (18건)
+npm test              # Jest 유닛
+npm run test:e2e      # Playwright E2E
 npm run predeploy     # 전체 (lint+test+top5+data+build-sw+build)
 node scripts/check-bundle.mjs  # 번들 사이즈 예산 체크
 ```

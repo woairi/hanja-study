@@ -8,12 +8,12 @@ import Modal from '@/components/Modal';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { QUIZ_RESULT_TTL_MS, loadQuizResult } from '@/lib/quizResult';
+import { GRADE_LABELS } from '@/lib/kanji';
 import { clearAllLocalState, loadState, saveState } from '@/lib/storage';
 import { useTheme, type ThemeMode } from '@/lib/useTheme';
 import { isMuted, setMuted } from '@/lib/feedback';
 import type { GradeLabel } from '@/lib/types';
 
-const GRADE_CHOICES: GradeLabel[] = ['8급', '7급', '7급Ⅱ', '6급', '6급Ⅱ', '5급', '4급', '4급Ⅱ'];
 const DAILY_CHOICES: Array<5 | 10 | 15> = [5, 10, 15];
 
 export default function SettingsPage() {
@@ -216,8 +216,8 @@ export default function SettingsPage() {
           <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>
             시작 급수(최근 급수)
           </div>
-          <div className="mt-2 grid grid-cols-4 gap-2">
-            {GRADE_CHOICES.map((g) => (
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            {GRADE_LABELS.map((g) => (
               <Button key={g} variant={lastGrade === g ? 'primary' : 'ghost'} className="w-full" onClick={() => setLastGrade(g)}>
                 {g}
               </Button>

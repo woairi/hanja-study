@@ -486,6 +486,8 @@ function gradeDino(label: GradeLabel): string {
       return '🦖';
     case '6급Ⅱ':
       return '🐲';
+    case '5급Ⅱ':
+      return '🐉';
     case '5급':
       return '👑';
     case '4급':

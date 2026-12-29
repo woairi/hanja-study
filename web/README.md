@@ -33,7 +33,7 @@ src/
 │   ├── copy.ts               # 개인화 메시지
 │   └── telemetry.ts          # 로컬 텔레메트리
 └── data/
-    └── kanji.json        # 900자 한자 데이터 (8급~4급Ⅱ)
+    └── kanji.json        # 1000자 한자 데이터 (8급~4급)
 ```
 
 ## 개발
@@ -51,7 +51,7 @@ npm run dev           # 개발 서버 (http://localhost:3000)
 | `npm run build` | 프로덕션 빌드 |
 | `npm run lint` | ESLint |
 | `npm test` | Jest 유닛 테스트 |
-| `npm run test:e2e` | Playwright E2E (18건) |
+| `npm run test:e2e` | Playwright E2E |
 | `npm run predeploy` | 전체 배포 전 검증 |
 | `npm run check:data` | 데이터 무결성 검증 |
 | `npm run check:top5` | Top5 셀렉터 점검 |

@@ -60,6 +60,18 @@ describe('exam generator', () => {
     expect(bp.passScore).toBe(70);
   });
 
+  it('5급Ⅱ 청사진과 전체 문제', () => {
+    expect(getBlueprint('5급Ⅱ').gradeLabel).toBe('5급Ⅱ');
+    const ids = generateExam('5급Ⅱ', 'full').filter((q) => q.type === 'read_hanja').map((q) => q.kanjiId);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(ids.every((id) => id.startsWith('5급Ⅱ-'))).toBe(true);
+  });
+
+  it('5급Ⅱ 반대어·유의어 연습은 대체 문제 없이 채워진다', () => {
+    const qs = generateExam('5급Ⅱ', 'type_practice', 'antonym_synonym');
+    expect(qs.map((q) => q.type)).toEqual(Array(10).fill('antonym_synonym'));
+  });
+
   // P1 tests
   it('6급 full에 반대어/유의어/사자성어/짝짓기 포함', () => {
     const qs = generateExam('6급', 'full');

@@ -1,6 +1,6 @@
 'use client';
 
-import { kanjiByGradeLabel, ALL_KANJI } from '../kanji';
+import { ALL_KANJI, GRADE_LABELS, kanjiByGradeLabel } from '../kanji';
 import type { KanjiItem, GradeLabel } from '../types';
 import { antonyms, synonyms, idioms } from '@/data/examLexicon';
 
@@ -78,6 +78,15 @@ const blueprints: ExamBlueprint[] = [
     { type: 'matching', ratio: 0.05, difficulty: 3 },
   ]},
   { gradeLabel: '5급', questionCount: 50, passScore: 70, quickCount: 10, composition: [
+    { type: 'read_hanja', ratio: 0.15, difficulty: 4 },
+    { type: 'meaning_reading', ratio: 0.15, difficulty: 4 },
+    { type: 'write_hanja', ratio: 0.20, difficulty: 4 },
+    { type: 'radical_strokes', ratio: 0.15, difficulty: 4 },
+    { type: 'antonym_synonym', ratio: 0.15, difficulty: 4 },
+    { type: 'idiom', ratio: 0.10, difficulty: 4 },
+    { type: 'matching', ratio: 0.10, difficulty: 4 },
+  ]},
+  { gradeLabel: '5급Ⅱ', questionCount: 50, passScore: 70, quickCount: 10, composition: [
     { type: 'read_hanja', ratio: 0.15, difficulty: 4 },
     { type: 'meaning_reading', ratio: 0.15, difficulty: 4 },
     { type: 'write_hanja', ratio: 0.20, difficulty: 4 },
@@ -283,11 +292,8 @@ function genRadicalStrokes(k: KanjiItem, pool: KanjiItem[]): ExamQuestion {
 
 // ─── Generator map ───
 
-// 급수 난이도 순서 (낮은 급수 = 쉬움)
-const GRADE_ORDER: GradeLabel[] = ['8급', '7급Ⅱ', '7급', '6급Ⅱ', '6급', '5급', '4급Ⅱ', '4급'];
-
 function gradeRank(g: string): number {
-  const idx = GRADE_ORDER.indexOf(g as GradeLabel);
+  const idx = GRADE_LABELS.indexOf(g as GradeLabel);
   return idx >= 0 ? idx : 99;
 }
 

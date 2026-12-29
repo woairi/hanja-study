@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { exampleProblem } from './example_rules.mjs';
 
 const file = path.resolve('src/data/kanji.json');
 const manifestFile = path.resolve('src/data/manifest.json');
@@ -13,8 +14,9 @@ if (fs.existsSync(manifestFile)) {
   manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
 }
 
-const must = ['id', 'gradeLabel', 'hanja', 'reading', 'meaning'];
+const must = ['id', 'gradeLabel', 'hanja', 'reading', 'meaning', 'radical', 'radicalMeaning'];
 const allHanja = new Set(data.map((k) => k.hanja));
+const readings = new Map(data.map((k) => [k.hanja, k.reading]));
 let ok = true;
 
 function fail(msg) {
@@ -173,15 +175,21 @@ for (const [i, k] of data.entries()) {
     }
   }
 
-  if (k.exampleWord !== undefined) {
-    if (typeof k.exampleWord !== 'string' || !k.exampleWord.trim()) fail(`bad exampleWord at ${k.id}`);
-    if (k.exampleWord.trim().length > 10) fail(`exampleWord too long at ${k.id}`);
-  }
-  if (k.exampleMeaning !== undefined) {
-    if (typeof k.exampleMeaning !== 'string' || !k.exampleMeaning.trim()) fail(`bad exampleMeaning at ${k.id}`);
-    if (!k.exampleWord || !String(k.exampleWord).trim()) fail(`exampleMeaning without exampleWord at ${k.id}`);
-    if (k.exampleMeaning.trim().length > 40) fail(`exampleMeaning too long at ${k.id}`);
-  }
+  // 金(U+F90A)처럼 모양만 같은 호환용 코드가 섞이면 같은 한자를 다른 글자로 본다.
+  if (JSON.stringify(k) !== JSON.stringify(k).normalize('NFC')) fail(`${k.id} 호환용 한자 코드가 섞임`);
+  if (k.meaning.endsWith(` ${k.reading}`)) fail(`${k.id} 뜻에 음이 섞임: ${k.meaning}`);
+
+  const problem = exampleProblem(k, readings);
+  if (problem) fail(`${k.id} ${k.hanja} ${k.exampleWord}: ${problem}`);
+}
+
+// 앱 데이터와 data/ 의 원본이 갈라지면 다음 빌드 때 손본 내용이 사라진다.
+const sourceFile = path.resolve('../data/kanji_8_to_5.json');
+if (!dataBuf.equals(fs.readFileSync(sourceFile))) fail('data/kanji_8_to_5.json 과 web/src/data/kanji.json 이 다름 (node data/build.mjs 실행)');
+const byHanja = new Map(data.map((k) => [k.hanja, k]));
+for (const r of JSON.parse(fs.readFileSync(path.resolve('../data/examples_overrides.json'), 'utf8')).overrides) {
+  const k = byHanja.get(r.target);
+  if (k && (k.exampleWord !== r.exampleWord || k.exampleMeaning !== r.exampleMeaning)) fail(`${r.id} override가 데이터에 반영되지 않음`);
 }
 
 const expected = {
@@ -191,6 +199,7 @@ const expected = {
   '6급': 75,
   '6급Ⅱ': 75,
   '5급': 100,
+  '5급Ⅱ': 100,
   '4급': 250,
   '4급Ⅱ': 250,
 };

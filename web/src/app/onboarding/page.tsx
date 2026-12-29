@@ -6,12 +6,12 @@ import Link from 'next/link';
 import Dino from '@/components/Dino';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { GRADE_LABELS } from '@/lib/kanji';
 import { loadState, saveState } from '@/lib/storage';
 import type { GradeLabel } from '@/lib/types';
 
 type Step = 1 | 2 | 3 | 4;
 
-const GRADE_CHOICES: GradeLabel[] = ['8급', '7급', '7급Ⅱ', '6급', '6급Ⅱ', '5급', '4급', '4급Ⅱ'];
 
 export default function OnboardingPage() {
   const router = useRouter();
@@ -250,7 +250,7 @@ export default function OnboardingPage() {
           </div>
 
           <div className="mt-4 grid grid-cols-2 gap-2">
-            {GRADE_CHOICES.map((g) => (
+            {GRADE_LABELS.map((g) => (
               <Button
                 key={g}
                 variant={grade === g ? 'primary' : 'ghost'}

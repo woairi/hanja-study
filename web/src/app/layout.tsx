@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 const APP_NAME = "한자 공부";
-const APP_DESCRIPTION = "초등 한자(어문회 8급~4급Ⅱ) 키즈 학습";
+const APP_DESCRIPTION = "초등 한자(어문회 8급~4급) 키즈 학습";
 
 export const metadata: Metadata = {
   metadataBase: new URL(

@@ -1,5 +1,5 @@
 // examLexicon.ts — 반대어·유의어·사자성어 데이터
-// Auto-generated. kanji.json 한자만 사용.
+// kanji.json에 있는 한자만 쓴다. (lib/__tests__/grades.test.ts 가 확인)
 
 export type AntonymSynonymEntry = { a: string; b: string; label: string; grades: string[] };
 export type IdiomEntry = { chars: string; reading: string; meaning: string; minGrade: string };
@@ -48,7 +48,16 @@ export const antonyms: AntonymSynonymEntry[] = [
   {"a":"快","b":"苦","label":"즐겁다↔괴롭다","grades":["4급Ⅱ","6급"]},
   {"a":"集","b":"散","label":"모이다↔흩어지다","grades":["6급Ⅱ","4급"]},
   {"a":"興","b":"亡","label":"일어남↔망함","grades":["4급Ⅱ","5급"]},
-  {"a":"存","b":"亡","label":"있음↔없어짐","grades":["4급","5급"]}
+  {"a":"存","b":"亡","label":"있음↔없어짐","grades":["4급","5급"]},
+  {"a":"新","b":"舊","label":"새것↔옛것","grades":["5급Ⅱ"]},
+  {"a":"主","b":"客","label":"주인↔손님","grades":["5급Ⅱ"]},
+  {"a":"海","b":"陸","label":"바다↔땅","grades":["5급Ⅱ"]},
+  {"a":"發","b":"着","label":"떠남↔닿음","grades":["5급Ⅱ"]},
+  {"a":"善","b":"惡","label":"착함↔악함","grades":["5급"]},
+  {"a":"利","b":"害","label":"이로움↔해로움","grades":["5급Ⅱ"]},
+  {"a":"功","b":"過","label":"잘한 일↔잘못한 일","grades":["5급Ⅱ"]},
+  {"a":"吉","b":"凶","label":"좋음↔나쁨","grades":["5급"]},
+  {"a":"知","b":"行","label":"앎↔행함","grades":["5급Ⅱ"]}
 ];
 
 export const synonyms: AntonymSynonymEntry[] = [
@@ -70,7 +79,21 @@ export const synonyms: AntonymSynonymEntry[] = [
   {"a":"爭","b":"戰","label":"다투다↔싸우다","grades":["5급","6급Ⅱ"]},
   {"a":"集","b":"合","label":"모이다↔합하다","grades":["6급Ⅱ","6급"]},
   {"a":"選","b":"擇","label":"고르다↔고르다","grades":["5급","4급"]},
-  {"a":"公","b":"私","label":"공적↔사적","grades":["6급Ⅱ","4급"]}
+  {"a":"公","b":"私","label":"공적↔사적","grades":["6급Ⅱ","4급"]},
+  {"a":"兒","b":"童","label":"아이","grades":["5급Ⅱ"]},
+  {"a":"知","b":"識","label":"앎","grades":["5급Ⅱ"]},
+  {"a":"練","b":"習","label":"익힘","grades":["5급Ⅱ"]},
+  {"a":"陸","b":"地","label":"땅","grades":["5급Ⅱ"]},
+  {"a":"變","b":"化","label":"바뀜","grades":["5급Ⅱ"]},
+  {"a":"家","b":"宅","label":"집","grades":["5급Ⅱ"]},
+  {"a":"兵","b":"士","label":"군사","grades":["5급Ⅱ"]},
+  {"a":"物","b":"品","label":"물건","grades":["5급Ⅱ"]},
+  {"a":"過","b":"失","label":"잘못","grades":["5급Ⅱ"]},
+  {"a":"法","b":"式","label":"법","grades":["5급Ⅱ"]},
+  {"a":"果","b":"實","label":"열매","grades":["5급Ⅱ"]},
+  {"a":"年","b":"歲","label":"해, 나이","grades":["5급Ⅱ"]},
+  {"a":"結","b":"束","label":"묶음","grades":["5급Ⅱ"]},
+  {"a":"養","b":"育","label":"기름","grades":["5급Ⅱ"]}
 ];
 
 export const idioms: IdiomEntry[] = [
@@ -79,7 +102,7 @@ export const idioms: IdiomEntry[] = [
   {"chars":"東西南北","reading":"동서남북","meaning":"동쪽 서쪽 남쪽 북쪽 — 사방","minGrade":"8급"},
   {"chars":"上下左右","reading":"상하좌우","meaning":"위 아래 왼쪽 오른쪽","minGrade":"8급"},
   {"chars":"大同小異","reading":"대동소이","meaning":"크게 같고 작게 다르다","minGrade":"8급"},
-  {"chars":"入山入水","reading":"입산입수","meaning":"산에 들고 물에 들어감","minGrade":"8급"},
+  {"chars":"山川草木","reading":"산천초목","meaning":"산과 내와 풀과 나무 — 자연","minGrade":"7급"},
   {"chars":"天下太平","reading":"천하태평","meaning":"세상이 크게 평안하다","minGrade":"8급"},
   {"chars":"多多益善","reading":"다다익선","meaning":"많으면 많을수록 좋다","minGrade":"7급Ⅱ"},
   {"chars":"自問自答","reading":"자문자답","meaning":"스스로 묻고 스스로 답하다","minGrade":"7급"},
@@ -105,6 +128,12 @@ export const idioms: IdiomEntry[] = [
   {"chars":"一心同體","reading":"일심동체","meaning":"한마음 한몸","minGrade":"8급"},
   {"chars":"日進月步","reading":"일진월보","meaning":"날마다 달마다 나아감","minGrade":"7급"},
   {"chars":"有口無言","reading":"유구무언","meaning":"입은 있으나 할 말이 없음","minGrade":"7급"},
-  {"chars":"水魚交歡","reading":"수어지교","meaning":"물과 고기처럼 친한 사이","minGrade":"6급"},
-  {"chars":"草綠同色","reading":"초록동색","meaning":"같은 무리끼리 어울림","minGrade":"7급"}
+  {"chars":"草綠同色","reading":"초록동색","meaning":"같은 무리끼리 어울림","minGrade":"7급"},
+  {"chars":"見物生心","reading":"견물생심","meaning":"물건을 보면 갖고 싶은 마음이 생김","minGrade":"5급Ⅱ"},
+  {"chars":"以心傳心","reading":"이심전심","meaning":"말하지 않아도 마음이 서로 통함","minGrade":"5급Ⅱ"},
+  {"chars":"敎學相長","reading":"교학상장","meaning":"가르치고 배우면서 함께 자람","minGrade":"5급Ⅱ"},
+  {"chars":"良藥苦口","reading":"양약고구","meaning":"좋은 약은 입에 쓰다 — 바른말은 듣기 싫지만 도움이 됨","minGrade":"5급Ⅱ"},
+  {"chars":"語不成說","reading":"어불성설","meaning":"말이 조금도 이치에 맞지 않음","minGrade":"5급Ⅱ"},
+  {"chars":"知行合一","reading":"지행합일","meaning":"아는 것과 행동이 하나로 같음","minGrade":"5급Ⅱ"},
+  {"chars":"敬老孝親","reading":"경로효친","meaning":"어른을 공경하고 부모에게 효도함","minGrade":"5급Ⅱ"}
 ];
