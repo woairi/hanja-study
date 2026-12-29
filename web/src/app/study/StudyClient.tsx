@@ -165,7 +165,7 @@ export default function StudyClient() {
   if (!ready) {
     return (
       <main className="mx-auto max-w-md p-4">
-        <div className="text-sm text-gray-600">로딩중…</div>
+        <div className="text-sm text-muted">로딩중…</div>
       </main>
     );
   }
@@ -268,7 +268,7 @@ export default function StudyClient() {
               {msg}
             </p>
 
-            <div className="mt-4 rounded-2xl bg-white/70 px-4 py-3 text-left text-sm">
+            <div className="mt-4 rounded-2xl bg-panel px-4 py-3 text-left text-sm">
               <div className="font-extrabold">오늘의 성과</div>
               <div className="mt-1" style={{ color: 'var(--muted)' }}>
                 🔥 연속 {streakCount}일
@@ -326,7 +326,7 @@ export default function StudyClient() {
             {learnMsg}
           </p>
 
-          <div className="mt-4 rounded-2xl bg-white/70 px-4 py-3 text-left text-sm">
+          <div className="mt-4 rounded-2xl bg-panel px-4 py-3 text-left text-sm">
             <div className="font-extrabold">오늘의 성과</div>
             <div className="mt-1" style={{ color: 'var(--muted)' }}>
               🔥 연속 {streakCount}일
@@ -372,19 +372,19 @@ export default function StudyClient() {
   return (
     <main className="mx-auto max-w-md p-4">
       <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-blue-600 underline" href={selfCheck ? "/progress" : "/"}>
+        <Link className="text-sm text-link underline" href={selfCheck ? "/progress" : "/"}>
           ← {selfCheck ? '진도' : '급수 선택'}
         </Link>
         <div className="flex items-center gap-2">
           {selfCheck && (
             <span
               className="inline-flex items-center rounded-full px-2 py-1 text-xs font-extrabold"
-              style={{ background: 'rgba(14,165,233,0.12)' }}
+              style={{ background: 'var(--tint)' }}
             >
               {focusWeak ? '🎯 약점' : '🔁 복습'}
             </span>
           )}
-          <div className="text-sm text-gray-600">
+          <div className="text-sm text-muted">
             {grade} · {idx + 1}/{items.length}
           </div>
         </div>
@@ -396,7 +396,7 @@ export default function StudyClient() {
           {revealed ? (
             <>
               <div className="text-xl font-semibold">{current.meaning} {current.reading}</div>
-              <div className="mt-2 text-sm text-gray-600">
+              <div className="mt-2 text-sm text-muted">
                 부수: {current.radical ?? '-'}{current.radicalMeaning ? `(${current.radicalMeaning})` : ''} · 획수: {current.totalStrokes ?? '-'}
               </div>
               {current.exampleWord && (
@@ -456,7 +456,7 @@ export default function StudyClient() {
         </div>
       )}
 
-      <div className="mt-4 text-xs text-gray-500">
+      <div className="mt-4 text-xs text-muted">
         {selfCheck ? (
           <>팁: 뜻/음을 먼저 떠올려 보고 확인해. 헷갈린 한자는 내일 다시 나와!</>
         ) : (

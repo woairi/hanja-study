@@ -322,11 +322,11 @@ export default function ProgressPage() {
     <main className="mx-auto max-w-md p-4">
       {toast && <Toast text={toast} onDone={() => setToast(null)} />}
       <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-blue-600 underline" href="/">
+        <Link className="text-sm text-link underline" href="/">
           ← 홈
         </Link>
         <h1 className="text-xl font-bold">진도</h1>
-        <Link href="/progress/report" className="text-xs font-extrabold underline" style={{ color: 'var(--primary)' }}>
+        <Link href="/progress/report" className="text-xs font-extrabold underline" style={{ color: 'var(--accent-text)' }}>
           📊 주간 리포트
         </Link>
       </div>
@@ -338,7 +338,7 @@ export default function ProgressPage() {
             {summary.isLegacyNoDaily && (!legacyHintDismissed || forceLegacy) && (
               <span
                 className="rounded-full px-2 py-0.5 text-[11px] font-extrabold"
-                style={{ background: 'rgba(250, 204, 21, 0.25)', color: 'rgba(161, 98, 7, 0.95)' }}
+                style={{ background: 'var(--warn)', color: 'var(--warn-text)' }}
               >
                 업데이트
               </span>
@@ -472,7 +472,7 @@ export default function ProgressPage() {
 
       <section className="card mt-4 p-3">
         <div className="flex items-center justify-between gap-3">
-          <div className="text-sm text-gray-700">
+          <div className="text-sm text-muted">
             복습 대기: <span className="font-semibold">{totalDue}</span>개
           </div>
           <Link
@@ -492,7 +492,7 @@ export default function ProgressPage() {
             복습 시작
           </Link>
         </div>
-        <div className="mt-2 text-xs text-gray-500">복습 모드는 복습 대기(due)만 출제돼.</div>
+        <div className="mt-2 text-xs text-muted">복습 모드는 복습 대기(due)만 출제돼.</div>
       </section>
 
       <section className="mt-6">
@@ -510,11 +510,11 @@ export default function ProgressPage() {
         </div>
 
         {weak.length === 0 ? (
-          <div className="mt-2 text-sm text-gray-600">
+          <div className="mt-2 text-sm text-muted">
             아직 오답 데이터가 없어. 퀴즈를 몇 문제 풀면 여기서 약점이 잡혀!
           </div>
         ) : (
-          <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-gray-700">
+          <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-muted">
             {weak.map((w) => (
               <li key={w.id}>
                 {(() => {
@@ -523,7 +523,7 @@ export default function ProgressPage() {
                   return (
                     <span>
                       <span className="font-semibold">{k.hanja}</span> {k.meaning} {k.reading}{' '}
-                      <span className="text-gray-500">({k.gradeLabel})</span>
+                      <span className="text-muted">({k.gradeLabel})</span>
                     </span>
                   );
                 })()}
@@ -538,7 +538,7 @@ export default function ProgressPage() {
             <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>
               복습 대기 TOP 10
             </div>
-            <ol className="mt-1 list-decimal space-y-1 pl-5 text-xs text-gray-600">
+            <ol className="mt-1 list-decimal space-y-1 pl-5 text-xs text-muted">
               {dueTop.map((w) => {
                 const k = ALL_KANJI.find((x) => x.id === w.id);
                 return (
@@ -546,7 +546,7 @@ export default function ProgressPage() {
                     {k ? (
                       <span>
                         <span className="font-semibold">{k.hanja}</span> {k.meaning} {k.reading}{' '}
-                        <span className="text-gray-500">({k.gradeLabel})</span>
+                        <span className="text-muted">({k.gradeLabel})</span>
                       </span>
                     ) : (
                       <span className="font-mono">{w.id}</span>
@@ -559,14 +559,14 @@ export default function ProgressPage() {
         )}
 
         <details className="mt-3">
-          <summary className="text-xs text-gray-500">(고급/레거시) 예전 방식 내보내기 텍스트</summary>
+          <summary className="text-xs text-muted">(고급/레거시) 예전 방식 내보내기 텍스트</summary>
           <div className="mt-2 text-xs" style={{ color: 'var(--muted)' }}>
             아래는 길게 눌러서 복사할 수 있어. (텔레그램 길이 대응용 ID 포함)
           </div>
-          <pre className="mt-2 max-h-40 overflow-auto rounded-2xl bg-white/60 p-3 text-[11px] leading-relaxed">{weakIdsText}</pre>
-          <pre className="mt-2 max-h-40 overflow-auto rounded-2xl bg-white/60 p-3 text-[11px] leading-relaxed">{dueIdsText}</pre>
-          <pre className="mt-2 max-h-56 overflow-auto rounded-2xl bg-white/60 p-3 text-[11px] leading-relaxed">{weakExportJson}</pre>
-          <pre className="mt-2 max-h-56 overflow-auto rounded-2xl bg-white/60 p-3 text-[11px] leading-relaxed">{dueExportJson}</pre>
+          <pre className="mt-2 max-h-40 overflow-auto rounded-2xl bg-panel p-3 text-[11px] leading-relaxed">{weakIdsText}</pre>
+          <pre className="mt-2 max-h-40 overflow-auto rounded-2xl bg-panel p-3 text-[11px] leading-relaxed">{dueIdsText}</pre>
+          <pre className="mt-2 max-h-56 overflow-auto rounded-2xl bg-panel p-3 text-[11px] leading-relaxed">{weakExportJson}</pre>
+          <pre className="mt-2 max-h-56 overflow-auto rounded-2xl bg-panel p-3 text-[11px] leading-relaxed">{dueExportJson}</pre>
         </details>
       </section>
     </main>
@@ -611,22 +611,22 @@ function GradeRow(props: {
       <div className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
         학습 {seen}/{total} · 마스터 {mastered}/{total} · 복습 대기 {due}
       </div>
-      <div className="mt-2 h-2 w-full rounded bg-gray-200">
+      <div className="mt-2 h-2 w-full rounded bg-track">
         <div className="h-2 rounded" style={{ width: `${pct}%`, background: 'linear-gradient(180deg, var(--primary), var(--primary-600))' }} />
       </div>
 
       {weakInGrade.length > 0 && (
-        <div className="mt-3 rounded-2xl bg-white/60 px-3 py-2 text-xs" style={{ color: 'var(--muted)' }}>
+        <div className="mt-3 rounded-2xl bg-panel px-3 py-2 text-xs" style={{ color: 'var(--muted)' }}>
           <div className="font-extrabold">약점 TOP</div>
           <ol className="mt-1 list-decimal space-y-1 pl-4">
             {weakInGrade.map(({ k, p }) => (
               <li key={k.id}>
                 <div>
-                  <span className="font-extrabold text-slate-900">{k.hanja}</span> {k.meaning} {k.reading}{' '}
-                  <span className="text-slate-500">(오답 {p.wrong}/정답 {p.correct})</span>
+                  <span className="font-extrabold text-foreground">{k.hanja}</span> {k.meaning} {k.reading}{' '}
+                  <span className="text-muted">(오답 {p.wrong}/정답 {p.correct})</span>
                 </div>
                 {k.exampleWord && (
-                  <div className="mt-0.5 text-slate-500">
+                  <div className="mt-0.5 text-muted">
                     예: <span className="font-extrabold">{k.exampleWord}</span>
                     {k.exampleMeaning ? ` · ${k.exampleMeaning}` : ''}
                   </div>

@@ -86,15 +86,15 @@ export default function InstallBanner() {
 
   return (
     <div className="fixed bottom-0 inset-x-0 z-50 safe-bottom animate-slide-up">
-      <div className="mx-3 mb-3 flex items-center gap-3 rounded-2xl bg-white dark:bg-gray-800 p-4 shadow-lg border border-sky-100 dark:border-gray-700">
+      <div className="mx-3 mb-3 flex items-center gap-3 card p-4">
         {/* 아이콘 */}
         <span className="text-4xl shrink-0">🦖</span>
 
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-bold text-gray-900 dark:text-gray-100">
+          <p className="text-sm font-bold text-foreground">
             홈 화면에 추가하기
           </p>
-          <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+          <p className="text-xs text-muted mt-0.5">
             {showIOS
               ? "공유 버튼 → \"홈 화면에 추가\"를 눌러요!"
               : "앱처럼 바로 열 수 있어요!"}
@@ -107,7 +107,7 @@ export default function InstallBanner() {
             <button
               type="button"
               onClick={handleInstall}
-              className="rounded-xl bg-sky-500 px-4 py-2 text-sm font-semibold text-white active:scale-95 transition-transform"
+              className="rounded-xl bg-fill px-4 py-2 text-sm font-semibold text-white active:scale-95 transition-transform"
             >
               설치
             </button>
@@ -115,7 +115,7 @@ export default function InstallBanner() {
           <button
             type="button"
             onClick={handleDismiss}
-            className="rounded-xl bg-gray-100 dark:bg-gray-700 px-3 py-2 text-sm text-gray-500 dark:text-gray-400 active:scale-95 transition-transform"
+            className="rounded-xl bg-track px-3 py-2 text-sm text-muted active:scale-95 transition-transform"
             aria-label="닫기"
           >
             ✕

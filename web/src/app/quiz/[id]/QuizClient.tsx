@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { Card } from '@/components/ui/Card';
 import { StateCard } from '@/components/ui/StateCard';
@@ -51,8 +51,9 @@ export default function QuizClient() {
   const [sessionMissing, setSessionMissing] = useState(false);
   const [qIdx, setQIdx] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
-  // 답을 확인한 직후, 다음 문제로 자동으로 넘어가기 전까지 true
+  // 답을 확인한 직후 잠깐 true. 정답은 자동으로 넘어가고, 오답은 해설을 읽고 "다음"을 눌러야 넘어간다.
   const [advancing, setAdvancing] = useState(false);
+  const feedbackRef = useRef<HTMLDivElement>(null);
   const [hintUsed, setHintUsed] = useState(false);
   const [hintEliminated, setHintEliminated] = useState<string[]>([]);
   const [sparkleKey, setSparkleKey] = useState(0);
@@ -198,6 +199,10 @@ export default function QuizClient() {
   const picked = past?.chosenId ?? chosen;
   // 마지막 문제 뒤에 재출제할 오답이 남아 있으면 아직 끝이 아니다
   const done = questions.length > 0 && qIdx >= questions.length && !pendingRetry.some((r) => r.dueAt === qIdx);
+  // 오답 해설이 하단 버튼에 가려지는 작은 화면에서는 보이는 만큼만 스크롤한다 (여백은 scroll-mb)
+  useEffect(() => {
+    if (past && !past.correct) feedbackRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [past]);
   const hintCandidates = useMemo(() => {
     if (!q) return [] as string[];
     return q.options
@@ -283,15 +288,15 @@ export default function QuizClient() {
       <main className="mx-auto min-h-[100svh] max-w-md p-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))]">
         <Card className="p-4">
           <div className="animate-pulse">
-            <div className="h-6 w-24 rounded-full bg-gray-200" />
-            <div className="mt-3 h-7 w-3/4 rounded bg-gray-200" />
+            <div className="h-6 w-24 rounded-full bg-track" />
+            <div className="mt-3 h-7 w-3/4 rounded bg-track" />
             <div className="mt-4 space-y-2">
-              <div className="h-14 rounded-2xl bg-gray-200" />
-              <div className="h-14 rounded-2xl bg-gray-200" />
-              <div className="h-14 rounded-2xl bg-gray-200" />
-              <div className="h-14 rounded-2xl bg-gray-200" />
+              <div className="h-14 rounded-2xl bg-track" />
+              <div className="h-14 rounded-2xl bg-track" />
+              <div className="h-14 rounded-2xl bg-track" />
+              <div className="h-14 rounded-2xl bg-track" />
             </div>
-            <div className="mt-3 h-16 rounded-2xl bg-gray-100" />
+            <div className="mt-3 h-16 rounded-2xl bg-track" />
           </div>
         </Card>
       </main>
@@ -336,7 +341,7 @@ export default function QuizClient() {
   return (
     <main className="mx-auto min-h-[100svh] max-w-md p-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))]">
       <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-blue-700 underline" href="/">
+        <Link className="text-sm text-link underline" href="/">
           ← 홈
         </Link>
         <div className="text-sm" style={{ color: 'var(--muted)' }} data-testid="quiz-counter">
@@ -345,7 +350,7 @@ export default function QuizClient() {
       </div>
 
       <div className="mb-3">
-        <div className="h-2 w-full rounded-full bg-white/60">
+        <div className="h-2 w-full rounded-full bg-track">
           <div
             className="h-2 rounded-full"
             style={{
@@ -360,7 +365,7 @@ export default function QuizClient() {
         <div className="text-sm">
           <span
             className="inline-flex items-center gap-1 rounded-full px-3 py-1 font-extrabold"
-            style={{ background: 'rgba(14,165,233,0.12)', color: 'var(--text)' }}
+            style={{ background: 'var(--tint)', color: 'var(--text)' }}
           >
             {q.kind === 'trap' ? '🪤 함정' : q.kind === 'meaning' ? '💡 뜻' : '🔊 음'}
           </span>
@@ -377,15 +382,19 @@ export default function QuizClient() {
               <button
                 key={o.value}
                 disabled={!!past || eliminated}
+                aria-pressed={selected}
                 data-testid={`quiz-option-${oi + 1}`}
                 className={`focus-ring rounded-2xl border-2 px-4 py-4 text-left text-lg font-extrabold transition-colors ${
                   eliminated ? 'opacity-30 line-through' : 'disabled:opacity-100'
                 } ${
-                  selected ? 'border-blue-600 bg-blue-50 pop' : ''
-                } ${isCorrectOption ? 'border-green-600 bg-green-50' : ''} ${
-                  isWrongPicked ? 'border-red-600 bg-red-50' : ''
+                  isCorrectOption
+                    ? 'border-good-line bg-good'
+                    : isWrongPicked
+                      ? 'border-bad-line bg-bad'
+                      : selected
+                        ? 'border-pick-line bg-pick pop'
+                        : 'border-line'
                 }`}
-                style={{ borderColor: eliminated ? 'rgba(2,132,199,0.08)' : 'rgba(2,132,199,0.18)' }}
                 onClick={() => {
                   if (eliminated) return;
                   setChosen(o.value);
@@ -393,7 +402,9 @@ export default function QuizClient() {
               >
                 <div className="flex min-w-0 items-center justify-between gap-3">
                   <span className="min-w-0 flex-1 whitespace-normal break-words">{o.text}</span>
-                  {selected && !past && <span aria-hidden className="text-xl">✅</span>}
+                  {selected && !past && (
+                    <span className="shrink-0 rounded-full border-2 border-pick-line px-2 py-0.5 text-xs text-pick-text">선택</span>
+                  )}
                   {isCorrectOption && <span aria-hidden className="text-xl">✅</span>}
                   {isWrongPicked && <span aria-hidden className="text-xl">❌</span>}
                 </div>
@@ -402,7 +413,7 @@ export default function QuizClient() {
           })}
         </div>
 
-        <div className="mt-3 min-h-[6.5rem]">
+        <div ref={feedbackRef} className="mt-3 min-h-[6.5rem] scroll-mb-[calc(7.5rem+env(safe-area-inset-bottom))]" data-testid="quiz-feedback">
           {past ? (
             <InstantFeedback
               tone={past.correct ? 'correct' : 'wrong'}
@@ -474,7 +485,7 @@ export default function QuizClient() {
 
       {/* bottom bar */}
       <div className="fixed inset-x-0 bottom-0 mx-auto max-w-md p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-        <Card className="flex gap-2 p-3">
+        <Card className="flex gap-2 p-3" data-testid="quiz-actions">
           <button
             className="btn btn-ghost focus-ring flex-1"
             data-testid="quiz-prev"
@@ -543,8 +554,8 @@ export default function QuizClient() {
               window.setTimeout(() => {
                 setAdvancing(false);
                 setChosen(null);
-                setQIdx((i) => i + 1);
-              }, isCorrect ? 650 : 800);
+                if (isCorrect) setQIdx((i) => i + 1);
+              }, 650);
             }}
           >
             {past && !advancing ? '다음' : '확인'}

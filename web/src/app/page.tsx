@@ -209,19 +209,19 @@ export default function HomePage() {
         </div>
 
         <div className="mt-2 flex flex-wrap items-center gap-2 text-xs" style={{ color: 'var(--muted)' }}>
-          <span className="rounded-full bg-white/55 px-2 py-1">⭐ Lv.{xp.level}</span>
-          <span className="rounded-full bg-white/55 px-2 py-1">🔥 연속 {streak.count}일</span>
-          <span className="rounded-full bg-white/55 px-2 py-1">🎯 목표 {dailyCount}자</span>
-          <span className="rounded-full bg-white/55 px-2 py-1">🔁 복습 {reviewInfo.totalDue}개</span>
+          <span className="rounded-full bg-panel px-2 py-1">⭐ Lv.{xp.level}</span>
+          <span className="rounded-full bg-panel px-2 py-1">🔥 연속 {streak.count}일</span>
+          <span className="rounded-full bg-panel px-2 py-1">🎯 목표 {dailyCount}자</span>
+          <span className="rounded-full bg-panel px-2 py-1">🔁 복습 {reviewInfo.totalDue}개</span>
           {examBadges.length > 0 && (
-            <span className="rounded-full px-2 py-1" style={{ background: 'rgba(251,191,36,0.2)', color: '#b45309' }}>
+            <span className="rounded-full px-2 py-1" style={{ background: 'var(--warn)', color: 'var(--warn-text)' }}>
               🏅 {examBadges.length}급수
             </span>
           )}
         </div>
 
         {greeting && (
-          <div className="mt-2 text-xs font-semibold" style={{ color: 'var(--primary)' }}>
+          <div className="mt-2 text-xs font-semibold" style={{ color: 'var(--accent-text)' }}>
             {greeting}
           </div>
         )}
@@ -340,7 +340,7 @@ export default function HomePage() {
               </div>
               <select
                 className="focus-ring rounded-2xl border-2 px-3 py-2 font-extrabold"
-                style={{ borderColor: 'rgba(2,132,199,0.18)', background: 'rgba(255,255,255,0.8)' }}
+                style={{ borderColor: 'var(--line)', background: 'var(--panel-strong)' }}
                 value={dailyCount}
                 onChange={(e) => setDailyCount(Number(e.target.value) as 5 | 10 | 15)}
               >
@@ -387,13 +387,13 @@ export default function HomePage() {
       )}
 
       <div className="mt-4 flex justify-between text-sm">
-        <Link className="text-blue-700 underline" href="/progress">
+        <Link className="text-link underline" href="/progress">
           진도 보기
         </Link>
-        <Link className="font-extrabold underline" href="/exam" style={{ color: 'var(--primary)' }}>
+        <Link className="font-extrabold underline" href="/exam" style={{ color: 'var(--accent-text)' }}>
           🏆 급수 도전
         </Link>
-        <Link className="text-blue-700 underline" href="/about">
+        <Link className="text-link underline" href="/about">
           안내
         </Link>
       </div>
@@ -408,7 +408,7 @@ export default function HomePage() {
           {badgeModal && (
             <div className="text-sm">
               상태:{' '}
-              <span className={badgeModal.achieved ? 'font-extrabold text-green-700' : 'font-extrabold text-gray-600'}>
+              <span className={badgeModal.achieved ? 'font-extrabold text-good-text' : 'font-extrabold text-muted'}>
                 {badgeModal.achieved ? '달성!' : '아직 미달성'}
               </span>
             </div>
@@ -417,7 +417,7 @@ export default function HomePage() {
       </Modal>
 
       {/* 하단 고정 CTA — 엄지 영역 */}
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t" style={{ background: 'rgba(240,249,255,0.94)', borderColor: 'rgba(2,132,199,0.12)' }}>
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t" style={{ background: 'var(--bar)', borderColor: 'var(--line)' }}>
         <div className="mx-auto w-full max-w-md p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
           <Link
             href={todayMission.href}
@@ -463,7 +463,7 @@ function GradeCard(props: {
       <div className="mt-2 text-sm" style={{ color: 'var(--muted)' }}>
         마스터 {mastered}/{total}
       </div>
-      <div className="mt-2 h-2 w-full rounded bg-gray-200">
+      <div className="mt-2 h-2 w-full rounded bg-track">
         <div
           className="h-2 rounded"
           style={{ width: `${pct}%`, background: 'linear-gradient(180deg, var(--primary), var(--primary-600))' }}

@@ -100,8 +100,8 @@ export default function OnboardingPage() {
       </header>
 
       {error && (
-        <Card className="mb-3 p-3" style={{ borderColor: 'rgba(220,38,38,0.25)' }}>
-          <div className="text-sm font-extrabold" style={{ color: 'rgb(185,28,28)' }}>
+        <Card className="mb-3 p-3" style={{ borderColor: 'var(--bad-line)' }}>
+          <div className="text-sm font-extrabold" style={{ color: 'var(--bad-text)' }}>
             {error}
           </div>
           <div className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>
@@ -122,7 +122,7 @@ export default function OnboardingPage() {
 
           <input
             className="focus-ring mt-3 w-full rounded-2xl border-2 px-3 py-3 text-base font-extrabold"
-            style={{ borderColor: 'rgba(2,132,199,0.18)', background: 'rgba(255,255,255,0.85)' }}
+            style={{ borderColor: 'var(--line)', background: 'var(--panel-strong)' }}
             value={nickname}
             onChange={(e) => setNickname(e.target.value)}
             placeholder="여기에 적어줘"
@@ -197,7 +197,7 @@ export default function OnboardingPage() {
             3/4
           </div>
           <div className="mt-2 text-lg font-extrabold">{diag.prompt}</div>
-          <div className="mt-3 flex items-center justify-center rounded-2xl border-2 py-6" style={{ borderColor: 'rgba(2,132,199,0.18)' }}>
+          <div className="mt-3 flex items-center justify-center rounded-2xl border-2 py-6" style={{ borderColor: 'var(--line)' }}>
             <div className="text-5xl font-extrabold">{diag.hanja}</div>
           </div>
 
@@ -272,7 +272,7 @@ export default function OnboardingPage() {
           </div>
 
           <div className="mt-4 text-center text-xs" style={{ color: 'var(--muted)' }}>
-            <Link className="text-blue-700 underline" href="/">
+            <Link className="text-link underline" href="/">
               홈으로 돌아가기
             </Link>
           </div>

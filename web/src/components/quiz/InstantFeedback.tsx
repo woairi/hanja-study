@@ -30,7 +30,7 @@ export function InstantFeedback({
   return (
     <div
       className={`rounded-2xl px-3 py-2 text-sm font-bold ${
-        isCorrect ? 'bg-green-50 text-green-800' : 'bg-red-50 text-red-800'
+        isCorrect ? 'bg-good text-good-text' : 'bg-bad text-bad-text'
       }`}
       aria-live="polite"
     >

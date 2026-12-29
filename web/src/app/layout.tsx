@@ -4,6 +4,7 @@ import "./globals.css";
 import OfflineBanner from "@/components/OfflineBanner";
 import InstallBanner from "@/components/InstallBanner";
 import { ThemeScript } from "@/components/ThemeScript";
+import { ThemeSync } from "@/components/ThemeSync";
 import { SerwistProvider } from "./serwist-provider";
 
 const geistSans = Geist({
@@ -69,6 +70,7 @@ export default function RootLayout({
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <SerwistProvider swUrl="/serwist/sw.js">
+          <ThemeSync />
           <OfflineBanner />
           {children}
           <InstallBanner />

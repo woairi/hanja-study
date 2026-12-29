@@ -59,12 +59,12 @@ export default function AboutPage() {
   return (
     <main className="mx-auto max-w-md p-4">
       <h1 className="text-xl font-extrabold">안내</h1>
-      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-gray-700">
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted">
         <li>어문회 급수(8급~4급, 7급Ⅱ/6급Ⅱ/4급Ⅱ 포함) 기준으로 학습합니다.</li>
         <li>학습 기록은 로그인 없이 이 기기(브라우저)에 저장됩니다.</li>
         <li>퀴즈의 20%는 비슷한 한자를 구분하는 함정문제입니다.</li>
       </ul>
-      <p className="mt-4 text-sm text-gray-600">(MVP) 쓰기/획순은 추후 추가할 수 있어요.</p>
+      <p className="mt-4 text-sm text-muted">(MVP) 쓰기/획순은 추후 추가할 수 있어요.</p>
 
       {telemetryOn && (
         <section className="card mt-4 p-4">
@@ -81,7 +81,7 @@ export default function AboutPage() {
             </button>
           </div>
 
-          <div className="mt-3 rounded-2xl bg-white/70 px-3 py-2 text-sm">
+          <div className="mt-3 rounded-2xl bg-panel px-3 py-2 text-sm">
             <div className="font-extrabold">요약</div>
             <div className="mt-1" style={{ color: 'var(--muted)' }}>
               홈 메인 클릭: <span className="font-extrabold">{tel.counts.home_primary_click || 0}</span> · 학습 완료:{' '}
@@ -135,7 +135,7 @@ export default function AboutPage() {
                 }
 
                 return (
-                  <div key={k} className="rounded-2xl bg-white/70 px-3 py-2">
+                  <div key={k} className="rounded-2xl bg-panel px-3 py-2">
                     <div className="flex items-center justify-between gap-3">
                       <div className="font-extrabold">{label[k] || k}</div>
                       <div className="font-extrabold">{v}</div>
@@ -163,7 +163,7 @@ export default function AboutPage() {
       )}
 
       <div className="mt-6">
-        <Link className="text-blue-700 underline" href="/">
+        <Link className="text-link underline" href="/">
           ← 홈
         </Link>
       </div>

@@ -158,7 +158,7 @@ export default function ExamResultContent() {
   if (!payload) {
     return (
       <main className="mx-auto max-w-md p-4 text-center">
-        <Link href="/exam" className="text-sm text-blue-700 underline">← 급수 도전</Link>
+        <Link href="/exam" className="text-sm text-link underline">← 급수 도전</Link>
         <div className="mt-8 text-sm" style={{ color: 'var(--muted)' }}>
           결과를 찾을 수 없어. 다시 도전해보자!
         </div>
@@ -169,7 +169,7 @@ export default function ExamResultContent() {
   return (
     <main className="mx-auto max-w-md p-4 pb-[calc(5rem+env(safe-area-inset-bottom))]">
       <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-blue-700 underline" href="/exam">← 급수 도전</Link>
+        <Link className="text-sm text-link underline" href="/exam">← 급수 도전</Link>
         <div className="text-sm" style={{ color: 'var(--muted)' }}>결과</div>
       </div>
 
@@ -181,15 +181,15 @@ export default function ExamResultContent() {
         </p>
 
         <div className="mt-4 grid grid-cols-3 gap-2 text-left">
-          <div className="rounded-2xl bg-white/70 px-3 py-3">
+          <div className="rounded-2xl bg-panel px-3 py-3">
             <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>점수</div>
             <div className="mt-1 text-lg font-extrabold">{payload.score}<span className="text-xs" style={{ color: 'var(--muted)' }}> / {payload.total}</span></div>
           </div>
-          <div className="rounded-2xl bg-white/70 px-3 py-3">
+          <div className="rounded-2xl bg-panel px-3 py-3">
             <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>정답률</div>
             <div className="mt-1 text-lg font-extrabold">{pct}%</div>
           </div>
-          <div className="rounded-2xl bg-white/70 px-3 py-3">
+          <div className="rounded-2xl bg-panel px-3 py-3">
             <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>합격선</div>
             <div className="mt-1 text-lg font-extrabold">70%</div>
           </div>
@@ -206,7 +206,7 @@ export default function ExamResultContent() {
             {typeChartData.map((d) => (
               <div key={d.label} className="flex items-center justify-between text-xs">
                 <span>{d.label}</span>
-                <span className="font-extrabold" style={{ color: d.value >= 70 ? 'var(--success, #22c55e)' : 'var(--danger, #ef4444)' }}>{d.value}%</span>
+                <span className="font-extrabold" style={{ color: d.value >= 70 ? 'var(--good-text)' : 'var(--bad-text)' }}>{d.value}%</span>
               </div>
             ))}
           </div>
@@ -218,7 +218,7 @@ export default function ExamResultContent() {
           <div className="text-sm font-extrabold">오답 노트</div>
           <div className="mt-2 space-y-2">
             {wrongItems.map((k) => (
-              <div key={k.id} className="flex items-center gap-3 rounded-xl bg-white/70 px-3 py-2">
+              <div key={k.id} className="flex items-center gap-3 rounded-xl bg-panel px-3 py-2">
                 <span className="text-xl font-extrabold">{k.hanja}</span>
                 <div className="min-w-0 flex-1">
                   <div className="text-xs" style={{ color: 'var(--muted)' }}>{k.meaning} · {k.reading}</div>
@@ -240,7 +240,7 @@ export default function ExamResultContent() {
       {/* 숨겨진 canvas */}
       <canvas ref={canvasRef} className="hidden" />
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t" style={{ background: 'rgba(240,249,255,0.94)', borderColor: 'rgba(2,132,199,0.12)' }}>
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t" style={{ background: 'var(--bar)', borderColor: 'var(--line)' }}>
         <div className="mx-auto flex w-full max-w-md gap-2 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
           <Link href={`/exam/session?grade=${encodeURIComponent(grade)}&mode=quick`} className="btn btn-primary focus-ring inline-flex flex-1 items-center justify-center">다시 도전 🔄</Link>
           <button onClick={drawAndShare} className="btn btn-ghost focus-ring inline-flex flex-1 items-center justify-center">
@@ -263,7 +263,7 @@ function XpCard({ score, passed }: { score: number; passed: boolean }) {
     <Card className="mt-3 p-4">
       <div className="text-sm font-extrabold">⭐ 경험치</div>
       <div className="mt-2 flex items-center gap-3">
-        <div className="text-2xl font-extrabold" style={{ color: 'var(--primary)' }}>+{earnedXp} XP</div>
+        <div className="text-2xl font-extrabold" style={{ color: 'var(--accent-text)' }}>+{earnedXp} XP</div>
         <div className="text-xs" style={{ color: 'var(--muted)' }}>
           {passed && '🎖️ 합격 보너스 +30 '}
         </div>
@@ -273,7 +273,7 @@ function XpCard({ score, passed }: { score: number; passed: boolean }) {
           <span className="font-extrabold">Lv.{xp.level}</span>
           <span style={{ color: 'var(--muted)' }}>{xp.current}/{xp.needed} XP</span>
         </div>
-        <div className="mt-1 h-2 w-full rounded bg-gray-200">
+        <div className="mt-1 h-2 w-full rounded bg-track">
           <div className="h-2 rounded transition-all" style={{ width: `${xp.pct}%`, background: 'linear-gradient(90deg, #fbbf24, #f59e0b)' }} />
         </div>
       </div>
@@ -282,7 +282,7 @@ function XpCard({ score, passed }: { score: number; passed: boolean }) {
           <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>획득 뱃지</div>
           <div className="mt-1 flex flex-wrap gap-1">
             {badges.map((b) => (
-              <span key={b} className="rounded-lg px-2 py-1 text-xs font-extrabold" style={{ background: 'rgba(251,191,36,0.2)', color: '#b45309' }}>
+              <span key={b} className="rounded-lg px-2 py-1 text-xs font-extrabold" style={{ background: 'var(--warn)', color: 'var(--warn-text)' }}>
                 🏅 {b}
               </span>
             ))}

@@ -58,8 +58,10 @@ test.describe("시나리오 4: 퀴즈 완료 → 결과 화면", () => {
       await option1.click();
       const confirm = page.getByTestId("quiz-confirm");
       await confirm.click();
-      // 피드백 전환 대기
+      // 정답은 자동으로 넘어가고, 오답은 "다음"을 눌러야 넘어간다
       await page.waitForTimeout(1200);
+      const next = page.getByRole("button", { name: "다음", exact: true });
+      if (await next.isVisible()) await next.click();
     }
 
     // 결과 화면 도달 확인

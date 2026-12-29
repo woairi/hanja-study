@@ -121,7 +121,7 @@ export default function ResultClient() {
     return (
       <main className="mx-auto min-h-[100svh] max-w-md p-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))]">
         <div className="mb-3 flex items-center justify-between">
-          <Link className="text-sm text-blue-700 underline" href="/">
+          <Link className="text-sm text-link underline" href="/">
             ← 홈
           </Link>
           <div className="text-sm" style={{ color: 'var(--muted)' }}>
@@ -164,7 +164,7 @@ export default function ResultClient() {
   return (
     <main className="mx-auto min-h-[100svh] max-w-md p-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))]">
       <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-blue-700 underline" href="/">
+        <Link className="text-sm text-link underline" href="/">
           ← 홈
         </Link>
         <div className="text-sm" style={{ color: 'var(--muted)' }}>
@@ -180,7 +180,7 @@ export default function ResultClient() {
         </p>
 
         <div className="mt-4 grid grid-cols-3 gap-2 text-left">
-          <div className="rounded-2xl bg-white/70 px-3 py-3">
+          <div className="rounded-2xl bg-panel px-3 py-3">
             <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>
               점수
             </div>
@@ -191,13 +191,13 @@ export default function ResultClient() {
               </span>
             </div>
           </div>
-          <div className="rounded-2xl bg-white/70 px-3 py-3">
+          <div className="rounded-2xl bg-panel px-3 py-3">
             <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>
               정답률
             </div>
             <div className="mt-1 text-lg font-extrabold">{pct(accuracy)}</div>
           </div>
-          <div className="rounded-2xl bg-white/70 px-3 py-3">
+          <div className="rounded-2xl bg-panel px-3 py-3">
             <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>
               획득 XP
             </div>
@@ -205,7 +205,7 @@ export default function ResultClient() {
           </div>
         </div>
 
-        <div className="mt-4 rounded-2xl bg-white/70 px-4 py-3 text-left text-sm">
+        <div className="mt-4 rounded-2xl bg-panel px-4 py-3 text-left text-sm">
           <div className="font-extrabold">오늘의 성과</div>
           <div className="mt-1" style={{ color: 'var(--muted)' }}>
             🔥 연속 {streakCount}일
@@ -214,7 +214,7 @@ export default function ResultClient() {
             {nextBadgeHint}
           </div>
           {previousComparison && (
-            <div className="mt-1 font-extrabold" style={{ color: 'var(--primary)' }}>
+            <div className="mt-1 font-extrabold" style={{ color: 'var(--accent-text)' }}>
               {previousComparison}
             </div>
           )}
@@ -248,9 +248,8 @@ export default function ResultClient() {
                 <button
                   key={k.id}
                   className={`focus-ring w-full rounded-2xl border-2 px-4 py-4 text-left transition-colors ${
-                    active ? 'border-blue-600 bg-blue-50' : 'bg-white/70'
+                    active ? 'border-pick-line bg-pick' : 'border-line bg-panel'
                   }`}
-                  style={{ borderColor: active ? 'rgba(37,99,235,0.45)' : 'rgba(2,132,199,0.16)' }}
                   onClick={() => {
                     setSelectedWrongId(k.id);
                     logEvent('quiz_wrong_tap', { grade, kanjiId: k.id });
@@ -284,7 +283,7 @@ export default function ResultClient() {
                 </div>
 
                 {selectedItem.exampleWord ? (
-                  <div className="mt-2 rounded-2xl bg-white/70 px-3 py-3 text-sm">
+                  <div className="mt-2 rounded-2xl bg-panel px-3 py-3 text-sm">
                     <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>
                       예문
                     </div>
@@ -307,7 +306,7 @@ export default function ResultClient() {
                   if (!detail) return null;
                   const reasonLabel = { reading: '🔊 음 혼동', meaning: '📖 뜻 혼동', shape: '👁️ 형태 혼동', unknown: '💡' }[detail.reason];
                   return (
-                    <div className="mt-2 rounded-xl px-3 py-2 text-xs" style={{ background: 'rgba(251, 191, 36, 0.12)' }}>
+                    <div className="mt-2 rounded-xl px-3 py-2 text-xs" style={{ background: 'var(--warn)' }}>
                       <span className="font-extrabold">{reasonLabel}</span>
                       <div className="mt-1" style={{ color: 'var(--muted)' }}>
                         {wrongReasonCoaching(detail.reason)}
@@ -339,7 +338,7 @@ export default function ResultClient() {
         정답/오답은 자동으로 복습 일정에 반영돼.
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t" style={{ background: 'rgba(240,249,255,0.94)', borderColor: 'rgba(2,132,199,0.12)' }}>
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t" style={{ background: 'var(--bar)', borderColor: 'var(--line)' }}>
         <div className="mx-auto w-full max-w-md p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
           <Link
             className="btn btn-primary focus-ring inline-flex w-full items-center justify-center"

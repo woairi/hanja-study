@@ -29,10 +29,10 @@ export default function ExamHomePage() {
   return (
     <main className="mx-auto max-w-md p-4 pb-[calc(5rem+env(safe-area-inset-bottom))]">
       <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-blue-700 underline" href="/">
+        <Link className="text-sm text-link underline" href="/">
           ← 홈
         </Link>
-        <Link className="text-sm text-blue-700 underline" href="/exam/history">
+        <Link className="text-sm text-link underline" href="/exam/history">
           📋 이력
         </Link>
       </div>
@@ -53,7 +53,7 @@ export default function ExamHomePage() {
                 grade === g ? 'text-white' : ''
               }`}
               style={{
-                background: grade === g ? 'var(--primary)' : 'rgba(255,255,255,0.7)',
+                background: grade === g ? 'var(--fill)' : 'var(--panel-strong)',
                 color: grade === g ? 'white' : 'var(--text)',
               }}
               onClick={() => setGrade(g)}
@@ -82,7 +82,7 @@ export default function ExamHomePage() {
                 mode === opt.value ? 'ring-2' : ''
               }`}
               style={{
-                background: mode === opt.value ? 'rgba(2,132,199,0.08)' : 'rgba(255,255,255,0.7)',
+                background: mode === opt.value ? 'var(--tint)' : 'var(--panel-strong)',
               }}
               onClick={() => setMode(opt.value)}
             >
@@ -110,7 +110,7 @@ export default function ExamHomePage() {
                   typeFilter === t ? 'text-white' : ''
                 }`}
                 style={{
-                  background: typeFilter === t ? 'var(--primary)' : 'rgba(255,255,255,0.7)',
+                  background: typeFilter === t ? 'var(--fill)' : 'var(--panel-strong)',
                   color: typeFilter === t ? 'white' : 'var(--text)',
                 }}
                 onClick={() => setTypeFilter(t)}
@@ -130,7 +130,7 @@ export default function ExamHomePage() {
       </Card>
 
       {/* 하단 CTA */}
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t" style={{ background: 'rgba(240,249,255,0.94)', borderColor: 'rgba(2,132,199,0.12)' }}>
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t" style={{ background: 'var(--bar)', borderColor: 'var(--line)' }}>
         <div className="mx-auto w-full max-w-md p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
           <Link
             href={href}

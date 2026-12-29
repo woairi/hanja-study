@@ -85,6 +85,13 @@ export default function ExamSessionClient() {
     router.replace(`/exam/result?grade=${encodeURIComponent(grade)}`);
   }, [done, answers, grade, mode, router]);
 
+  const goNext = useCallback(() => {
+    setFeedback(null);
+    setChosen(null);
+    setLocked(false);
+    setQIdx((i) => i + 1);
+  }, []);
+
   const handleAnswer = useCallback((value: string) => {
     if (!q || locked) return;
     setChosen(value);
@@ -95,13 +102,9 @@ export default function ExamSessionClient() {
     setAnswers((a) => [...a, { qid: q.id, correct: isCorrect, kanjiId: q.kanjiId, type: q.type, chosen: value }]);
     commitResult(isCorrect, q.kanjiId);
 
-    setTimeout(() => {
-      setFeedback(null);
-      setChosen(null);
-      setLocked(false);
-      setQIdx((i) => i + 1);
-    }, isCorrect ? 500 : 800);
-  }, [q, locked, commitResult]);
+    // 오답은 정답을 읽고 "다음"을 눌러야 넘어간다
+    if (isCorrect) setTimeout(goNext, 500);
+  }, [q, locked, commitResult, goNext]);
 
   /** 짝짓기 완료 핸들러 */
   const handleMatchComplete = useCallback((allCorrect: boolean) => {
@@ -127,10 +130,10 @@ export default function ExamSessionClient() {
     <main className="mx-auto max-w-md p-4">
       {/* 상단 진행바 */}
       <div className="mb-1 flex items-center justify-between text-xs" style={{ color: 'var(--muted)' }}>
-        <Link href="/exam" className="text-blue-700 underline">← 나가기</Link>
+        <Link href="/exam" className="text-link underline">← 나가기</Link>
         <span>{qIdx + 1} / {questions.length}</span>
       </div>
-      <div className="mb-4 h-2 w-full rounded bg-gray-200">
+      <div className="mb-4 h-2 w-full rounded bg-track">
         <div
           className="h-2 rounded transition-all"
           style={{ width: `${progress}%`, background: 'linear-gradient(90deg, var(--primary), var(--primary-600))' }}
@@ -138,7 +141,7 @@ export default function ExamSessionClient() {
       </div>
 
       {/* 유형 라벨 */}
-      <div className="mb-1 text-xs font-extrabold" style={{ color: 'var(--primary)' }}>
+      <div className="mb-1 text-xs font-extrabold" style={{ color: 'var(--accent-text)' }}>
         {examTypeLabel(q.type)}
       </div>
 
@@ -169,10 +172,10 @@ export default function ExamSessionClient() {
               const showCorrect = feedback && opt.value === feedback.answer;
               const showWrong = feedback && isChosen && !feedback.correct;
 
-              let bg = 'rgba(255,255,255,0.8)';
-              let border = 'rgba(2,132,199,0.16)';
-              if (showCorrect) { bg = 'rgba(34,197,94,0.15)'; border = 'rgba(34,197,94,0.5)'; }
-              if (showWrong) { bg = 'rgba(239,68,68,0.12)'; border = 'rgba(239,68,68,0.5)'; }
+              let bg = 'var(--panel-strong)';
+              let border = 'var(--line)';
+              if (showCorrect) { bg = 'var(--good)'; border = 'var(--good-line)'; }
+              if (showWrong) { bg = 'var(--bad)'; border = 'var(--bad-line)'; }
 
               return (
                 <button
@@ -190,10 +193,15 @@ export default function ExamSessionClient() {
 
           {feedback && (
             <div className={`mt-3 rounded-xl px-4 py-2 text-center text-sm font-extrabold ${
-              feedback.correct ? 'text-green-700' : 'text-red-600'
-            }`} style={{ background: feedback.correct ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.08)' }}>
+              feedback.correct ? 'text-good-text' : 'text-bad-text'
+            }`} style={{ background: feedback.correct ? 'var(--good)' : 'var(--bad)' }}>
               {feedback.correct ? '정답! 🎉' : `오답 — 정답: ${feedback.answer}`}
             </div>
+          )}
+          {feedback && !feedback.correct && (
+            <button type="button" className="btn btn-primary focus-ring mt-3 w-full" data-testid="exam-next" onClick={goNext}>
+              다음
+            </button>
           )}
         </>
       )}
