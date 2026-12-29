@@ -158,7 +158,7 @@ export default function ExamResultContent() {
   if (!payload) {
     return (
       <main className="mx-auto max-w-md p-4 text-center">
-        <Link href="/exam" className="text-sm text-link underline">← 급수 도전</Link>
+        <Link href="/exam" className="tap text-link underline">← 급수 도전</Link>
         <div className="mt-8 text-sm" style={{ color: 'var(--muted)' }}>
           결과를 찾을 수 없어. 다시 도전해보자!
         </div>
@@ -169,7 +169,7 @@ export default function ExamResultContent() {
   return (
     <main className="mx-auto max-w-md p-4 pb-[calc(5rem+env(safe-area-inset-bottom))]">
       <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-link underline" href="/exam">← 급수 도전</Link>
+        <Link className="tap text-link underline" href="/exam">← 급수 도전</Link>
         <div className="text-sm" style={{ color: 'var(--muted)' }}>결과</div>
       </div>
 

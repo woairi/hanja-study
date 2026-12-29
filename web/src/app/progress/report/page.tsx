@@ -1,7 +1,8 @@
 'use client';
 
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import ClientOnly from '@/components/ClientOnly';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { GRADE_LABELS, ALL_KANJI, kanjiByGradeLabel, todayKey } from '@/lib/kanji';
@@ -9,11 +10,19 @@ import { periodSummary, getWeakTop, gradeStats } from '@/lib/learningSummary';
 import { loadState } from '@/lib/storage';
 
 export default function WeeklyReportPage() {
+  return (
+    <ClientOnly>
+      <WeeklyReport />
+    </ClientOnly>
+  );
+}
+
+function WeeklyReport() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [shared, setShared] = useState(false);
 
   const st = useMemo(() => loadState(), []);
-  const now = Date.now();
+  const [now] = useState(() => Date.now());
 
   const summary = useMemo(() => periodSummary(st.stats, now, 7), [st, now]);
   const weakTop = useMemo(() => getWeakTop(st.progress, 3), [st]);
@@ -67,7 +76,7 @@ export default function WeeklyReportPage() {
     // Stats boxes
     const stats = [
       { label: '학습일수', value: `${summary.studyDays}일`, emoji: '📅' },
-      { label: '풀은 문제', value: `${summary.answered}개`, emoji: '📝' },
+      { label: '푼 문제', value: `${summary.answered}개`, emoji: '📝' },
       { label: '정답률', value: summary.acc !== null ? `${summary.acc}%` : '—', emoji: '🎯' },
       { label: '연속 학습', value: `${st.streak.count}일`, emoji: '🔥' },
     ];
@@ -101,7 +110,7 @@ export default function WeeklyReportPage() {
       ctx.fillText('급수별 진도', 30, 200);
 
       gradeProgress.slice(0, 4).forEach((g, i) => {
-        const y = 215 + i * 28;
+        const y = 226 + i * 28;
         ctx.fillStyle = '#334155';
         ctx.font = '14px system-ui, sans-serif';
         ctx.fillText(`${g.label}`, 30, y);
@@ -153,6 +162,10 @@ export default function WeeklyReportPage() {
 
     return canvas;
   }, [nickname, summary, st, gradeProgress, weakTop, now]);
+
+  useEffect(() => {
+    drawReport();
+  }, [drawReport]);
 
   const handleShare = useCallback(async () => {
     const canvas = drawReport();
@@ -206,24 +219,19 @@ export default function WeeklyReportPage() {
 
   return (
     <main className="mx-auto max-w-md p-4">
-      <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-link underline" href="/progress">
-          ← 진도
-        </Link>
-        <div className="text-sm" style={{ color: 'var(--muted)' }}>
-          주간 리포트
-        </div>
-      </div>
+      <Link className="tap text-link underline" href="/parents">
+        ← 보호자 화면
+      </Link>
 
       <Card className="p-4 text-center">
-        <h1 className="text-xl font-extrabold">📊 주간 리포트</h1>
+        <h1 className="text-2xl font-extrabold">주간 리포트</h1>
         <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
-          이번 주 학습 현황을 이미지로 저장하거나 공유할 수 있어!
+          이번 주 학습을 그림으로 저장하거나 공유할 수 있습니다.
         </p>
 
         <canvas
           ref={canvasRef}
-          className="mx-auto mt-4 w-full max-w-[300px] rounded-xl"
+          className="mx-auto mt-4 w-full rounded-xl" role="img" aria-label="아래 요약과 같은 내용의 주간 리포트 그림"
           style={{ aspectRatio: '3/2' }}
         />
 
@@ -241,7 +249,7 @@ export default function WeeklyReportPage() {
         <div className="text-sm font-extrabold">이번 주 요약</div>
         <div className="mt-2 grid grid-cols-2 gap-2 text-sm">
           <div>📅 학습일수: <span className="font-extrabold">{summary.studyDays}일</span></div>
-          <div>📝 풀은 문제: <span className="font-extrabold">{summary.answered}개</span></div>
+          <div>📝 푼 문제: <span className="font-extrabold">{summary.answered}개</span></div>
           <div>🎯 정답률: <span className="font-extrabold">{summary.acc !== null ? `${summary.acc}%` : '—'}</span></div>
           <div>🔥 연속 학습: <span className="font-extrabold">{st.streak.count}일</span></div>
         </div>

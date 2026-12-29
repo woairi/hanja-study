@@ -1,653 +1,227 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
-import Toast from '@/components/Toast';
+import { useMemo, useState } from 'react';
+import ClientOnly from '@/components/ClientOnly';
+import Modal from '@/components/Modal';
+import StickerBadge, { type Badge } from '@/components/StickerBadge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { MiniBarChart } from '@/components/ui/MiniBarChart';
 import { StateCard } from '@/components/ui/StateCard';
-import { ALL_KANJI, GRADE_LABELS, kanjiByGradeLabel } from '@/lib/kanji';
-import { isDue } from '@/lib/learningSummary';
+import { GRADE_LABELS, kanjiByGradeLabel, todayKey } from '@/lib/kanji';
+import { getWeakTop, gradeStats, periodSummary, reviewTarget } from '@/lib/learningSummary';
 import { loadState } from '@/lib/storage';
 import type { AppState, GradeLabel } from '@/lib/types';
 
-const LEGACY_HINT_DISMISSED_KEY = 'hanja-study:progress:legacyHintDismissed:v1';
-
 export default function ProgressPage() {
-  const router = useRouter();
+  return (
+    <ClientOnly>
+      <Progress />
+    </ClientOnly>
+  );
+}
 
-  const [now, setNow] = useState(Date.now());
-  const [toast, setToast] = useState<string | null>(null);
-  const [period, setPeriod] = useState<'week' | 'month'>('week');
-  const [legacyHintDismissed, setLegacyHintDismissed] = useState(false);
-  const [forceLegacy, setForceLegacy] = useState(false);
+function Progress() {
+  const [st] = useState(loadState);
+  const [now] = useState(() => Date.now());
+  const [days, setDays] = useState<7 | 30>(7);
 
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 10_000);
-    return () => clearInterval(t);
-  }, []);
-
-  useEffect(() => {
-    const raw = window.localStorage.getItem(LEGACY_HINT_DISMISSED_KEY);
-    setLegacyHintDismissed(raw === '1');
-
-    const qs = new URLSearchParams(window.location.search);
-    setForceLegacy(qs.get('legacy') === '1');
-  }, []);
-
-  const st = useMemo(() => loadState(), [now]);
-
-  const summary = useMemo(() => {
-    const days = period === 'week' ? 7 : 30;
-
-    // Build YYYY-MM-DD keys for the last N days (including today).
-    const keys: string[] = [];
-    const d = new Date(now);
-    for (let i = 0; i < days; i++) {
-      const x = new Date(d);
-      x.setDate(d.getDate() - i);
-      const yyyy = x.getFullYear();
-      const mm = String(x.getMonth() + 1).padStart(2, '0');
-      const dd = String(x.getDate()).padStart(2, '0');
-      keys.push(`${yyyy}-${mm}-${dd}`);
-    }
-
-    let answered = 0;
-    let correct = 0;
-    let wrong = 0;
-    let studyDays = 0;
-
-    for (const k of keys) {
-      const day = st.stats.daily?.[k];
-      if (!day) continue;
-      answered += day.answered || 0;
-      correct += day.correct || 0;
-      wrong += day.wrong || 0;
-      if ((day.answered || 0) > 0) studyDays += 1;
-    }
-
-    const acc = answered > 0 ? Math.round((correct / answered) * 100) : null;
-
-    const quizAnsweredAllTime = st.stats?.quizAnswered || 0;
-    const dailyKeys = Object.keys(st.stats.daily || {});
-    const hasDaily = dailyKeys.length > 0;
-
-    return {
-      days,
-      studyDays,
-      answered,
-      correct,
-      wrong,
-      acc,
-      quizAnsweredAllTime,
-      hasDaily,
-      isEmpty: quizAnsweredAllTime === 0 && dailyKeys.length === 0,
-      isLegacyNoDaily: quizAnsweredAllTime > 0 && !hasDaily,
-    };
-  }, [now, period, st]);
-
-  // 일별 학습량 차트 데이터
-  const chartData = useMemo(() => {
-    const days = period === 'week' ? 7 : 30;
-    const d = new Date(now);
-    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const result = [];
-    for (let i = days - 1; i >= 0; i--) {
-      const x = new Date(d);
-      x.setDate(d.getDate() - i);
-      const key = `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
-      const day = st.stats.daily?.[key];
-      const label = period === 'week'
-        ? ['일', '월', '화', '수', '목', '금', '토'][x.getDay()]
-        : `${x.getDate()}`;
-      result.push({
-        label,
-        value: day?.answered || 0,
-        highlight: key === today,
-      });
-    }
-    return result;
-  }, [now, period, st]);
-
-  // 일별 정답률 차트 데이터
-  const accChartData = useMemo(() => {
-    const days = period === 'week' ? 7 : 30;
-    const d = new Date(now);
-    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const result = [];
-    for (let i = days - 1; i >= 0; i--) {
-      const x = new Date(d);
-      x.setDate(d.getDate() - i);
-      const key = `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
-      const day = st.stats.daily?.[key];
-      const answered = day?.answered || 0;
-      const correct = day?.correct || 0;
-      const label = period === 'week'
-        ? ['일', '월', '화', '수', '목', '금', '토'][x.getDay()]
-        : `${x.getDate()}`;
-      result.push({
-        label,
-        value: answered > 0 ? Math.round((correct / answered) * 100) : 0,
-        highlight: key === today,
-      });
-    }
-    return result;
-  }, [now, period, st]);
-
-  useEffect(() => {
-    if (!summary.isLegacyNoDaily) return;
-    if (!legacyHintDismissed) return;
-    if (forceLegacy) return;
-    router.replace('/');
-  }, [summary.isLegacyNoDaily, legacyHintDismissed, forceLegacy, router]);
-
-  const rows = useMemo(() => {
-    return GRADE_LABELS.map((label) => {
-      const items = kanjiByGradeLabel(label);
-      const mastered = items.filter((k) => st.progress[k.id]?.mastered).length;
-      const due = items.filter((k) => {
-        const p = st.progress[k.id];
-        return isDue(p, now);
-      }).length;
-      const seen = items.filter((k) => !!st.progress[k.id]).length;
-      return { label, total: items.length, seen, mastered, due };
-    });
-  }, [now, st]);
-
-  const weak = useMemo(() => {
-    return Object.entries(st.progress)
-      .map(([id, p]) => ({ id, score: (p.wrong + 1) / (p.correct + 1), wrong: p.wrong, correct: p.correct }))
-      .filter((w) => w.wrong + w.correct > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 10);
-  }, [now, st]);
-
-  const dueTop = useMemo(() => {
-    return Object.entries(st.progress)
-      .map(([id, p]) => ({ id, wrong: p.wrong, correct: p.correct, due: isDue(p, now), nextReviewAt: p.nextReviewAt }))
-      .filter((w) => w.due)
-      .sort((a, b) => (a.nextReviewAt || 0) - (b.nextReviewAt || 0))
-      .slice(0, 10);
-  }, [now, st]);
-
-  const weakIdsText = useMemo(() => {
-    const top = Object.entries(st.progress)
-      .map(([id, p]) => {
-        const answered = (p.wrong || 0) + (p.correct || 0) > 0;
-        const score = (p.wrong + 1) / (p.correct + 1);
-        return { id, answered, score, wrong: p.wrong, correct: p.correct, nextReviewAt: p.nextReviewAt };
-      })
-      .filter((w) => w.answered)
-      .sort((a, b) => {
-        if (b.score !== a.score) return b.score - a.score;
-        if (b.wrong !== a.wrong) return b.wrong - a.wrong;
-        return (a.nextReviewAt || 0) - (b.nextReviewAt || 0);
-      })
-      .slice(0, 50)
-      .map((w) => w.id);
-
-    return top.join('\n');
-  }, [now, st]);
-
-  const dueIdsText = useMemo(() => {
-    const top = Object.entries(st.progress)
-      .map(([id, p]) => ({ id, due: isDue(p, now), nextReviewAt: p.nextReviewAt }))
-      .filter((w) => w.due)
-      .sort((a, b) => (a.nextReviewAt || 0) - (b.nextReviewAt || 0))
-      .slice(0, 50)
-      .map((w) => w.id);
-
-    return top.join('\n');
-  }, [now, st]);
-
-  const weakExportJson = useMemo(() => {
-    const map = new Map(ALL_KANJI.map((k) => [k.id, k] as const));
-
-    const top = Object.entries(st.progress)
-      .map(([id, p]) => {
-        const due = isDue(p, now);
-        const answered = (p.wrong || 0) + (p.correct || 0) > 0;
-        const score = (p.wrong + 1) / (p.correct + 1);
-        return {
-          id,
-          wrong: p.wrong,
-          correct: p.correct,
-          due,
-          answered,
-          score,
-          nextReviewAt: p.nextReviewAt,
-        };
-      })
-      .filter((w) => w.answered)
-      .sort((a, b) => {
-        // weak first
-        if (b.score !== a.score) return b.score - a.score;
-        if (b.wrong !== a.wrong) return b.wrong - a.wrong;
-        return (a.nextReviewAt || 0) - (b.nextReviewAt || 0);
-      })
-      .slice(0, 50)
-      .map((w) => {
-        const k = map.get(w.id);
-        return {
-          id: w.id,
-          hanja: k?.hanja,
-          gradeLabel: k?.gradeLabel,
-          reading: k?.reading,
-          meaning: k?.meaning,
-          wrong: w.wrong,
-          correct: w.correct,
-          due: w.due,
-          exampleWord: k?.exampleWord,
-          exampleMeaning: k?.exampleMeaning,
-        };
-      });
-
-    return JSON.stringify(
-      {
-        version: 1,
-        generatedAt: new Date(now).toISOString(),
-        note: 'weak (answered) top 50 export (local-only)',
-        items: top,
-      },
-      null,
-      2
-    );
-  }, [now, st]);
-
-  const dueExportJson = useMemo(() => {
-    const map = new Map(ALL_KANJI.map((k) => [k.id, k] as const));
-
-    const top = Object.entries(st.progress)
-      .map(([id, p]) => {
-        const due = isDue(p, now);
-        return { id, due, wrong: p.wrong, correct: p.correct, nextReviewAt: p.nextReviewAt };
-      })
-      .filter((w) => w.due)
-      .sort((a, b) => (a.nextReviewAt || 0) - (b.nextReviewAt || 0))
-      .slice(0, 50)
-      .map((w) => {
-        const k = map.get(w.id);
-        return {
-          id: w.id,
-          hanja: k?.hanja,
-          gradeLabel: k?.gradeLabel,
-          reading: k?.reading,
-          meaning: k?.meaning,
-          wrong: w.wrong,
-          correct: w.correct,
-          due: w.due,
-          exampleWord: k?.exampleWord,
-          exampleMeaning: k?.exampleMeaning,
-        };
-      });
-
-    return JSON.stringify(
-      {
-        version: 1,
-        generatedAt: new Date(now).toISOString(),
-        note: 'due top 50 export (local-only)',
-        items: top,
-      },
-      null,
-      2
-    );
-  }, [now, st]);
-
-  const totalDue = useMemo(() => {
-    return ALL_KANJI.filter((k) => {
-      const p = st.progress[k.id];
-      return isDue(p, now);
-    }).length;
-  }, [now, st]);
-
-  const reviewLink = useMemo(() => {
-    const dailyCount = Math.min(10, st.settings.dailyCount);
-    // pick the grade with the most due items; if none due, pick the first grade.
-    let best: { label: GradeLabel; due: number } | null = null;
-    for (const label of GRADE_LABELS) {
-      const items = kanjiByGradeLabel(label);
-      const due = items.filter((k) => {
-        const p = st.progress[k.id];
-        return isDue(p, now);
-      }).length;
-      if (!best || due > best.due) best = { label, due };
-    }
-    const label = best?.label ?? '8급';
-    return `/study?grade=${encodeURIComponent(label)}&n=${dailyCount}&review=1`;
-  }, [now, st]);
+  const review = useMemo(() => reviewTarget(st.progress, now), [st, now]);
+  const summary = useMemo(() => periodSummary(st.stats, now, days), [st, now, days]);
+  const daily = useMemo(() => dailyBars(st.stats, now, days), [st, now, days]);
+  const started = useMemo(
+    () =>
+      GRADE_LABELS.map((label) => ({ label, ...gradeStats(kanjiByGradeLabel(label), st.progress, now) })).filter(
+        (g) => g.seen > 0,
+      ),
+    [st, now],
+  );
 
   return (
     <main className="mx-auto max-w-md p-4">
-      {toast && <Toast text={toast} onDone={() => setToast(null)} />}
-      <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-link underline" href="/">
-          ← 홈
-        </Link>
-        <h1 className="text-xl font-bold">진도</h1>
-        <Link href="/progress/report" className="text-xs font-extrabold underline" style={{ color: 'var(--accent-text)' }}>
-          📊 주간 리포트
-        </Link>
-      </div>
+      <h1 className="text-2xl font-extrabold tracking-tight">진도</h1>
 
-      <section className="mt-1">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <h2 className="text-base font-semibold">요약</h2>
-            {summary.isLegacyNoDaily && (!legacyHintDismissed || forceLegacy) && (
-              <span
-                className="rounded-full px-2 py-0.5 text-[11px] font-extrabold"
-                style={{ background: 'var(--warn)', color: 'var(--warn-text)' }}
-              >
-                업데이트
-              </span>
-            )}
-          </div>
-          <div className="flex items-center gap-2">
-            <Button
-              variant={period === 'week' ? 'primary' : 'ghost'}
-              size="sm"
-              aria-pressed={period === 'week'}
-              onClick={() => setPeriod('week')}
+      <Card className="mt-3 flex items-center justify-between gap-3 p-4">
+        {review.total > 0 ? (
+          <>
+            <div>
+              <div className="text-lg font-extrabold">복습할 한자 {review.total}자</div>
+              <div className="text-sm text-muted">{review.grade}부터 시작해.</div>
+            </div>
+            <Link
+              href={`/study?grade=${encodeURIComponent(review.grade)}&n=${Math.min(10, st.settings.dailyCount)}&review=1`}
+              data-testid="progress-review-start"
+              className="btn btn-primary focus-ring inline-flex shrink-0 items-center justify-center"
             >
-              주간
-            </Button>
-            <Button
-              variant={period === 'month' ? 'primary' : 'ghost'}
-              size="sm"
-              aria-pressed={period === 'month'}
-              onClick={() => setPeriod('month')}
-            >
-              월간
-            </Button>
+              복습 시작
+            </Link>
+          </>
+        ) : (
+          <div>
+            <div className="text-lg font-extrabold">지금은 복습할 게 없어 🎉</div>
+            <div className="text-sm text-muted">복습할 때가 되면 여기에 알려줄게.</div>
           </div>
-        </div>
-
-        <div className="mt-2 grid grid-cols-1 gap-2">
-          <Card className="p-3">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>
-                  📅 학습일수 ({summary.days}일)
-                </div>
-                <div className="mt-1 text-2xl font-extrabold">
-                  {summary.studyDays}
-                  <span className="ml-1 text-sm font-semibold" style={{ color: 'var(--muted)' }}>
-                    일
-                  </span>
-                </div>
-              </div>
-              <div className="text-right text-xs" style={{ color: 'var(--muted)' }}>
-                {summary.studyDays === 0 ? '아직 기록이 없어' : '꾸준함이 쌓이는 중'}
-              </div>
-            </div>
-            {summary.answered > 0 && (
-              <div className="mt-3">
-                <div className="text-[10px] font-extrabold" style={{ color: 'var(--muted)' }}>일별 문제 수</div>
-                <MiniBarChart data={chartData} height={60} />
-              </div>
-            )}
-          </Card>
-
-          <Card className="p-3">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>
-                  🎯 정답률 ({summary.days}일)
-                </div>
-                <div className="mt-1 text-2xl font-extrabold">
-                  {summary.acc === null ? '-' : `${summary.acc}%`}
-                </div>
-              </div>
-              <div className="text-right text-xs" style={{ color: 'var(--muted)' }}>
-                정답 {summary.correct} · 오답 {summary.wrong}
-              </div>
-            </div>
-            {summary.answered > 0 && (
-              <div className="mt-3">
-                <div className="text-[10px] font-extrabold" style={{ color: 'var(--muted)' }}>일별 정답률(%)</div>
-                <MiniBarChart data={accChartData} height={60} barColor="var(--success, #22c55e)" highlightColor="var(--success-600, #16a34a)" />
-              </div>
-            )}
-          </Card>
-
-          <Card className="p-3">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>
-                  🧮 문제수
-                </div>
-                <div className="mt-1 text-2xl font-extrabold">{summary.answered}</div>
-              </div>
-              <div className="text-right text-xs" style={{ color: 'var(--muted)' }}>
-                누적 {summary.quizAnsweredAllTime}문제
-              </div>
-            </div>
-          </Card>
-        </div>
-
-        {summary.isLegacyNoDaily && (!legacyHintDismissed || forceLegacy) && (
-          <StateCard
-            className="mt-3"
-            icon="🧩"
-            title="주간/월간 기록이 아직 없어"
-            description="예전 버전에서 쌓인 누적 데이터만 있고, 오늘부터는 날짜별 기록도 같이 저장돼."
-            hint="한 번만 풀면 다음부터 요약 카드가 채워져! (다시 보려면 /progress?legacy=1)"
-            actions={[
-              { label: '오늘 학습하러 가기', href: '/', variant: 'primary', testId: 'progress-legacy-start' },
-              { label: '먼저 백업(내보내기)', href: '/progress/export', variant: 'ghost', testId: 'progress-legacy-export' },
-              { label: '퀴즈로 기록 만들기', href: '/quiz/session', variant: 'ghost', testId: 'progress-legacy-quiz' },
-              {
-                label: '다시 보지 않기',
-                variant: 'ghost',
-                testId: 'progress-legacy-dismiss',
-                onClick: () => {
-                  window.localStorage.setItem(LEGACY_HINT_DISMISSED_KEY, '1');
-                  setLegacyHintDismissed(true);
-                  router.replace('/');
-                },
-              },
-            ]}
-          />
         )}
-
-        {summary.isEmpty && (
-          <StateCard
-            className="mt-3"
-            icon="🌱"
-            title="진도가 비어 있어"
-            description="홈에서 오늘의 학습을 시작하고, 퀴즈를 몇 문제 풀면 여기에 주간/월간 요약이 잡혀."
-            actions={[{ label: '홈에서 시작하기', href: '/', variant: 'primary', testId: 'progress-empty-start' }]}
-            hint="학습 → 퀴즈 → 진도 순서로 보면 가장 빨리 채워져!"
-          />
-        )}
-      </section>
-
-      <section className="mt-4 space-y-2">
-        {rows.map((r) => (
-          <GradeRow key={r.label} {...r} state={st} dailyCount={st.settings.dailyCount} />
-        ))}
-      </section>
-
-      <section className="card mt-4 p-3">
-        <div className="flex items-center justify-between gap-3">
-          <div className="text-sm text-muted">
-            복습 대기: <span className="font-semibold">{totalDue}</span>개
-          </div>
-          <Link
-            href={totalDue > 0 ? reviewLink : '#'}
-            data-testid="progress-review-start"
-            onClick={(e) => {
-              if (totalDue <= 0) {
-                e.preventDefault();
-                setToast('복습 대기가 없어! 🎉');
-              }
-            }}
-            className={`btn btn-primary focus-ring inline-flex items-center justify-center px-4 py-2 ${
-              totalDue > 0 ? '' : 'opacity-70'
-            }`}
-            aria-disabled={totalDue <= 0}
-          >
-            복습 시작
-          </Link>
-        </div>
-        <div className="mt-2 text-xs text-muted">복습 모드는 복습 대기(due)만 출제돼.</div>
-      </section>
+      </Card>
 
       <section className="mt-6">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-base font-semibold">취약 TOP 10 (오답 기반)</h2>
-          <Link
-            className="btn btn-primary focus-ring inline-flex items-center justify-center px-3 py-2 text-xs"
-            href="/progress/export"
-          >
-            내보내기
-          </Link>
-        </div>
-        <div className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>
-          약점 한자를 집중적으로 복습하면 실력이 빨리 올라!
-        </div>
-
-        {weak.length === 0 ? (
-          <div className="mt-2 text-sm text-muted">
-            아직 오답 데이터가 없어. 퀴즈를 몇 문제 풀면 여기서 약점이 잡혀!
-          </div>
-        ) : (
-          <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-muted">
-            {weak.map((w) => (
-              <li key={w.id}>
-                {(() => {
-                  const k = ALL_KANJI.find((x) => x.id === w.id);
-                  if (!k) return <span className="font-mono">{w.id}</span>;
-                  return (
-                    <span>
-                      <span className="font-semibold">{k.hanja}</span> {k.meaning} {k.reading}{' '}
-                      <span className="text-muted">({k.gradeLabel})</span>
-                    </span>
-                  );
-                })()}
-                {' '}· 오답 {w.wrong} / 정답 {w.correct}
-              </li>
+          <h2 className="text-lg font-extrabold">공부한 기록</h2>
+          <div className="flex gap-2">
+            {([7, 30] as const).map((d) => (
+              <Button key={d} variant={days === d ? 'primary' : 'ghost'} size="sm" aria-pressed={days === d} onClick={() => setDays(d)}>
+                {d === 7 ? '일주일' : '한 달'}
+              </Button>
             ))}
-          </ol>
-        )}
-
-        {dueTop.length > 0 && (
-          <div className="mt-4">
-            <div className="text-xs font-extrabold" style={{ color: 'var(--muted)' }}>
-              복습 대기 TOP 10
-            </div>
-            <ol className="mt-1 list-decimal space-y-1 pl-5 text-xs text-muted">
-              {dueTop.map((w) => {
-                const k = ALL_KANJI.find((x) => x.id === w.id);
-                return (
-                  <li key={w.id}>
-                    {k ? (
-                      <span>
-                        <span className="font-semibold">{k.hanja}</span> {k.meaning} {k.reading}{' '}
-                        <span className="text-muted">({k.gradeLabel})</span>
-                      </span>
-                    ) : (
-                      <span className="font-mono">{w.id}</span>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
           </div>
-        )}
+        </div>
 
-        <details className="mt-3">
-          <summary className="text-xs text-muted">(고급/레거시) 예전 방식 내보내기 텍스트</summary>
-          <div className="mt-2 text-xs" style={{ color: 'var(--muted)' }}>
-            아래는 길게 눌러서 복사할 수 있어. (텔레그램 길이 대응용 ID 포함)
-          </div>
-          <pre className="mt-2 max-h-40 overflow-auto rounded-2xl bg-panel p-3 text-[11px] leading-relaxed">{weakIdsText}</pre>
-          <pre className="mt-2 max-h-40 overflow-auto rounded-2xl bg-panel p-3 text-[11px] leading-relaxed">{dueIdsText}</pre>
-          <pre className="mt-2 max-h-56 overflow-auto rounded-2xl bg-panel p-3 text-[11px] leading-relaxed">{weakExportJson}</pre>
-          <pre className="mt-2 max-h-56 overflow-auto rounded-2xl bg-panel p-3 text-[11px] leading-relaxed">{dueExportJson}</pre>
-        </details>
+        {st.stats.quizAnswered === 0 && summary.answered === 0 ? (
+          <StateCard
+            className="mt-2"
+            icon="🌱"
+            title="아직 푼 문제가 없어"
+            description="오늘의 미션을 하고 퀴즈를 풀면 여기에 기록이 쌓여."
+            actions={[{ label: '홈에서 시작하기', href: '/', variant: 'primary', testId: 'progress-empty-start' }]}
+          />
+        ) : (
+          <Card className="mt-2 p-4">
+            <dl className="grid grid-cols-3 text-center">
+              <Stat label="공부한 날" value={`${summary.studyDays}일`} />
+              <Stat label="푼 문제" value={`${summary.answered}개`} />
+              <Stat label="맞힌 비율" value={summary.acc === null ? '-' : `${summary.acc}%`} />
+            </dl>
+            {summary.answered > 0 && (
+              <div className="mt-4">
+                <h3 className="mb-1 text-sm font-bold text-muted">날마다 푼 문제</h3>
+                <MiniBarChart data={daily} height={64} />
+              </div>
+            )}
+          </Card>
+        )}
+      </section>
+
+      <Badges st={st} />
+
+      <section className="mt-6">
+        <h2 className="text-lg font-extrabold">급수별 진도</h2>
+        <div className="mt-2 space-y-2">
+          {started.length === 0 && <p className="text-sm text-muted">공부를 시작한 급수가 여기에 나와.</p>}
+          {started.map((g) => (
+            <GradeRow key={g.label} {...g} st={st} />
+          ))}
+        </div>
       </section>
     </main>
   );
 }
 
-function GradeRow(props: {
-  label: GradeLabel;
-  total: number;
-  seen: number;
-  mastered: number;
-  due: number;
-  state: AppState;
-  dailyCount: 5 | 10 | 15;
-}) {
-  const { label, total, seen, mastered, due, state, dailyCount } = props;
-  const pct = total ? Math.round((mastered / total) * 100) : 0;
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex flex-col-reverse">
+      <dt className="text-sm text-muted">{label}</dt>
+      <dd className="text-2xl font-extrabold">{value}</dd>
+    </div>
+  );
+}
 
-  const weakInGrade = useMemo(() => {
-    const items = kanjiByGradeLabel(label);
-    const scored = items
-      .filter((k) => !!state.progress[k.id])
-      .map((k) => {
-        const p = state.progress[k.id];
-        const score = (p.wrong + 1) / (p.correct + 1);
-        return { k, p, score };
-      })
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 3);
+function dailyBars(stats: AppState['stats'], now: number, days: 7 | 30) {
+  return Array.from({ length: days }, (_, i) => {
+    const d = new Date(now);
+    d.setDate(d.getDate() - (days - 1 - i));
+    return {
+      label: days === 7 ? '일월화수목금토'[d.getDay()] : `${d.getDate()}`,
+      value: stats.daily?.[todayKey(d)]?.answered || 0,
+      highlight: i === days - 1,
+    };
+  });
+}
 
-    return scored;
-  }, [label, state]);
+const BADGE_DESC: Record<string, string> = {
+  first: '첫 한자를 공부하면 받아. 시작이 반이야!',
+  streak3: '3일 연속으로 공부하면 받아. 꾸준함이 실력이야!',
+  streak7: '7일 연속으로 공부하면 받아. 공룡처럼 강해져!',
+  quiz50: '퀴즈를 50문제 풀면 받아. 실력이 쑥쑥!',
+};
+
+function Badges({ st }: { st: AppState }) {
+  const [open, setOpen] = useState<Badge | null>(null);
+  const badges: Badge[] = [
+    { id: 'first', label: '첫 공부', emoji: '🦖', achieved: Object.keys(st.progress).length > 0 },
+    { id: 'streak3', label: '연속 3일', emoji: '⭐', achieved: st.streak.count >= 3 },
+    { id: 'streak7', label: '연속 7일', emoji: '🌈', achieved: st.streak.count >= 7 },
+    { id: 'quiz50', label: '퀴즈 50문제', emoji: '🏅', achieved: st.stats.quizAnswered >= 50 },
+  ];
+  const examBadges = st.gamification?.badges || [];
 
   return (
-    <div className="card p-3">
-      <div className="flex items-center justify-between">
-        <div className="text-lg font-extrabold">{label}</div>
-        <div className="text-xs" style={{ color: 'var(--muted)' }}>
-          마스터 {pct}%
-        </div>
+    <section className="mt-6">
+      <h2 className="text-lg font-extrabold">뱃지</h2>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {badges.map((b) => (
+          <StickerBadge key={b.id} badge={b} onClick={setOpen} />
+        ))}
+        {examBadges.map((g) => (
+          <span key={g} className="flex min-h-11 items-center rounded-2xl bg-warn px-3 text-sm font-extrabold text-warn-text">
+            🏆 {g} 합격
+          </span>
+        ))}
       </div>
-      <div className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
-        학습 {seen}/{total} · 마스터 {mastered}/{total} · 복습 대기 {due}
+      <Modal open={!!open} title={open ? `${open.emoji} ${open.label}` : ''} onClose={() => setOpen(null)}>
+        <p>{open ? BADGE_DESC[open.id] : ''}</p>
+        <p className={`mt-2 font-extrabold ${open?.achieved ? 'text-good-text' : 'text-muted'}`}>
+          {open?.achieved ? '받았어!' : '아직 못 받았어'}
+        </p>
+      </Modal>
+    </section>
+  );
+}
+
+function GradeRow(props: { label: GradeLabel; total: number; seen: number; mastered: number; pct: number; st: AppState }) {
+  const { label, total, seen, mastered, pct, st } = props;
+
+  const weak = useMemo(() => {
+    const byId = new Map(kanjiByGradeLabel(label).map((k) => [k.id, k] as const));
+    const own = Object.fromEntries(Object.entries(st.progress).filter(([id, p]) => byId.has(id) && p.wrong > 0));
+    return getWeakTop(own, 3).map((w) => ({ ...w, k: byId.get(w.id)! }));
+  }, [label, st]);
+
+  return (
+    <Card className="p-4">
+      <div className="flex items-baseline justify-between">
+        <h3 className="text-lg font-extrabold">{label}</h3>
+        <span className="text-sm text-muted">
+          {total}자 중 {seen}자 배움, {mastered}자 마스터
+        </span>
       </div>
-      <div className="mt-2 h-2 w-full rounded bg-track">
-        <div className="h-2 rounded" style={{ width: `${pct}%`, background: 'linear-gradient(180deg, var(--primary), var(--primary-600))' }} />
+      <div className="mt-2 h-3 overflow-hidden rounded bg-track">
+        <div className="h-3 rounded bg-fill" style={{ width: `${pct}%` }} />
       </div>
 
-      {weakInGrade.length > 0 && (
-        <div className="mt-3 rounded-2xl bg-panel px-3 py-2 text-xs" style={{ color: 'var(--muted)' }}>
-          <div className="font-extrabold">약점 TOP</div>
-          <ol className="mt-1 list-decimal space-y-1 pl-4">
-            {weakInGrade.map(({ k, p }) => (
-              <li key={k.id}>
-                <div>
-                  <span className="font-extrabold text-foreground">{k.hanja}</span> {k.meaning} {k.reading}{' '}
-                  <span className="text-muted">(오답 {p.wrong}/정답 {p.correct})</span>
-                </div>
-                {k.exampleWord && (
-                  <div className="mt-0.5 text-muted">
-                    예: <span className="font-extrabold">{k.exampleWord}</span>
-                    {k.exampleMeaning ? ` · ${k.exampleMeaning}` : ''}
-                  </div>
-                )}
+      {weak.length > 0 && (
+        <div className="mt-4">
+          <h4 className="text-sm font-bold text-muted">자주 틀리는 한자</h4>
+          <ul className="mt-1 space-y-1">
+            {weak.map(({ k, wrong }) => (
+              <li key={k.id} className="flex items-baseline gap-2">
+                <span className="text-2xl font-bold">{k.hanja}</span>
+                <span className="font-semibold">
+                  {k.meaning} {k.reading}
+                </span>
+                <span className="ml-auto text-sm text-muted">{wrong}번 틀림</span>
               </li>
             ))}
-          </ol>
-          <div className="mt-2">
-            <Link
-              href={`/study?grade=${encodeURIComponent(label)}&n=${Math.min(10, dailyCount)}&focus=weak`}
-              className="btn btn-primary focus-ring inline-flex items-center justify-center px-4 py-2"
-              onClick={() => {
-                // store weak ids for focus mode
-                window.sessionStorage.setItem('hanja-study:focus', JSON.stringify(weakInGrade.map((x) => x.k.id)));
-              }}
-            >
-              약점만 복습
-            </Link>
-          </div>
+          </ul>
+          <Link
+            href={`/study?grade=${encodeURIComponent(label)}&n=${weak.length}&focus=weak`}
+            className="btn btn-ghost focus-ring mt-3 flex w-full items-center justify-center"
+            onClick={() => window.sessionStorage.setItem('hanja-study:focus', JSON.stringify(weak.map((w) => w.id)))}
+          >
+            이 한자들 다시 보기
+          </Link>
         </div>
       )}
-    </div>
+    </Card>
   );
 }

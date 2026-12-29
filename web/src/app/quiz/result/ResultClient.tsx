@@ -121,7 +121,7 @@ export default function ResultClient() {
     return (
       <main className="mx-auto min-h-[100svh] max-w-md p-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))]">
         <div className="mb-3 flex items-center justify-between">
-          <Link className="text-sm text-link underline" href="/">
+          <Link className="tap text-link underline" href="/">
             ← 홈
           </Link>
           <div className="text-sm" style={{ color: 'var(--muted)' }}>
@@ -164,7 +164,7 @@ export default function ResultClient() {
   return (
     <main className="mx-auto min-h-[100svh] max-w-md p-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))]">
       <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-link underline" href="/">
+        <Link className="tap text-link underline" href="/">
           ← 홈
         </Link>
         <div className="text-sm" style={{ color: 'var(--muted)' }}>

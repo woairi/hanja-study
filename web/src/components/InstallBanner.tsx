@@ -1,11 +1,14 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState, useCallback } from "react";
+import { hasTabBar } from "./TabBar";
 
 /**
  * PWA 설치 배너 — beforeinstallprompt 이벤트 기반
  *
  * - 브라우저가 설치 가능 판단 시 하단 배너 표시
+ * - 탭이 있는 화면에서만 표시 (학습·퀴즈의 버튼을 가리지 않도록)
  * - 이미 standalone이면 표시 안 함
  * - 닫기 누르면 7일간 숨김 (localStorage)
  * - iOS Safari: 수동 안내 ("공유 → 홈 화면에 추가")
@@ -42,6 +45,7 @@ function isIOSSafari(): boolean {
 }
 
 export default function InstallBanner() {
+  const pathname = usePathname();
   const [deferredPrompt, setDeferredPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
   const [showIOS, setShowIOS] = useState(false);
@@ -82,10 +86,10 @@ export default function InstallBanner() {
     setVisible(false);
   }, []);
 
-  if (!visible) return null;
+  if (!visible || !hasTabBar(pathname)) return null;
 
   return (
-    <div className="fixed bottom-0 inset-x-0 z-50 safe-bottom animate-slide-up">
+    <div className="fixed bottom-16 inset-x-0 z-50 safe-bottom animate-slide-up">
       <div className="mx-3 mb-3 flex items-center gap-3 card p-4">
         {/* 아이콘 */}
         <span className="text-4xl shrink-0">🦖</span>
@@ -107,7 +111,7 @@ export default function InstallBanner() {
             <button
               type="button"
               onClick={handleInstall}
-              className="rounded-xl bg-fill px-4 py-2 text-sm font-semibold text-white active:scale-95 transition-transform"
+              className="min-h-11 rounded-xl bg-fill px-4 py-2 text-sm font-semibold text-white active:scale-95 transition-transform"
             >
               설치
             </button>
@@ -115,7 +119,7 @@ export default function InstallBanner() {
           <button
             type="button"
             onClick={handleDismiss}
-            className="rounded-xl bg-track px-3 py-2 text-sm text-muted active:scale-95 transition-transform"
+            className="min-h-11 min-w-11 rounded-xl bg-track px-3 py-2 text-sm text-muted active:scale-95 transition-transform"
             aria-label="닫기"
           >
             ✕

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import OfflineBanner from "@/components/OfflineBanner";
 import InstallBanner from "@/components/InstallBanner";
+import TabBar from "@/components/TabBar";
 import { ThemeScript } from "@/components/ThemeScript";
 import { ThemeSync } from "@/components/ThemeSync";
 import { SerwistProvider } from "./serwist-provider";
@@ -73,6 +74,7 @@ export default function RootLayout({
           <ThemeSync />
           <OfflineBanner />
           {children}
+          <TabBar />
           <InstallBanner />
         </SerwistProvider>
       </body>

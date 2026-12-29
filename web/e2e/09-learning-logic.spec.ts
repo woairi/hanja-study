@@ -69,7 +69,9 @@ test.describe("복습 모드", () => {
     await expect(page.getByRole("heading", { name: "복습 완료!" })).toBeVisible();
 
     await page.goto("/");
-    await expect(page.getByText("복습 0개")).toBeVisible();
+    await expect(page.getByTestId("home-mission")).toContainText("새 한자");
+    await expect(page.getByTestId("home-mission")).not.toContainText("복습");
+    await expect(page.getByTestId("home-review")).toHaveCount(0);
   });
 
   test("'헷갈려'를 누르면 오답으로 기록되고 다시 복습 일정에 잡힌다", async ({ page }) => {

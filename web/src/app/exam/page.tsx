@@ -27,17 +27,13 @@ export default function ExamHomePage() {
   }, [grade, mode, typeFilter]);
 
   return (
-    <main className="mx-auto max-w-md p-4 pb-[calc(5rem+env(safe-area-inset-bottom))]">
-      <div className="mb-3 flex items-center justify-between">
-        <Link className="text-sm text-link underline" href="/">
-          ← 홈
-        </Link>
-        <Link className="text-sm text-link underline" href="/exam/history">
-          📋 이력
+    <main className="mx-auto max-w-md p-4">
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-extrabold tracking-tight">급수 도전</h1>
+        <Link className="tap text-link underline" href="/exam/history">
+          도전 이력
         </Link>
       </div>
-
-      <h1 className="text-xl font-extrabold">🏆 급수 도전</h1>
       <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
         실제 시험과 같은 유형으로 실력을 확인해봐!
       </p>
@@ -45,11 +41,11 @@ export default function ExamHomePage() {
       {/* 급수 선택 */}
       <Card className="mt-4 p-4">
         <div className="text-sm font-extrabold">1. 급수 선택</div>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="mt-2 grid grid-cols-3 gap-2">
           {GRADE_LABELS.map((g) => (
             <button
               key={g}
-              className={`focus-ring rounded-xl px-3 py-2 text-sm font-extrabold transition-colors ${
+              className={`focus-ring min-h-11 rounded-xl border-2 border-line px-3 py-2 text-base font-extrabold transition-colors ${
                 grade === g ? 'text-white' : ''
               }`}
               style={{
@@ -78,8 +74,9 @@ export default function ExamHomePage() {
           ]).map((opt) => (
             <button
               key={opt.value}
-              className={`focus-ring w-full rounded-xl px-4 py-3 text-left transition-colors ${
-                mode === opt.value ? 'ring-2' : ''
+              aria-pressed={mode === opt.value}
+              className={`focus-ring w-full rounded-xl border-2 px-4 py-3 text-left transition-colors ${
+                mode === opt.value ? 'border-pick-line' : 'border-line'
               }`}
               style={{
                 background: mode === opt.value ? 'var(--tint)' : 'var(--panel-strong)',
@@ -106,7 +103,7 @@ export default function ExamHomePage() {
             {EXAM_TYPES.map((t) => (
               <button
                 key={t}
-                className={`focus-ring rounded-xl px-3 py-2 text-sm font-extrabold transition-colors ${
+                className={`focus-ring min-h-11 rounded-xl border-2 border-line px-3 py-2 text-base font-extrabold transition-colors ${
                   typeFilter === t ? 'text-white' : ''
                 }`}
                 style={{
@@ -122,26 +119,20 @@ export default function ExamHomePage() {
         </Card>
       )}
 
-      {/* 요약 */}
+      {/* 요약 + 시작 */}
       <Card className="mt-3 p-4 text-center">
-        <div className="text-sm" style={{ color: 'var(--muted)' }}>
-          {grade} · {mode === 'quick' ? '빠른 도전' : mode === 'full' ? '실전 도전' : `유형 훈련 (${typeFilter ? examTypeLabel(typeFilter) : '선택해줘'})`} · {questionCount}문항
+        <div className="font-bold">
+          {grade} {mode === 'quick' ? '빠른 도전' : mode === 'full' ? '실전 도전' : `유형 훈련 (${typeFilter ? examTypeLabel(typeFilter) : '유형을 골라줘'})`}, {questionCount}문항
         </div>
+        <Link
+          href={href}
+          className={`btn btn-primary focus-ring mt-3 flex w-full items-center justify-center text-lg ${
+            mode === 'type_practice' && !typeFilter ? 'pointer-events-none opacity-50' : ''
+          }`}
+        >
+          도전 시작!
+        </Link>
       </Card>
-
-      {/* 하단 CTA */}
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t" style={{ background: 'var(--bar)', borderColor: 'var(--line)' }}>
-        <div className="mx-auto w-full max-w-md p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
-          <Link
-            href={href}
-            className={`btn btn-primary focus-ring inline-flex w-full items-center justify-center text-base ${
-              mode === 'type_practice' && !typeFilter ? 'pointer-events-none opacity-50' : ''
-            }`}
-          >
-            도전 시작! 🚀
-          </Link>
-        </div>
-      </div>
     </main>
   );
 }

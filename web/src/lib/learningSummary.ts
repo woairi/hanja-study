@@ -1,6 +1,7 @@
 'use client';
 
-import type { AppState, KanjiItem } from './types';
+import { GRADE_LABELS, kanjiByGradeLabel } from './kanji';
+import type { AppState, GradeLabel, KanjiItem } from './types';
 
 /** 약점 점수: 오답 비율 (높을수록 약함) */
 export function weakScore(wrong: number, correct: number): number {
@@ -54,6 +55,18 @@ export function getDueTop(progress: AppState['progress'], now: number, limit = 1
     .slice(0, limit);
 }
 
+/** 복습 대기 총 개수와, 가장 많이 쌓인 급수 */
+export function reviewTarget(progress: AppState['progress'], now: number): { total: number; grade: GradeLabel } {
+  let total = 0;
+  let best: { grade: GradeLabel; due: number } = { grade: GRADE_LABELS[0], due: 0 };
+  for (const grade of GRADE_LABELS) {
+    const due = kanjiByGradeLabel(grade).filter((k) => isDue(progress[k.id], now)).length;
+    total += due;
+    if (due > best.due) best = { grade, due };
+  }
+  return { total, grade: best.grade };
+}
+
 /** 급수별 진도 통계 */
 export function gradeStats(
   items: KanjiItem[],
@@ -103,55 +116,4 @@ export function periodSummary(
   const acc = answered > 0 ? Math.round((correct / answered) * 100) : null;
 
   return { days, studyDays, answered, correct, wrong, acc };
-}
-
-/** 일별 미션 추천: 복습 대기 우선 → 약점 → 신규 */
-export function dailyMissionItems(
-  gradeItems: KanjiItem[],
-  progress: AppState['progress'],
-  now: number,
-  count: number,
-): { items: KanjiItem[]; composition: { review: number; weak: number; fresh: number } } {
-  const result: KanjiItem[] = [];
-  const used = new Set<string>();
-
-  // 1) 복습 대기 (최대 40%)
-  const reviewMax = Math.ceil(count * 0.4);
-  const dueIds = getDueTop(progress, now, reviewMax);
-  for (const d of dueIds) {
-    const k = gradeItems.find((x) => x.id === d.id);
-    if (k && !used.has(k.id)) {
-      result.push(k);
-      used.add(k.id);
-    }
-  }
-  const reviewCount = result.length;
-
-  // 2) 약점 (최대 30%)
-  const weakMax = Math.ceil(count * 0.3);
-  const weakIds = getWeakTop(progress, weakMax + 5);
-  for (const w of weakIds) {
-    if (result.length >= count) break;
-    if (used.has(w.id)) continue;
-    const k = gradeItems.find((x) => x.id === w.id);
-    if (k) {
-      result.push(k);
-      used.add(k.id);
-    }
-  }
-  const weakCount = result.length - reviewCount;
-
-  // 3) 나머지는 신규 (아직 안 본 한자)
-  const unseen = gradeItems.filter((k) => !progress[k.id] && !used.has(k.id));
-  for (const k of unseen) {
-    if (result.length >= count) break;
-    result.push(k);
-    used.add(k.id);
-  }
-  const freshCount = result.length - reviewCount - weakCount;
-
-  return {
-    items: result.slice(0, count),
-    composition: { review: reviewCount, weak: weakCount, fresh: freshCount },
-  };
 }

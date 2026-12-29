@@ -33,11 +33,12 @@ export function MiniBarChart({
   const gap = Math.max(2, Math.min(6, Math.floor(barWidth / 4)));
   const svgWidth = data.length * (barWidth + gap) - gap;
   const labelH = 16;
-  const totalH = height + labelH;
+  const valueH = 12; // 가장 높은 막대 위의 숫자 자리
+  const totalH = valueH + height + labelH;
 
   return (
     <svg
-      viewBox={`0 0 ${svgWidth} ${totalH}`}
+      viewBox={`0 ${-valueH} ${svgWidth} ${totalH}`}
       width="100%"
       height={totalH}
       className={className}

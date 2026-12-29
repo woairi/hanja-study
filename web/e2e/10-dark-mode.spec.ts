@@ -1,5 +1,5 @@
 /**
- * 다크모드 글자 대비 점검
+ * 글자 대비 점검 (밝은 화면·다크모드)
  * - axe는 body 그라데이션 때문에 대비를 "판정 불가"로 넘기므로 직접 계산한다.
  */
 import { test, expect, type Page } from "@playwright/test";
@@ -95,6 +95,7 @@ const PAGES = [
   "/",
   "/onboarding",
   "/settings",
+  "/parents",
   "/progress",
   "/progress/report",
   "/progress/export",
@@ -106,8 +107,8 @@ const PAGES = [
   "/~offline",
 ];
 
-for (const theme of ["기기 다크모드", "설정에서 다크 선택"] as const) {
-  test.describe(`다크모드 글자 대비 (${theme})`, () => {
+for (const theme of ["밝은 화면", "기기 다크모드", "설정에서 다크 선택"] as const) {
+  test.describe(`글자 대비 (${theme})`, () => {
     test.use({ colorScheme: theme === "기기 다크모드" ? "dark" : "light" });
 
     test.beforeEach(async ({ page }) => {

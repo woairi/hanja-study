@@ -1,4 +1,4 @@
-import { pickStudyItems } from '../selection';
+import { missionParts, pickStudyItems } from '../selection';
 import { kanjiByGradeLabel } from '../kanji';
 import { defaultState } from '../storage';
 import type { AppState, KanjiProgress } from '../types';
@@ -39,4 +39,23 @@ describe('pickStudyItems', () => {
 
     expect(picked.map((k) => k.id)).toContain(items[7].id);
   });
+
+  test('같은 기록으로 같은 날 고르면 항상 같은 카드가 나온다', () => {
+    const ids = (t: number) => pickStudyItems('8급', 5, stateWith({}), t).items.map((k) => k.id);
+    expect(ids(NOW)).toEqual(ids(NOW + 60_000));
+    expect(ids(NOW)).not.toEqual(ids(NOW + DAY));
+  });
+
+  test('퀴즈를 풀고 나면 이미 본 한자의 순서가 바뀐다', () => {
+    const st = stateWith(Object.fromEntries(items.map((k) => [k.id, prog({})])));
+    const ids = (quizAnswered: number) =>
+      pickStudyItems('8급', 5, { ...st, stats: { ...st.stats, quizAnswered } }, NOW).items.map((k) => k.id);
+    expect(ids(0)).not.toEqual(ids(5));
+  });
+});
+
+test('missionParts: 복습·새 한자·다시 보기를 실제 카드에서 센다', () => {
+  const progress = { [items[0].id]: prog({ nextReviewAt: NOW - DAY }), [items[1].id]: prog({}) };
+  expect(missionParts(items.slice(0, 5), progress, NOW)).toEqual(['복습 1자', '새 한자 3자', '다시 보기 1자']);
+  expect(missionParts(items.slice(2, 4), progress, NOW)).toEqual(['새 한자 2자']);
 });
