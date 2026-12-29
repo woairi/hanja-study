@@ -152,9 +152,9 @@
   color-scheme: dark;
 }
 
-html,
+/* 내용이 길어도 배경 그라데이션이 반복되지 않도록 높이를 고정하지 않는다 */
 body {
-  height: 100%;
+  min-height: 100dvh;
 }
 
 body {
